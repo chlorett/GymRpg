@@ -146,6 +146,52 @@ public sealed class WorkoutTemplateRepository : IWorkoutTemplateRepository
         }
     }
 
+    public async Task UpdateExerciseSchemeAsync(
+    int templateId,
+    int exerciseId,
+    int targetSets,
+    int targetReps,
+    CancellationToken ct = default)
+    {
+        _logger.LogDebug(
+            "Updating scheme of exercise {ExerciseId} in template {TemplateId}",
+            exerciseId,
+            templateId);
+
+        try
+        {
+            await _db.Set<WorkoutTemplateExercise>()
+                .Where(e => e.TemplateId == templateId && e.ExerciseId == exerciseId)
+                .ExecuteUpdateAsync(
+                    set => set
+                        .SetProperty(e => e.TargetSets, (short)targetSets)
+                        .SetProperty(e => e.TargetReps, (short)targetReps),
+                    ct);
+        }
+        catch (Exception ex)
+        {
+            _logger.LogWarning(
+                ex,
+                "Помилка оновлення схеми вправи {ExerciseId} шаблону {TemplateId} в БД, оновлюємо локальний список",
+                exerciseId,
+                templateId);
+        }
+
+        lock (InMemTemplates)
+        {
+            var item = InMemTemplates
+                .Find(t => t.Id == templateId)?
+                .WorkoutTemplateExercises
+                .FirstOrDefault(e => e.ExerciseId == exerciseId);
+
+            if (item is not null)
+            {
+                item.TargetSets = (short)targetSets;
+                item.TargetReps = (short)targetReps;
+            }
+        }
+    }
+
     public async Task DeleteAsync(int templateId, CancellationToken ct = default)
     {
         _logger.LogDebug("Deleting workout template {TemplateId}", templateId);
@@ -298,7 +344,6 @@ public sealed class WorkoutTemplateRepository : IWorkoutTemplateRepository
         };
     }
 
-    // ILIKE без підстановок: екрануємо \, % і _, щоб порівняння було точним, але без урахування регістру.
     private static string EscapeLikePattern(string value)
     {
         return value

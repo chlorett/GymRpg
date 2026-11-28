@@ -47,6 +47,18 @@ public sealed record UpdateAffiliationRequest(
     int? GymId,
     int? DivisionId);
 
+public sealed record CompleteSessionExecutionRequest(
+    int UserId,
+    int SessionId,
+    IReadOnlyList<ExecutedExerciseDto> Exercises);
+
+public sealed record GenerateMicrocycleRequest(
+    int UserId,
+    int TemplateId,
+    DateTime StartDate,
+    int SessionsCount,
+    int IntervalDays);
+
 public sealed record ScheduleWorkoutSessionRequest(
     int UserId, int TemplateId, string Name, DateTime ScheduledDate);
 
@@ -58,3 +70,10 @@ public sealed record RegisterGymRequest(
 
 public sealed record PromoteDivisionRequest(
     int UserId, int TargetDivisionId);
+
+public sealed record UpdateTemplateSchemeRequest(
+    int UserId,
+    int TemplateId,
+    int ExerciseId,
+    int TargetSets,
+    int TargetReps);

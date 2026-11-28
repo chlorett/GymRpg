@@ -107,6 +107,8 @@ public partial class App : System.Windows.Application
         services.AddTransient<WorkoutSessionsViewModel>();
         services.AddTransient<WorkoutSessionsWindow>();
         services.AddTransient<SessionExecutionViewModel>();
+        services.AddTransient<MicrocycleViewModel>();
+        services.AddTransient<MicrocyclePlannerWindow>();
     }
 
     private static void OnDispatcherUnhandledException(object sender, DispatcherUnhandledExceptionEventArgs e)

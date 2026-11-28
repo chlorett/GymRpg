@@ -96,7 +96,6 @@ public sealed partial class WorkoutSessionRepository
             _context.Workouts.Add(workout);
             _context.WorkoutSessions.Add(session);
 
-            // Один SaveChanges = одна транзакція: воркаут і сесія разом або нічого.
             await _context.SaveChangesAsync(cancellationToken);
             return;
         }
@@ -104,7 +103,6 @@ public sealed partial class WorkoutSessionRepository
         {
             _logger.LogWarning(ex, "Помилка збереження сесії в БД, зберігаємо в локальний список");
 
-            // Прибираємо невдалі сутності з контексту, щоб наступний SaveChanges не повторював їх.
             _context.ChangeTracker.Clear();
         }
 
@@ -127,6 +125,63 @@ public sealed partial class WorkoutSessionRepository
             workout.WorkoutSessions.Add(session);
 
             InMemSessions.Add(session);
+        }
+    }
+
+    public async Task AddWorkoutsWithSessionsAsync(
+        IReadOnlyList<(Workout Workout, WorkoutSession Session)> items,
+        CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(items);
+
+        if (items.Count == 0)
+        {
+            return;
+        }
+
+        try
+        {
+            foreach (var (workout, session) in items)
+            {
+                session.Workout = workout;
+                _context.Workouts.Add(workout);
+                _context.WorkoutSessions.Add(session);
+            }
+
+            await _context.SaveChangesAsync(cancellationToken);
+            return;
+        }
+        catch (Exception ex) when (ex is not OperationCanceledException)
+        {
+            _logger.LogWarning(ex, "Помилка збереження мікроциклу в БД, зберігаємо в локальний список");
+
+            _context.ChangeTracker.Clear();
+        }
+
+        lock (SyncRoot)
+        {
+            long id = InMemSessions.Count == 0 ? FirstInMemId : InMemSessions.Max(s => s.Id) + 1;
+
+            foreach (var (workout, session) in items)
+            {
+                workout.Id = id;
+                int exerciseIndex = 0;
+                foreach (var exercise in workout.WorkoutExercises)
+                {
+                    exerciseIndex++;
+                    exercise.Id = (id * 100) + exerciseIndex;
+                    exercise.WorkoutId = id;
+                }
+
+                session.Id = id;
+                session.WorkoutId = id;
+                session.Workout = workout;
+                workout.WorkoutSessions.Add(session);
+
+                InMemSessions.Add(session);
+
+                id++;
+            }
         }
     }
 

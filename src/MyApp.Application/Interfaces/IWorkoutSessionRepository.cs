@@ -27,4 +27,8 @@ public interface IWorkoutSessionRepository
         IReadOnlyList<WorkoutRecord> records,
         DateTimeOffset completedAt,
         CancellationToken cancellationToken = default);
+
+    Task AddWorkoutsWithSessionsAsync(
+        IReadOnlyList<(Workout Workout, WorkoutSession Session)> items,
+        CancellationToken cancellationToken = default);
 }

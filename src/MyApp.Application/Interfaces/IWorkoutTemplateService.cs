@@ -20,4 +20,8 @@ public interface IWorkoutTemplateService
         int templateId,
         int userId,
         CancellationToken ct = default);
+
+    Task<OperationResult<WorkoutTemplateDetailsDto>> UpdateTemplateExerciseSchemeAsync(
+        UpdateTemplateSchemeRequest request,
+        CancellationToken ct = default);
 }

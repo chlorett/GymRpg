@@ -1,0 +1,229 @@
+<Window x:Class="MyApp.Wpf.Views.MicrocyclePlannerWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:viewModels="clr-namespace:MyApp.Wpf.ViewModels"
+        mc:Ignorable="d"
+        d:DataContext="{d:DesignInstance Type=viewModels:MicrocycleViewModel}"
+        Style="{StaticResource AppWindow}"
+        Title="Планувальник мікроциклів — PulseForge"
+        Height="840" Width="1000"
+MinHeight="720" MinWidth="900"
+        WindowStartupLocation="CenterScreen">
+	<Window.Resources>
+		<!-- Повідомлення ховається, коли текст порожній -->
+		<Style x:Key="MessageText" TargetType="TextBlock">
+			<Setter Property="FontWeight" Value="SemiBold" />
+			<Setter Property="TextWrapping" Value="Wrap" />
+			<Style.Triggers>
+				<Trigger Property="Text" Value="">
+					<Setter Property="Visibility" Value="Collapsed" />
+				</Trigger>
+				<Trigger Property="Text" Value="{x:Null}">
+					<Setter Property="Visibility" Value="Collapsed" />
+				</Trigger>
+			</Style.Triggers>
+		</Style>
+	</Window.Resources>
+
+	<Grid Margin="24">
+		<Grid.RowDefinitions>
+			<RowDefinition Height="Auto" />
+			<RowDefinition Height="*" />
+			<RowDefinition Height="Auto" />
+			<RowDefinition Height="Auto" />
+			<RowDefinition Height="Auto" />
+		</Grid.RowDefinitions>
+
+		<!-- Заголовок -->
+		<StackPanel Grid.Row="0" Margin="0,0,0,12">
+			<TextBlock Text="Планувальник мікроциклів (Microcycle Planner)"
+                       Style="{StaticResource FormTitle}"
+                       Margin="0" />
+			<TextBlock Text="Змінюйте схему вправ у шаблоні та створюйте тижневий мікроцикл запланованих сесій"
+                       Foreground="{StaticResource TextSecondaryBrush}"
+                       FontSize="13"
+                       Margin="0,4,0,0" />
+		</StackPanel>
+
+		<!-- Основна частина: шаблон ліворуч, генерація праворуч -->
+		<Grid Grid.Row="1" Margin="0,0,0,12">
+			<Grid.ColumnDefinitions>
+				<ColumnDefinition Width="*" />
+				<ColumnDefinition Width="12" />
+				<ColumnDefinition Width="310" />
+			</Grid.ColumnDefinitions>
+
+			<GroupBox Grid.Column="0"
+                      Header="Шаблон і схема вправ"
+                      Padding="12">
+				<Grid>
+					<Grid.RowDefinitions>
+						<RowDefinition Height="Auto" />
+						<RowDefinition Height="*" />
+						<RowDefinition Height="Auto" />
+					</Grid.RowDefinitions>
+
+					<ComboBox Grid.Row="0"
+                              Style="{StaticResource FieldComboBox}"
+                              ItemsSource="{Binding Templates}"
+                              DisplayMemberPath="Name"
+                              SelectedItem="{Binding SelectedTemplate}"
+                              Margin="0,0,0,10"
+                              ToolTip="Оберіть шаблон тренування" />
+
+					<DataGrid Grid.Row="1"
+                              Style="{StaticResource AppDataGrid}"
+                              ItemsSource="{Binding TemplateExercises}"
+                              SelectedItem="{Binding SelectedExercise, Mode=TwoWay}"
+                              AutoGenerateColumns="False"
+                              IsReadOnly="True"
+                              CanUserAddRows="False"
+                              CanUserDeleteRows="False"
+                              FontSize="13">
+						<DataGrid.Columns>
+							<DataGridTextColumn Header="№"
+                                                Binding="{Binding Position}"
+                                                Width="50" />
+							<DataGridTextColumn Header="Вправа"
+                                                Binding="{Binding ExerciseName}"
+                                                Width="1.6*" />
+							<DataGridTextColumn Header="Обладнання"
+                                                Binding="{Binding EquipmentTypeText}"
+                                                Width="1.2*" />
+							<DataGridTextColumn Header="Схема"
+                                                Binding="{Binding SchemeText}"
+                                                Width="80" />
+						</DataGrid.Columns>
+					</DataGrid>
+
+					<!-- Зміна підходів і повторень обраної вправи -->
+					<StackPanel Grid.Row="2"
+                                Orientation="Horizontal"
+                                Margin="0,12,0,0">
+						<TextBlock Text="Підходів:"
+                                   Foreground="{StaticResource TextSecondaryBrush}"
+                                   VerticalAlignment="Center"
+                                   Margin="0,0,8,0" />
+						<TextBox Width="70"
+                                 Style="{StaticResource FieldInput}"
+                                 Text="{Binding EditSets, UpdateSourceTrigger=PropertyChanged}" />
+						<TextBlock Text="Повторень:"
+                                   Foreground="{StaticResource TextSecondaryBrush}"
+                                   VerticalAlignment="Center"
+                                   Margin="16,0,8,0" />
+						<TextBox Width="70"
+                                 Style="{StaticResource FieldInput}"
+                                 Text="{Binding EditReps, UpdateSourceTrigger=PropertyChanged}" />
+						<Button Content="Зберегти схему"
+                                Command="{Binding UpdateSchemeCommand}"
+                                Style="{StaticResource SecondaryButton}"
+                                Padding="16,8"
+                                Margin="16,0,0,0" />
+					</StackPanel>
+				</Grid>
+			</GroupBox>
+			
+			<GroupBox Grid.Column="2"
+					  Header="Генерація мікроциклу"
+					  Padding="12">
+				<ScrollViewer VerticalScrollBarVisibility="Auto">
+					<StackPanel>
+					<TextBlock Text="Шаблон"
+                               Style="{StaticResource FieldLabel}"
+                               Margin="0,0,0,4" />
+					<TextBlock Text="{Binding SelectedTemplateName}"
+                               FontWeight="SemiBold"
+                               TextWrapping="Wrap" />
+
+					<TextBlock Text="Дата старту" Style="{StaticResource FieldLabel}" />
+					<DatePicker Style="{StaticResource AppDatePicker}"
+                                SelectedDate="{Binding StartDate}" />
+
+					<TextBlock Text="Кількість сесій" Style="{StaticResource FieldLabel}" />
+					<ComboBox Style="{StaticResource FieldComboBox}"
+                              ItemsSource="{Binding CycleValues}"
+                              SelectedItem="{Binding SessionsCount}" />
+
+					<TextBlock Text="Інтервал між тренуваннями, днів" Style="{StaticResource FieldLabel}" />
+					<ComboBox Style="{StaticResource FieldComboBox}"
+                              ItemsSource="{Binding CycleValues}"
+                              SelectedItem="{Binding IntervalDays}" />
+
+					<TextBlock Text="Наприклад, інтервал 2 дні дає Пн / Ср / Пт."
+                               Style="{StaticResource StatusText}" />
+
+					<Button Content="Згенерувати мікроцикл сесій"
+                            Command="{Binding GenerateMicrocycleCommand}"
+                            Style="{StaticResource PrimaryButton}"
+                            Padding="16,8"
+                            Margin="0,16,0,0" />
+					</StackPanel>
+				</ScrollViewer>
+			</GroupBox>
+		</Grid>
+
+		<!-- Найближчі заплановані сесії -->
+		<GroupBox Grid.Row="2"
+                  Header="Найближчі заплановані сесії"
+                  Padding="8"
+                  Margin="0,0,0,12">
+			<DataGrid Style="{StaticResource AppDataGrid}"
+                      ItemsSource="{Binding UpcomingSessions}"
+                      AutoGenerateColumns="False"
+                      IsReadOnly="True"
+                      CanUserAddRows="False"
+                      CanUserDeleteRows="False"
+                      FontSize="13"
+                      Height="120">
+				<DataGrid.Columns>
+					<DataGridTextColumn Header="Дата"
+                                        Binding="{Binding ScheduledDate, StringFormat=dd.MM.yyyy}"
+                                        Width="110" />
+					<DataGridTextColumn Header="Тренування"
+                                        Binding="{Binding WorkoutName}"
+                                        Width="1.8*" />
+					<DataGridTextColumn Header="Вправ"
+                                        Binding="{Binding ExercisesCount}"
+                                        Width="70" />
+					<DataGridTextColumn Header="Статус"
+                                        Binding="{Binding StatusText}"
+                                        Width="130" />
+				</DataGrid.Columns>
+			</DataGrid>
+		</GroupBox>
+
+		<!-- Повідомлення про успіх / помилку -->
+		<StackPanel Grid.Row="3" Margin="0,0,0,10">
+			<TextBlock Text="{Binding StatusMessage}"
+                       Style="{StaticResource MessageText}"
+                       Foreground="{StaticResource SuccessBrush}"
+                       Margin="0,0,0,4" />
+			<TextBlock Text="{Binding ErrorMessage}"
+                       Style="{StaticResource MessageText}"
+                       Foreground="{StaticResource ErrorBrush}" />
+		</StackPanel>
+
+		<!-- Кнопки: «Оновити» (команда) і «Закрити» (IsCancel закриває діалог без code-behind) -->
+		<Grid Grid.Row="4">
+			<Grid.ColumnDefinitions>
+				<ColumnDefinition Width="*" />
+				<ColumnDefinition Width="Auto" />
+			</Grid.ColumnDefinitions>
+
+			<Button Grid.Column="0"
+                    Content="Оновити"
+                    Command="{Binding RefreshCommand}"
+                    HorizontalAlignment="Left"
+                    Style="{StaticResource SecondaryButton}"
+                    Padding="20,8" />
+
+			<Button Grid.Column="1"
+                    Content="Закрити"
+                    IsCancel="True"
+                    Style="{StaticResource PrimaryButton}"
+                    Padding="20,8" />
+		</Grid>
+	</Grid>
+</Window>

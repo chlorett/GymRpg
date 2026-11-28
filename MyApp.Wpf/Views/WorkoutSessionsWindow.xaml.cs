@@ -35,6 +35,14 @@ public partial class WorkoutSessionsWindow : Window
         await _viewModel.RefreshSessionsAsync();
     }
 
+    private async void OnMicrocycleClick(object sender, RoutedEventArgs e)
+    {
+        var window = _services.GetRequiredService<MicrocyclePlannerWindow>();
+        window.Owner = this;
+        window.ShowDialog();
+        await _viewModel.RefreshSessionsAsync();
+    }
+
     private void OnCloseClick(object sender, RoutedEventArgs e)
     {
         Close();
