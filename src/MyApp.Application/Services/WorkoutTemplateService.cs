@@ -266,6 +266,88 @@ public sealed class WorkoutTemplateService : IWorkoutTemplateService
         return OperationResult.Success();
     }
 
+    public async Task<OperationResult<WorkoutTemplateDetailsDto>> UpdateTemplateExerciseSchemeAsync(
+        UpdateTemplateSchemeRequest request,
+        CancellationToken ct = default)
+    {
+        if (request is null)
+        {
+            return RejectScheme(ErrorCodes.ValidationFailed, nameof(request), "Запит не може бути порожнім.", 0, 0);
+        }
+
+        int templateId = request.TemplateId;
+        int userId = request.UserId;
+
+        if (userId <= 0 || templateId <= 0 || request.ExerciseId <= 0)
+        {
+            return RejectScheme(
+                ErrorCodes.ValidationFailed, nameof(request), "Некоректні дані запиту.", templateId, userId);
+        }
+
+        if (request.TargetSets is < TemplateRules.MinTargetSets or > WorkoutRules.MaxSets)
+        {
+            return RejectScheme(
+                ErrorCodes.ValidationFailed,
+                nameof(request.TargetSets),
+                $"Підходів має бути від {TemplateRules.MinTargetSets} до {WorkoutRules.MaxSets}.",
+                templateId,
+                userId);
+        }
+
+        if (request.TargetReps is < WorkoutRules.MinReps or > WorkoutRules.MaxReps)
+        {
+            return RejectScheme(
+                ErrorCodes.ValidationFailed,
+                nameof(request.TargetReps),
+                $"Повторень має бути від {WorkoutRules.MinReps} до {WorkoutRules.MaxReps}.",
+                templateId,
+                userId);
+        }
+
+        var template = await _templates.GetByIdWithExercisesAsync(templateId, ct);
+        if (template is null)
+        {
+            return RejectScheme(
+                ErrorCodes.TemplateNotFound, nameof(request.TemplateId), "Шаблон тренування не знайдено.", templateId, userId);
+        }
+
+        if (template.TrainerId != userId)
+        {
+            return RejectScheme(
+                ErrorCodes.TemplateAccessDenied,
+                nameof(request.UserId),
+                "Ви можете редагувати лише власні шаблони тренувань.",
+                templateId,
+                userId);
+        }
+
+        bool exerciseInTemplate = template.WorkoutTemplateExercises.Any(e => e.ExerciseId == request.ExerciseId);
+        if (!exerciseInTemplate)
+        {
+            return RejectScheme(
+                ErrorCodes.ExerciseNotFound, nameof(request.ExerciseId), "Цієї вправи немає в шаблоні.", templateId, userId);
+        }
+
+        await _templates.UpdateExerciseSchemeAsync(
+            templateId, request.ExerciseId, request.TargetSets, request.TargetReps, ct);
+
+        var details = await GetTemplateDetailsAsync(templateId, userId, ct);
+        if (details is null)
+        {
+            return RejectScheme(
+                ErrorCodes.TemplateNotFound, nameof(request.TemplateId), "Шаблон тренування не знайдено.", templateId, userId);
+        }
+
+        _logger.LogInformation(
+            "Workout template scheme updated: template {TemplateId}, exercise {ExerciseId}, {Sets}x{Reps}",
+            templateId,
+            request.ExerciseId,
+            request.TargetSets,
+            request.TargetReps);
+
+        return OperationResult.Success(details);
+    }
+
     private static WorkoutTemplateSummaryDto MapToSummaryDto(WorkoutTemplate template)
     {
         var exercises = template.WorkoutTemplateExercises ?? Array.Empty<WorkoutTemplateExercise>();
@@ -430,5 +512,18 @@ public sealed class WorkoutTemplateService : IWorkoutTemplateService
             result.Field);
 
         return result;
+    }
+
+    private OperationResult<WorkoutTemplateDetailsDto> RejectScheme(
+        string errorCode, string field, string message, int templateId, int userId)
+    {
+        _logger.LogWarning(
+            "Workout template scheme update rejected: template {TemplateId}, user {UserId}, error {ErrorCode}, field {Field}",
+            templateId,
+            userId,
+            errorCode,
+            field);
+
+        return OperationResult.Fail<WorkoutTemplateDetailsDto>(errorCode, field, message);
     }
 }

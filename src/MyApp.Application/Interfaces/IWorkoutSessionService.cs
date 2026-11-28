@@ -1,4 +1,5 @@
 ﻿using MyApp.Application.Dtos;
+using MyApp.Domain.Entities;
 using MyApp.Domain.Enums;
 
 namespace MyApp.Application.Interfaces;
@@ -26,4 +27,12 @@ public interface IWorkoutSessionService
     Task<OperationResult<SessionExecutionSummaryDto>> CompleteSessionWithRecordsAsync(
         CompleteSessionExecutionRequest request,
         CancellationToken cancellationToken = default);
+
+    Task<OperationResult<MicrocycleGenerationResultDto>> GenerateMicrocycleSessionsAsync(
+        GenerateMicrocycleRequest request,
+        CancellationToken cancellationToken = default);
+
+    Task<OperationResult<MicrocycleOverviewDto>> GetMicrocycleTemplatesOverviewAsync(
+    int userId,
+    CancellationToken cancellationToken = default);
 }

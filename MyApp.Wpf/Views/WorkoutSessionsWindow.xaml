@@ -195,6 +195,11 @@
                 <Button Content="Скасувати"
                         Command="{Binding CancelCommand}"
                         Style="{StaticResource SecondaryButton}"
+                        Padding="16,8"
+                        Margin="0,0,10,0" />
+                <Button Content="Планувальник мікроциклів"
+                        Click="OnMicrocycleClick"
+                        Style="{StaticResource SecondaryButton}"
                         Padding="16,8" />
             </StackPanel>
 
