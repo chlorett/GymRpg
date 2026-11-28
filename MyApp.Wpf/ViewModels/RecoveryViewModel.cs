@@ -9,7 +9,7 @@ using MyApp.Wpf.Services;
 
 namespace MyApp.Wpf.ViewModels;
 
-public sealed class RecoveryViewModel : ObservableObject
+public sealed partial class RecoveryViewModel : ObservableObject
 {
     private const int DefaultDeloadPercent = 30;
 
@@ -17,17 +17,44 @@ public sealed class RecoveryViewModel : ObservableObject
     private readonly CurrentUserSession _userSession;
     private readonly ILogger<RecoveryViewModel> _logger;
 
+    [ObservableProperty]
     private int _selectedPeriodDays = 7;
+
+    [ObservableProperty]
     private int _currentStreakDays;
+
+    [ObservableProperty]
     private int _bestStreakDays;
+
+    [ObservableProperty]
     private int _workoutsInPeriod;
+
+    [ObservableProperty]
     private int _totalSetsInPeriod;
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(TotalVolumeInPeriodText))]
     private decimal _totalVolumeInPeriodKg;
+
+    [ObservableProperty]
     private int _earnedXpInPeriod;
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(ReadinessScoreText))]
     private int _readinessScorePercent = 100;
+
+    [ObservableProperty]
     private string _readinessSummaryText = "—";
+
+    [ObservableProperty]
     private string? _statusMessage;
+
+    [ObservableProperty]
     private string? _errorMessage;
+
+    [ObservableProperty]
+    [NotifyCanExecuteChangedFor(nameof(LoadOverviewCommand))]
+    [NotifyCanExecuteChangedFor(nameof(ApplyDeloadCommand))]
     private bool _isBusy;
 
     public RecoveryViewModel(
@@ -39,122 +66,73 @@ public sealed class RecoveryViewModel : ObservableObject
         _userSession = userSession ?? throw new ArgumentNullException(nameof(userSession));
         _logger = logger ?? throw new ArgumentNullException(nameof(logger));
 
-        LoadOverviewCommand = new AsyncRelayCommand(() => LoadOverviewAsync(preserveStatus: false), () => !IsBusy);
-        ApplyDeloadCommand = new AsyncRelayCommand(ApplyDeloadAsync, () => !IsBusy);
+        _ = LoadOverviewAsync();
     }
 
     public ObservableCollection<MuscleRecoveryStatusItemDto> MuscleRecoveryItems { get; } = new();
 
     public IReadOnlyList<int> PeriodDayOptions { get; } = new[] { 7, 14, 30 };
 
-    public int SelectedPeriodDays
-    {
-        get => _selectedPeriodDays;
-        set
-        {
-            if (SetProperty(ref _selectedPeriodDays, value))
-            {
-                _ = LoadOverviewAsync(preserveStatus: false);
-            }
-        }
-    }
-
-    public int CurrentStreakDays
-    {
-        get => _currentStreakDays;
-        set => SetProperty(ref _currentStreakDays, value);
-    }
-
-    public int BestStreakDays
-    {
-        get => _bestStreakDays;
-        set => SetProperty(ref _bestStreakDays, value);
-    }
-
-    public int WorkoutsInPeriod
-    {
-        get => _workoutsInPeriod;
-        set => SetProperty(ref _workoutsInPeriod, value);
-    }
-
-    public int TotalSetsInPeriod
-    {
-        get => _totalSetsInPeriod;
-        set => SetProperty(ref _totalSetsInPeriod, value);
-    }
-
-    public decimal TotalVolumeInPeriodKg
-    {
-        get => _totalVolumeInPeriodKg;
-        set
-        {
-            if (SetProperty(ref _totalVolumeInPeriodKg, value))
-            {
-                OnPropertyChanged(nameof(TotalVolumeInPeriodText));
-            }
-        }
-    }
-
     public string TotalVolumeInPeriodText => string.Create(
         CultureInfo.InvariantCulture,
         $"{TotalVolumeInPeriodKg:0.#} кг");
 
-    public int EarnedXpInPeriod
-    {
-        get => _earnedXpInPeriod;
-        set => SetProperty(ref _earnedXpInPeriod, value);
-    }
-
-    public int ReadinessScorePercent
-    {
-        get => _readinessScorePercent;
-        set
-        {
-            if (SetProperty(ref _readinessScorePercent, value))
-            {
-                OnPropertyChanged(nameof(ReadinessScoreText));
-            }
-        }
-    }
-
     public string ReadinessScoreText => $"{ReadinessScorePercent}%";
 
-    public string ReadinessSummaryText
+    [RelayCommand(CanExecute = nameof(CanExecuteCommands))]
+    public async Task LoadOverviewAsync()
     {
-        get => _readinessSummaryText;
-        set => SetProperty(ref _readinessSummaryText, value);
+        await LoadOverviewInternalAsync(preserveStatus: false);
     }
 
-    public string? StatusMessage
+    [RelayCommand(CanExecute = nameof(CanExecuteCommands))]
+    public async Task ApplyDeloadAsync()
     {
-        get => _statusMessage;
-        set => SetProperty(ref _statusMessage, value);
-    }
+        ErrorMessage = null;
+        StatusMessage = null;
+        IsBusy = true;
 
-    public string? ErrorMessage
-    {
-        get => _errorMessage;
-        set => SetProperty(ref _errorMessage, value);
-    }
-
-    public bool IsBusy
-    {
-        get => _isBusy;
-        set
+        try
         {
-            if (SetProperty(ref _isBusy, value))
+            var result = await _recoveryService.ApplyRecoveryDeloadAsync(
+                _userSession.UserId,
+                DefaultDeloadPercent);
+
+            if (!result.IsSuccess || result.Value is null)
             {
-                LoadOverviewCommand.NotifyCanExecuteChanged();
-                ApplyDeloadCommand.NotifyCanExecuteChanged();
+                _logger.LogWarning(
+                    "Помилка проведення Deload для UserId={UserId}: [{ErrorCode}] Field={Field} Message={Message}",
+                    _userSession.UserId,
+                    result.ErrorCode,
+                    result.Field,
+                    result.Message);
+                ErrorMessage = result.Message ?? "Не вдалося зареєструвати день відновлення.";
+                return;
             }
+
+            var deload = result.Value;
+            StatusMessage = $"День відновлення (Deload -{deload.ReductionPercent}%) застосовано! Сумарне навантаження знижено з {deload.PreviousTotalLoad:0.#} до {deload.NewTotalLoad:0.#} од. Новий індекс готовності: {deload.NewReadinessScorePercent}%.";
+            await LoadOverviewInternalAsync(preserveStatus: true);
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Непередбачена помилка під час проведення Deload");
+            ErrorMessage = "Не вдалося застосувати відновлення м'язів.";
+        }
+        finally
+        {
+            IsBusy = false;
         }
     }
 
-    public IAsyncRelayCommand LoadOverviewCommand { get; }
+    private bool CanExecuteCommands() => !IsBusy;
 
-    public IAsyncRelayCommand ApplyDeloadCommand { get; }
+    partial void OnSelectedPeriodDaysChanged(int value)
+    {
+        _ = LoadOverviewInternalAsync(preserveStatus: false);
+    }
 
-    public async Task LoadOverviewAsync(bool preserveStatus = false)
+    private async Task LoadOverviewInternalAsync(bool preserveStatus)
     {
         if (!preserveStatus)
         {
@@ -205,45 +183,6 @@ public sealed class RecoveryViewModel : ObservableObject
         {
             _logger.LogError(ex, "Помилка завантаження вікна активності та відновлення");
             ErrorMessage = "Сталася помилка при завантаженні даних активності та відновлення.";
-        }
-        finally
-        {
-            IsBusy = false;
-        }
-    }
-
-    public async Task ApplyDeloadAsync()
-    {
-        ErrorMessage = null;
-        StatusMessage = null;
-        IsBusy = true;
-
-        try
-        {
-            var result = await _recoveryService.ApplyRecoveryDeloadAsync(
-                _userSession.UserId,
-                DefaultDeloadPercent);
-
-            if (!result.IsSuccess || result.Value is null)
-            {
-                _logger.LogWarning(
-                    "Помилка проведення Deload для UserId={UserId}: [{ErrorCode}] Field={Field} Message={Message}",
-                    _userSession.UserId,
-                    result.ErrorCode,
-                    result.Field,
-                    result.Message);
-                ErrorMessage = result.Message ?? "Не вдалося зареєструвати день відновлення.";
-                return;
-            }
-
-            var deload = result.Value;
-            StatusMessage = $"День відновлення (Deload -{deload.ReductionPercent}%) застосовано! Сумарне навантаження знижено з {deload.PreviousTotalLoad:0.#} до {deload.NewTotalLoad:0.#} од. Новий індекс готовності: {deload.NewReadinessScorePercent}%.";
-            await LoadOverviewAsync(preserveStatus: true);
-        }
-        catch (Exception ex)
-        {
-            _logger.LogError(ex, "Непередбачена помилка під час проведення Deload");
-            ErrorMessage = "Не вдалося застосувати відновлення м'язів.";
         }
         finally
         {

@@ -9,8 +9,5 @@ public partial class StrengthStandardsWindow : Window
     {
         InitializeComponent();
         DataContext = viewModel;
-        Loaded += async (_, _) => await viewModel.LoadOverviewAsync();
     }
-
-    private void OnCloseClick(object sender, RoutedEventArgs e) => Close();
 }

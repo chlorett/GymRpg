@@ -123,7 +123,7 @@
             <StackPanel Grid.Column="0">
                 <TextBlock Text="Період аналізу (днів)" Style="{StaticResource FieldLabel}" />
                 <ComboBox ItemsSource="{Binding PeriodDayOptions}"
-                          SelectedItem="{Binding SelectedPeriodDays}"
+                          SelectedItem="{Binding SelectedPeriodDays, Mode=TwoWay}"
                           Style="{StaticResource FieldComboBox}" />
             </StackPanel>
 
@@ -176,7 +176,7 @@
             </DataGrid>
         </GroupBox>
 
-        <!-- Нижній рядок статусу та кнопка закриття -->
+        <!-- Нижній рядок статусу та кнопка оновлення -->
         <Grid Grid.Row="4">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*" />
@@ -195,8 +195,8 @@
             </StackPanel>
 
             <Button Grid.Column="1"
-                    Content="Закрити"
-                    Click="OnCloseClick"
+                    Content="Оновити дані"
+                    Command="{Binding LoadOverviewCommand}"
                     Style="{StaticResource SecondaryButton}"
                     Padding="24,8" />
         </Grid>

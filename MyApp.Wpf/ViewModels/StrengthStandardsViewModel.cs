@@ -9,25 +9,64 @@ using MyApp.Wpf.Services;
 
 namespace MyApp.Wpf.ViewModels;
 
-public sealed class StrengthStandardsViewModel : ObservableObject
+public sealed partial class StrengthStandardsViewModel : ObservableObject
 {
     private readonly IStrengthStandardsService _strengthService;
     private readonly CurrentUserSession _userSession;
     private readonly ILogger<StrengthStandardsViewModel> _logger;
 
+    [ObservableProperty]
+    [NotifyCanExecuteChangedFor(nameof(ResetFilterCommand))]
     private string _selectedRankFilter = "Усі";
+
+    [ObservableProperty]
+    [NotifyCanExecuteChangedFor(nameof(CalculateTargetCommand))]
     private ExerciseStrengthStandardItemDto? _selectedStandard;
+
+    [ObservableProperty]
+    [NotifyCanExecuteChangedFor(nameof(CalculateTargetCommand))]
     private int _targetReps = 5;
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(AthleteBodyWeightText))]
     private decimal _athleteBodyWeightKg = 75.0m;
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(BestRelativeRatioText))]
     private decimal _bestRelativeRatio;
+
+    [ObservableProperty]
     private string _overallStrengthRank = "Початківець";
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(BalanceDistributionText))]
     private int _pushSharePercent = 34;
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(BalanceDistributionText))]
     private int _pullSharePercent = 33;
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(BalanceDistributionText))]
     private int _legsSharePercent = 33;
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(SymmetryScoreText))]
     private int _symmetryScorePercent = 100;
+
+    [ObservableProperty]
     private string _symmetryAdviceText = "—";
+
+    [ObservableProperty]
     private string? _statusMessage;
+
+    [ObservableProperty]
     private string? _errorMessage;
+
+    [ObservableProperty]
+    [NotifyCanExecuteChangedFor(nameof(LoadOverviewCommand))]
+    [NotifyCanExecuteChangedFor(nameof(ResetFilterCommand))]
+    [NotifyCanExecuteChangedFor(nameof(CalculateTargetCommand))]
     private bool _isBusy;
 
     public StrengthStandardsViewModel(
@@ -39,10 +78,7 @@ public sealed class StrengthStandardsViewModel : ObservableObject
         _userSession = userSession ?? throw new ArgumentNullException(nameof(userSession));
         _logger = logger ?? throw new ArgumentNullException(nameof(logger));
 
-        LoadOverviewCommand = new AsyncRelayCommand(() => LoadOverviewAsync(preserveStatus: false), () => !IsBusy);
-        CalculateTargetCommand = new AsyncRelayCommand(
-            CalculateNextStandardTargetAsync,
-            () => !IsBusy && SelectedStandard is not null);
+        _ = LoadOverviewAsync();
     }
 
     public ObservableCollection<ExerciseStrengthStandardItemDto> ExerciseStandards { get; } = new();
@@ -58,163 +94,88 @@ public sealed class StrengthStandardsViewModel : ObservableObject
 
     public IReadOnlyList<int> TargetRepsOptions { get; } = new[] { 1, 3, 5, 8, 10, 12, 15 };
 
-    public string SelectedRankFilter
-    {
-        get => _selectedRankFilter;
-        set
-        {
-            if (SetProperty(ref _selectedRankFilter, value))
-            {
-                _ = LoadOverviewAsync(preserveStatus: false);
-            }
-        }
-    }
-
-    public ExerciseStrengthStandardItemDto? SelectedStandard
-    {
-        get => _selectedStandard;
-        set
-        {
-            if (SetProperty(ref _selectedStandard, value))
-            {
-                CalculateTargetCommand.NotifyCanExecuteChanged();
-            }
-        }
-    }
-
-    public int TargetReps
-    {
-        get => _targetReps;
-        set => SetProperty(ref _targetReps, value);
-    }
-
-    public decimal AthleteBodyWeightKg
-    {
-        get => _athleteBodyWeightKg;
-        set
-        {
-            if (SetProperty(ref _athleteBodyWeightKg, value))
-            {
-                OnPropertyChanged(nameof(AthleteBodyWeightText));
-            }
-        }
-    }
-
     public string AthleteBodyWeightText => string.Create(
         CultureInfo.InvariantCulture,
         $"{AthleteBodyWeightKg:0.#} кг");
-
-    public decimal BestRelativeRatio
-    {
-        get => _bestRelativeRatio;
-        set
-        {
-            if (SetProperty(ref _bestRelativeRatio, value))
-            {
-                OnPropertyChanged(nameof(BestRelativeRatioText));
-            }
-        }
-    }
 
     public string BestRelativeRatioText => string.Create(
         CultureInfo.InvariantCulture,
         $"{BestRelativeRatio:0.00}x власної ваги");
 
-    public string OverallStrengthRank
-    {
-        get => _overallStrengthRank;
-        set => SetProperty(ref _overallStrengthRank, value);
-    }
-
-    public int PushSharePercent
-    {
-        get => _pushSharePercent;
-        set
-        {
-            if (SetProperty(ref _pushSharePercent, value))
-            {
-                OnPropertyChanged(nameof(BalanceDistributionText));
-            }
-        }
-    }
-
-    public int PullSharePercent
-    {
-        get => _pullSharePercent;
-        set
-        {
-            if (SetProperty(ref _pullSharePercent, value))
-            {
-                OnPropertyChanged(nameof(BalanceDistributionText));
-            }
-        }
-    }
-
-    public int LegsSharePercent
-    {
-        get => _legsSharePercent;
-        set
-        {
-            if (SetProperty(ref _legsSharePercent, value))
-            {
-                OnPropertyChanged(nameof(BalanceDistributionText));
-            }
-        }
-    }
-
     public string BalanceDistributionText =>
         $"Push: {PushSharePercent}% · Pull: {PullSharePercent}% · Legs: {LegsSharePercent}%";
 
-    public int SymmetryScorePercent
-    {
-        get => _symmetryScorePercent;
-        set
-        {
-            if (SetProperty(ref _symmetryScorePercent, value))
-            {
-                OnPropertyChanged(nameof(SymmetryScoreText));
-            }
-        }
-    }
-
     public string SymmetryScoreText => $"{SymmetryScorePercent}%";
 
-    public string SymmetryAdviceText
+    [RelayCommand(CanExecute = nameof(CanLoadOverview))]
+    public async Task LoadOverviewAsync()
     {
-        get => _symmetryAdviceText;
-        set => SetProperty(ref _symmetryAdviceText, value);
+        await LoadOverviewInternalAsync(preserveStatus: false);
     }
 
-    public string? StatusMessage
+    [RelayCommand(CanExecute = nameof(CanResetFilter))]
+    public async Task ResetFilterAsync()
     {
-        get => _statusMessage;
-        set => SetProperty(ref _statusMessage, value);
+        SelectedRankFilter = "Усі";
+        await LoadOverviewInternalAsync(preserveStatus: false);
     }
 
-    public string? ErrorMessage
+    [RelayCommand(CanExecute = nameof(CanCalculateTarget))]
+    public async Task CalculateTargetAsync()
     {
-        get => _errorMessage;
-        set => SetProperty(ref _errorMessage, value);
-    }
-
-    public bool IsBusy
-    {
-        get => _isBusy;
-        set
+        if (SelectedStandard is null)
         {
-            if (SetProperty(ref _isBusy, value))
+            return;
+        }
+
+        ErrorMessage = null;
+        StatusMessage = null;
+        IsBusy = true;
+
+        try
+        {
+            var result = await _strengthService.CalculateNextStandardTargetAsync(
+                _userSession.UserId,
+                SelectedStandard.ExerciseId,
+                TargetReps);
+
+            if (!result.IsSuccess || result.Value is null)
             {
-                LoadOverviewCommand.NotifyCanExecuteChanged();
-                CalculateTargetCommand.NotifyCanExecuteChanged();
+                _logger.LogWarning(
+                    "Помилка розрахунку цільової робочої ваги для UserId={UserId}, ExerciseId={ExerciseId}: [{ErrorCode}] {Message}",
+                    _userSession.UserId,
+                    SelectedStandard.ExerciseId,
+                    result.ErrorCode,
+                    result.Message);
+                ErrorMessage = result.Message ?? "Не вдалося розрахувати цільову робочу вагу.";
+                return;
             }
+
+            StatusMessage = result.Value.PlanSummaryText;
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Непередбачена помилка при розрахунку цільової ваги");
+            ErrorMessage = "Не вдалося виконати розрахунок робочої ваги.";
+        }
+        finally
+        {
+            IsBusy = false;
         }
     }
 
-    public IAsyncRelayCommand LoadOverviewCommand { get; }
+    private bool CanLoadOverview() => !IsBusy;
 
-    public IAsyncRelayCommand CalculateTargetCommand { get; }
+    private bool CanResetFilter() => !IsBusy && !string.Equals(SelectedRankFilter, "Усі", StringComparison.OrdinalIgnoreCase);
 
-    public async Task LoadOverviewAsync(bool preserveStatus = false)
+    private bool CanCalculateTarget() => !IsBusy && SelectedStandard is not null && TargetReps is >= 1 and <= 20;
+
+    partial void OnSelectedRankFilterChanged(string value)
+    {
+        _ = LoadOverviewInternalAsync(preserveStatus: false);
+    }
+
+    private async Task LoadOverviewInternalAsync(bool preserveStatus)
     {
         if (!preserveStatus)
         {
@@ -267,49 +228,6 @@ public sealed class StrengthStandardsViewModel : ObservableObject
         {
             _logger.LogError(ex, "Помилка завантаження вікна силових стандартів");
             ErrorMessage = "Сталася помилка при завантаженні силових стандартів та симетрії.";
-        }
-        finally
-        {
-            IsBusy = false;
-        }
-    }
-
-    public async Task CalculateNextStandardTargetAsync()
-    {
-        if (SelectedStandard is null)
-        {
-            return;
-        }
-
-        ErrorMessage = null;
-        StatusMessage = null;
-        IsBusy = true;
-
-        try
-        {
-            var result = await _strengthService.CalculateNextStandardTargetAsync(
-                _userSession.UserId,
-                SelectedStandard.ExerciseId,
-                TargetReps);
-
-            if (!result.IsSuccess || result.Value is null)
-            {
-                _logger.LogWarning(
-                    "Помилка розрахунку цільової робочої ваги для UserId={UserId}, ExerciseId={ExerciseId}: [{ErrorCode}] {Message}",
-                    _userSession.UserId,
-                    SelectedStandard.ExerciseId,
-                    result.ErrorCode,
-                    result.Message);
-                ErrorMessage = result.Message ?? "Не вдалося розрахувати цільову робочу вагу.";
-                return;
-            }
-
-            StatusMessage = result.Value.PlanSummaryText;
-        }
-        catch (Exception ex)
-        {
-            _logger.LogError(ex, "Непередбачена помилка при розрахунку цільової ваги");
-            ErrorMessage = "Не вдалося виконати розрахунок робочої ваги.";
         }
         finally
         {
