@@ -125,13 +125,13 @@
             <StackPanel Grid.Column="0">
                 <TextBlock Text="Фільтр за розрядом" Style="{StaticResource FieldLabel}" />
                 <ComboBox ItemsSource="{Binding RankFilterOptions}"
-                          SelectedItem="{Binding SelectedRankFilter}"
+                          SelectedItem="{Binding SelectedRankFilter, Mode=TwoWay}"
                           Style="{StaticResource FieldComboBox}" />
             </StackPanel>
 
             <Button Grid.Column="2"
-                    Content="Оновити"
-                    Command="{Binding LoadOverviewCommand}"
+                    Content="Скинути фільтр"
+                    Command="{Binding ResetFilterCommand}"
                     Style="{StaticResource SecondaryButton}"
                     VerticalAlignment="Bottom"
                     Padding="16,8" />
@@ -192,7 +192,7 @@
             </DataGrid>
         </GroupBox>
 
-        <!-- Нижній рядок статусу та кнопка закриття -->
+        <!-- Нижній рядок статусу та команда оновлення -->
         <Grid Grid.Row="4">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*" />
@@ -211,8 +211,8 @@
             </StackPanel>
 
             <Button Grid.Column="1"
-                    Content="Закрити"
-                    Click="OnCloseClick"
+                    Content="Оновити дані"
+                    Command="{Binding LoadOverviewCommand}"
                     Style="{StaticResource SecondaryButton}"
                     Padding="24,8" />
         </Grid>
