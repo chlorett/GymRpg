@@ -76,6 +76,8 @@ public partial class App : System.Windows.Application
         services.AddTransient<GymStandingsViewModel>();
         services.AddTransient<DivisionQualificationWindow>();
         services.AddTransient<DivisionQualificationViewModel>();
+        services.AddTransient<HeadToHeadComparisonWindow>();
+        services.AddTransient<HeadToHeadComparisonViewModel>();
 
         // --- Назар ---
         services.AddTransient<TrackWorkoutWindow>();
