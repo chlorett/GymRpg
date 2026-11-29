@@ -51,6 +51,9 @@ public partial class MainWindow : Window
     private void OnDivisionQualificationClick(object sender, RoutedEventArgs e) =>
         _services.GetRequiredService<DivisionQualificationWindow>().Show();
 
+    private void OnHeadToHeadClick(object sender, RoutedEventArgs e) =>
+        _services.GetRequiredService<HeadToHeadComparisonWindow>().Show();
+
     private void OnMedalsClick(object sender, RoutedEventArgs e) =>
         _services.GetRequiredService<MedalsWindow>().Show();
 

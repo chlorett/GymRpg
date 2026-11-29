@@ -106,6 +106,8 @@
                                     Click="OnGymStandingsClick" />
                             <Button Content="Дивізіони та кваліфікація" Style="{StaticResource MenuItemButton}"
                                     Click="OnDivisionQualificationClick" />
+                            <Button Content="Дуелі та порівняння (Head-to-Head)" Style="{StaticResource MenuItemButton}"
+                                    Click="OnHeadToHeadClick" />
                             <Button Content="Медалі та досягнення" Style="{StaticResource MenuItemButton}"
                                     Click="OnMedalsClick" />
                             <Button Content="Аналітика м'язів" Style="{StaticResource MenuItemButton}"

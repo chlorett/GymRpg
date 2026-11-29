@@ -18,6 +18,7 @@ public static class DependencyInjection
         services.AddTransient<IGymModerationService, GymModerationService>();
         services.AddTransient<IGymStandingsService, GymStandingsService>();
         services.AddTransient<IDivisionQualificationService, DivisionQualificationService>();
+        services.AddTransient<IHeadToHeadComparisonService, HeadToHeadComparisonService>();
 
         // --- Софія: шаблони тренувань, профіль користувача та сесії ---
         services.AddTransient<IWorkoutTemplateService, WorkoutTemplateService>();
