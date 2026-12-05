@@ -24,10 +24,10 @@
        - Картка «Мій дивізіон і кваліфікація» (HighlightCardBorder + AppProgressBar з DivisionQualificationViewModel + кнопка відкриття DivisionQualificationWindow).
        - Картка «Дуелі (Head-to-Head) та модерація» з швидкими кнопками відкриття HeadToHeadComparisonWindow та GymModerationWindow.
 
-2. Екрани входу та акаунта (дуже важливо — це перше, що бачить викладач! Привести до єдиного стилю UI_CONTRACT.md):
+2. Екран зміни пароля (стартовий Split-Screen AuthWindow з 2-кроковою реєстрацією та входом уже реалізовано і підключено при запуску — його НЕ чіпай; за потреби уніфікуй також резервні LoginWindow/RegisterWindow):
+   - MyApp.Wpf/Views/ChangePasswordWindow.xaml
    - MyApp.Wpf/Views/LoginWindow.xaml
    - MyApp.Wpf/Views/RegisterWindow.xaml
-   - MyApp.Wpf/Views/ChangePasswordWindow.xaml
    Використовуй: AppWindow, CardBorder, FormTitle, FieldLabel, FieldTextBox, FieldPasswordBox, PrimaryButton, SecondaryButton, ErrorMessageText, SuccessMessageText.
 
 3. Соціальні та адмін-модалки (привести до єдиного стилю UI_CONTRACT.md):

@@ -62,7 +62,7 @@
                                  Checked="OnNavTabChecked" />
                 </StackPanel>
 
-                <!-- Права частина: статус користувача, Вхід/Реєстрація, Аватар (Вкладка 5) -->
+                <!-- Права частина: статус користувача, Вийти, Аватар (Вкладка 5) -->
                 <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
                     <TextBlock x:Name="ActiveUserText"
                                Text="athlete (ID: 1)"
@@ -72,10 +72,8 @@
                                TextTrimming="CharacterEllipsis"
                                MaxWidth="190"
                                Margin="0,0,12,0" />
-                    <Button Content="Вхід" Style="{StaticResource SecondaryButton}"
-                            MinHeight="34" Padding="14,4" Click="OnLoginClick" />
-                    <Button Content="Реєстрація" Style="{StaticResource SecondaryButton}"
-                            MinHeight="34" Padding="14,4" Margin="6,0,10,0" Click="OnRegisterClick" />
+                    <Button Content="Вийти" Style="{StaticResource SecondaryButton}"
+                            MinHeight="34" Padding="14,4" Margin="0,0,10,0" Click="OnLogoutClick" />
                     <RadioButton x:Name="ProfileNavButton"
                                  GroupName="MainNav"
                                  Style="{StaticResource AvatarNavRadioButton}"

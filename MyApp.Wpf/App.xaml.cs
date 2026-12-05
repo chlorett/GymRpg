@@ -39,7 +39,9 @@ public partial class App : System.Windows.Application
 
         await _host.StartAsync();
         await DatabaseInitializer.InitializeAsync(_host.Services);
-        _host.Services.GetRequiredService<MainWindow>().Show();
+        var authWindow = _host.Services.GetRequiredService<AuthWindow>();
+        MainWindow = authWindow;
+        authWindow.Show();
     }
 
     protected override async void OnExit(ExitEventArgs e)
@@ -61,6 +63,8 @@ public partial class App : System.Windows.Application
 
         services.AddSingleton<CurrentUserSession>();
         services.AddTransient<MainWindow>();
+        services.AddTransient<AuthWindow>();
+        services.AddTransient<AuthWindowViewModel>();
 
         // --- Вкладки одно­віконного Shell (Views/Tabs) ---
         services.AddTransient<HomeTabView>();

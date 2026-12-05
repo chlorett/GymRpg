@@ -92,9 +92,11 @@ public partial class MainWindow : Window
         };
     }
 
-    private void OnLoginClick(object sender, RoutedEventArgs e) =>
-        _services.GetRequiredService<LoginWindow>().Show();
-
-    private void OnRegisterClick(object sender, RoutedEventArgs e) =>
-        _services.GetRequiredService<RegisterWindow>().Show();
+    private void OnLogoutClick(object sender, RoutedEventArgs e)
+    {
+        var authWindow = _services.GetRequiredService<AuthWindow>();
+        System.Windows.Application.Current.MainWindow = authWindow;
+        authWindow.Show();
+        Close();
+    }
 }
