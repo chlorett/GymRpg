@@ -7,9 +7,9 @@
         mc:Ignorable="d"
         d:DataContext="{d:DesignInstance Type=viewModels:TrackWorkoutViewModel}"
         Style="{StaticResource AppWindow}"
-        Title="Збереження результатів тренування - PulseForge"
-        Height="580" Width="640"
-        MinHeight="450" MinWidth="500"
+        Title="Збереження результатів тренування — PulseForge"
+        Height="620" Width="700"
+        MinHeight="500" MinWidth="560"
         WindowStartupLocation="CenterScreen">
     <Grid Margin="24">
         <Grid.RowDefinitions>
@@ -18,68 +18,63 @@
             <RowDefinition Height="*" />
             <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
-            <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
 
         <!-- Заголовок -->
         <StackPanel Grid.Row="0" Margin="0,0,0,16">
             <TextBlock Text="Збереження тренування"
-                       FontSize="22"
-                       FontWeight="Bold"
-                       Style="{StaticResource FormTitle}" />
+                       Style="{StaticResource FormTitle}"
+                       Margin="0" />
             <TextBlock Text="{Binding CurrentUserInfo}"
-                       Foreground="#718096"
-                       FontSize="13"
-                       Margin="0,4,0,0" />
+                       Style="{StaticResource FormSubtitle}" />
         </StackPanel>
 
         <!-- Вибір вправи -->
-        <StackPanel Grid.Row="1" Margin="0,0,0,16">
-            <TextBlock Text="Оберіть вправу:"
-                       FontWeight="SemiBold"
-                       Margin="0,0,0,6"
-                       Style="{StaticResource FieldLabel}" />
-            <ComboBox ItemsSource="{Binding Exercises}"
-                      SelectedItem="{Binding SelectedExercise}"
-                      DisplayMemberPath="Name"
-                      Style="{StaticResource FieldComboBox}"
-                      FontSize="14" />
-        </StackPanel>
+        <Border Grid.Row="1"
+                Style="{StaticResource StatCardBorder}"
+                Margin="0,0,0,14">
+            <StackPanel>
+                <TextBlock Text="ОБЕРІТЬ ВПРАВУ"
+                           Style="{StaticResource FilterLabel}" />
+                <ComboBox ItemsSource="{Binding Exercises}"
+                          SelectedItem="{Binding SelectedExercise}"
+                          DisplayMemberPath="Name"
+                          Style="{StaticResource FieldComboBox}" />
+            </StackPanel>
+        </Border>
 
         <!-- Таблиця підходів -->
-        <GroupBox Grid.Row="2" Header="Підходи (Sets)" Margin="0,0,0,12" Padding="8">
+        <GroupBox Grid.Row="2"
+                  Header="Підходи (Sets)"
+                  Style="{StaticResource AppGroupBox}"
+                  Margin="0,0,0,14">
             <DataGrid ItemsSource="{Binding Sets}"
                       Style="{StaticResource AppDataGrid}"
                       AutoGenerateColumns="False"
                       CanUserAddRows="False"
-                      CanUserDeleteRows="False"
-                      HeadersVisibility="Column"
-                      GridLinesVisibility="Horizontal"
-                      RowHeaderWidth="0"
-                      FontSize="14"
-                      BorderThickness="1"
-                      BorderBrush="#DDDDDD">
+                      CanUserDeleteRows="False">
                 <DataGrid.Columns>
                     <DataGridTextColumn Header="#"
                                         Binding="{Binding SetNumber}"
                                         IsReadOnly="True"
-                                        Width="50" />
+                                        Width="55" />
                     <DataGridTextColumn Header="Вага (кг)"
                                         Binding="{Binding Weight, UpdateSourceTrigger=PropertyChanged}"
                                         Width="*" />
                     <DataGridTextColumn Header="Повторення"
                                         Binding="{Binding Reps, UpdateSourceTrigger=PropertyChanged}"
                                         Width="*" />
-                    <DataGridTemplateColumn Header="Дії" Width="90">
+                    <DataGridTemplateColumn Header="Дії" Width="110">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
                                 <Button Content="Видалити"
                                         Command="{Binding DataContext.RemoveSetCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}"
                                         CommandParameter="{Binding}"
-                                        Margin="4,2"
-                                        Padding="6,2"
-                                        Background="#FFEEEE"
-                                        Foreground="#AA0000" />
+                                        Style="{StaticResource InlineDangerButton}"
+                                        MinHeight="28"
+                                        Padding="10,3"
+                                        FontSize="12"
+                                        Margin="4,2" />
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                     </DataGridTemplateColumn>
@@ -87,63 +82,33 @@
             </DataGrid>
         </GroupBox>
 
-        <!-- Кнопка додавання підходу -->
-        <Button Grid.Row="3"
-                Content="+ Додати підхід"
-                Command="{Binding AddSetCommand}"
-                HorizontalAlignment="Left"
-                Padding="12,6"
-                Margin="0,0,0,16"
-                Style="{StaticResource SecondaryButton}" />
-
         <!-- Повідомлення про статус / помилки -->
-        <StackPanel Grid.Row="4" Margin="0,0,0,12">
+        <StackPanel Grid.Row="3" Margin="0,0,0,12">
             <TextBlock Text="{Binding ErrorMessage}"
-                       Foreground="Crimson"
-                       FontWeight="SemiBold"
-                       TextWrapping="Wrap"
-                       Margin="0,0,0,4">
-                <TextBlock.Style>
-                    <Style TargetType="TextBlock" BasedOn="{StaticResource FieldError}">
-                        <Style.Triggers>
-                            <Trigger Property="Text" Value="">
-                                <Setter Property="Visibility" Value="Collapsed" />
-                            </Trigger>
-                            <Trigger Property="Text" Value="{x:Null}">
-                                <Setter Property="Visibility" Value="Collapsed" />
-                            </Trigger>
-                        </Style.Triggers>
-                    </Style>
-                </TextBlock.Style>
-            </TextBlock>
-
+                       Style="{StaticResource ErrorMessageText}" />
             <TextBlock Text="{Binding StatusMessage}"
-                       Foreground="ForestGreen"
-                       FontWeight="SemiBold"
-                       TextWrapping="Wrap"
-                       Margin="0,0,0,4">
-                <TextBlock.Style>
-                    <Style TargetType="TextBlock" BasedOn="{StaticResource StatusText}">
-                        <Style.Triggers>
-                            <Trigger Property="Text" Value="">
-                                <Setter Property="Visibility" Value="Collapsed" />
-                            </Trigger>
-                            <Trigger Property="Text" Value="{x:Null}">
-                                <Setter Property="Visibility" Value="Collapsed" />
-                            </Trigger>
-                        </Style.Triggers>
-                    </Style>
-                </TextBlock.Style>
-            </TextBlock>
+                       Style="{StaticResource SuccessMessageText}" />
         </StackPanel>
 
-        <!-- Кнопка збереження -->
-        <Button Grid.Row="5"
-                Content="Зберегти тренування"
-                Command="{Binding SaveCommand}"
-                Padding="16,10"
-                FontSize="15"
-                FontWeight="Bold"
-                Style="{StaticResource PrimaryButton}" />
+        <!-- Нижня панель кнопок -->
+        <Grid Grid.Row="4">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <Button Grid.Column="0"
+                    Content="+ Додати підхід"
+                    Command="{Binding AddSetCommand}"
+                    Style="{StaticResource SecondaryButton}"
+                    Padding="18,8" />
+
+            <Button Grid.Column="2"
+                    Content="Зберегти тренування"
+                    Command="{Binding SaveCommand}"
+                    Style="{StaticResource PrimaryButton}"
+                    Padding="24,8" />
+        </Grid>
     </Grid>
 </Window>

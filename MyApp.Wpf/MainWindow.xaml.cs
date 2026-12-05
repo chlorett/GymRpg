@@ -2,6 +2,7 @@ using System.Windows;
 using Microsoft.Extensions.DependencyInjection;
 using MyApp.Wpf.Services;
 using MyApp.Wpf.Views;
+using MyApp.Wpf.Views.Tabs;
 
 namespace MyApp.Wpf;
 
@@ -9,6 +10,7 @@ public partial class MainWindow : Window
 {
     private readonly IServiceProvider _services;
     private readonly CurrentUserSession _userSession;
+    private string _currentTabKey = "Home";
 
     public MainWindow(IServiceProvider services, CurrentUserSession userSession)
     {
@@ -16,15 +18,78 @@ public partial class MainWindow : Window
         _services = services;
         _userSession = userSession;
         UpdateActiveUserDisplay();
-        _userSession.SessionChanged += UpdateActiveUserDisplay;
+        _userSession.SessionChanged += OnSessionChanged;
+        ShowTab("Home");
+    }
+
+    private static string GetInitials(string? userName)
+    {
+        if (string.IsNullOrWhiteSpace(userName))
+        {
+            return "PF";
+        }
+
+        return userName.Length >= 2
+            ? userName[..2].ToUpperInvariant()
+            : userName.ToUpperInvariant();
+    }
+
+    private void OnSessionChanged()
+    {
+        Dispatcher.Invoke(() =>
+        {
+            UpdateActiveUserDisplay();
+            ShowTab(_currentTabKey);
+        });
     }
 
     private void UpdateActiveUserDisplay()
     {
-        Dispatcher.Invoke(() =>
+        ActiveUserText.Text = $"{_userSession.UserName} (ID: {_userSession.UserId})";
+        AvatarInitialsText.Text = GetInitials(_userSession.UserName);
+    }
+
+    private void OnNavTabChecked(object sender, RoutedEventArgs e)
+    {
+        if (!IsLoaded)
         {
-            ActiveUserText.Text = $"Поточний атлет: {_userSession.UserName} (ID: {_userSession.UserId}) | Тренер: {_userSession.TrainerName} (ID: {_userSession.TrainerId})";
-        });
+            return;
+        }
+
+        if (ReferenceEquals(sender, HomeNavButton))
+        {
+            ShowTab("Home");
+        }
+        else if (ReferenceEquals(sender, CalendarNavButton))
+        {
+            ShowTab("Calendar");
+        }
+        else if (ReferenceEquals(sender, LeaderboardNavButton))
+        {
+            ShowTab("Leaderboard");
+        }
+        else if (ReferenceEquals(sender, AnalyticsNavButton))
+        {
+            ShowTab("Analytics");
+        }
+        else if (ReferenceEquals(sender, ProfileNavButton))
+        {
+            ShowTab("Profile");
+        }
+    }
+
+    private void ShowTab(string tabKey)
+    {
+        _currentTabKey = tabKey;
+        ActiveTabHost.Content = tabKey switch
+        {
+            "Home" => _services.GetRequiredService<HomeTabView>(),
+            "Calendar" => _services.GetRequiredService<CalendarTabView>(),
+            "Leaderboard" => _services.GetRequiredService<LeaderboardTabView>(),
+            "Analytics" => _services.GetRequiredService<AnalyticsTabView>(),
+            "Profile" => _services.GetRequiredService<ProfileRecoveryTabView>(),
+            _ => _services.GetRequiredService<HomeTabView>(),
+        };
     }
 
     private void OnLoginClick(object sender, RoutedEventArgs e) =>
@@ -32,61 +97,4 @@ public partial class MainWindow : Window
 
     private void OnRegisterClick(object sender, RoutedEventArgs e) =>
         _services.GetRequiredService<RegisterWindow>().Show();
-
-    private void OnTrackWorkoutClick(object sender, RoutedEventArgs e) =>
-        _services.GetRequiredService<TrackWorkoutWindow>().Show();
-
-    private void OnExerciseCatalogClick(object sender, RoutedEventArgs e) =>
-        _services.GetRequiredService<ExerciseCatalogWindow>().Show();
-
-    private void OnUserProgressClick(object sender, RoutedEventArgs e) =>
-        _services.GetRequiredService<UserProgressWindow>().Show();
-
-    private void OnLeaderboardClick(object sender, RoutedEventArgs e) =>
-        _services.GetRequiredService<LeaderboardWindow>().Show();
-
-    private void OnGymStandingsClick(object sender, RoutedEventArgs e) =>
-        _services.GetRequiredService<GymStandingsWindow>().Show();
-
-    private void OnDivisionQualificationClick(object sender, RoutedEventArgs e) =>
-        _services.GetRequiredService<DivisionQualificationWindow>().Show();
-
-    private void OnHeadToHeadClick(object sender, RoutedEventArgs e) =>
-        _services.GetRequiredService<HeadToHeadComparisonWindow>().Show();
-
-    private void OnMedalsClick(object sender, RoutedEventArgs e) =>
-        _services.GetRequiredService<MedalsWindow>().Show();
-
-    private void OnMuscleLoadClick(object sender, RoutedEventArgs e) =>
-        _services.GetRequiredService<MuscleLoadWindow>().Show();
-
-    private void OnPersonalRecordsClick(object sender, RoutedEventArgs e) =>
-        _services.GetRequiredService<PersonalRecordsWindow>().Show();
-
-    private void OnRecoveryClick(object sender, RoutedEventArgs e) =>
-        _services.GetRequiredService<RecoveryWindow>().Show();
-
-    private void OnStrengthStandardsClick(object sender, RoutedEventArgs e) =>
-        _services.GetRequiredService<StrengthStandardsWindow>().Show();
-
-    private void OnCreateTemplateClick(object sender, RoutedEventArgs e) =>
-        _services.GetRequiredService<CreateTemplateWindow>().Show();
-
-    private void OnManageTemplatesClick(object sender, RoutedEventArgs e) =>
-        _services.GetRequiredService<WorkoutTemplatesWindow>().Show();
-
-    private void OnProfileClick(object sender, RoutedEventArgs e) =>
-        _services.GetRequiredService<ProfileWindow>().Show();
-
-    private void OnChangePasswordClick(object sender, RoutedEventArgs e) =>
-        _services.GetRequiredService<ChangePasswordWindow>().Show();
-
-    private void OnAffiliationClick(object sender, RoutedEventArgs e) =>
-        _services.GetRequiredService<AccountAffiliationWindow>().Show();
-
-    private void OnGymModerationClick(object sender, RoutedEventArgs e) =>
-        _services.GetRequiredService<GymModerationWindow>().Show();
-
-    private void OnWorkoutSessionsClick(object sender, RoutedEventArgs e) =>
-        _services.GetRequiredService<WorkoutSessionsWindow>().Show();
 }

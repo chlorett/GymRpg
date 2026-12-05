@@ -8,8 +8,8 @@
         d:DataContext="{d:DesignInstance Type=viewModels:MuscleLoadViewModel}"
         Style="{StaticResource AppWindow}"
         Title="Аналітика м'язів та баланс навантаження — PulseForge"
-        Height="660" Width="840"
-        MinHeight="540" MinWidth="700"
+        Height="680" Width="880"
+        MinHeight="560" MinWidth="720"
         WindowStartupLocation="CenterScreen">
     <Grid Margin="24">
         <Grid.RowDefinitions>
@@ -22,39 +22,28 @@
         </Grid.RowDefinitions>
 
         <!-- Заголовок -->
-        <StackPanel Grid.Row="0" Margin="0,0,0,12">
+        <StackPanel Grid.Row="0" Margin="0,0,0,14">
             <TextBlock Text="Аналітика м'язового навантаження"
                        Style="{StaticResource FormTitle}"
                        Margin="0" />
             <TextBlock Text="Контролюйте розподіл тренувального обсягу за групами м'язів та підтримуйте гармонійний розвиток тіла"
-                       Foreground="{StaticResource TextSecondaryBrush}"
-                       FontSize="13"
-                       Margin="0,4,0,0" />
+                       Style="{StaticResource FormSubtitle}" />
         </StackPanel>
 
         <!-- Картка зведеної аналітики -->
         <Border Grid.Row="1"
-                Background="{StaticResource SurfaceBrush}"
-                BorderBrush="{StaticResource AccentBrush}"
-                BorderThickness="1.5"
-                CornerRadius="8"
-                Padding="16,12"
-                Margin="0,0,0,12">
+                Style="{StaticResource HighlightCardBorder}"
+                Margin="0,0,0,14">
             <Grid>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="Auto" />
                     <ColumnDefinition Width="16" />
                     <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="16" />
                     <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
 
-                <Border Grid.Column="0"
-                        Background="#FFF3EE"
-                        BorderBrush="{StaticResource AccentBrush}"
-                        BorderThickness="1"
-                        CornerRadius="8"
-                        Padding="14,8"
-                        VerticalAlignment="Center">
+                <Border Grid.Column="0" Style="{StaticResource AccentBadgeBorder}">
                     <TextBlock Text="{Binding ActiveGroupsBadge}"
                                FontSize="20"
                                FontWeight="Bold"
@@ -64,71 +53,66 @@
 
                 <StackPanel Grid.Column="2" VerticalAlignment="Center">
                     <TextBlock Text="{Binding SummaryHeaderText}"
-                               FontSize="15"
+                               FontSize="16"
                                FontWeight="Bold"
                                Foreground="{StaticResource TextPrimaryBrush}" />
                     <TextBlock Text="{Binding SummaryDetailsText}"
-                               FontSize="13"
-                               Foreground="{StaticResource TextSecondaryBrush}"
-                               Margin="0,3,0,0" />
+                               Style="{StaticResource StatCardSubtext}" />
                 </StackPanel>
 
-                <Button Grid.Column="3"
+                <Button Grid.Column="4"
                         Content="Перерахувати навантаження"
                         Command="{Binding RecalculateCommand}"
                         Style="{StaticResource PrimaryButton}"
-                        Padding="16,8"
+                        Padding="18,8"
                         VerticalAlignment="Center" />
             </Grid>
         </Border>
 
         <!-- Панель фільтрації -->
-        <Grid Grid.Row="2" Margin="0,0,0,12">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="Auto" />
-                <ColumnDefinition Width="12" />
-                <ColumnDefinition Width="220" />
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="Auto" />
-            </Grid.ColumnDefinitions>
+        <Border Grid.Row="2"
+                Style="{StaticResource StatCardBorder}"
+                Padding="16,10"
+                Margin="0,0,0,14">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="12" />
+                    <ColumnDefinition Width="220" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
 
-            <TextBlock Grid.Column="0"
-                       Text="Фільтр груп м'язів:"
-                       VerticalAlignment="Center"
-                       FontWeight="SemiBold"
-                       Foreground="{StaticResource TextPrimaryBrush}" />
+                <TextBlock Grid.Column="0"
+                           Text="Фільтр груп м'язів:"
+                           VerticalAlignment="Center"
+                           FontWeight="SemiBold"
+                           Foreground="{StaticResource TextPrimaryBrush}" />
 
-            <ComboBox Grid.Column="2"
-                      ItemsSource="{Binding StatusFilterOptions}"
-                      SelectedItem="{Binding SelectedStatusFilter}"
-                      Style="{StaticResource FieldComboBox}"
-                      VerticalContentAlignment="Center" />
+                <ComboBox Grid.Column="2"
+                          ItemsSource="{Binding StatusFilterOptions}"
+                          SelectedItem="{Binding SelectedStatusFilter}"
+                          Style="{StaticResource FieldComboBox}" />
 
-            <Button Grid.Column="4"
-                    Content="Оновити дані"
-                    Command="{Binding LoadOverviewCommand}"
-                    Padding="14,8"
-                    Style="{StaticResource SecondaryButton}" />
-        </Grid>
+                <Button Grid.Column="4"
+                        Content="Оновити дані"
+                        Command="{Binding LoadOverviewCommand}"
+                        Padding="16,8"
+                        Style="{StaticResource SecondaryButton}" />
+            </Grid>
+        </Border>
 
         <!-- Таблиця розподілу м'язового навантаження -->
         <GroupBox Grid.Row="3"
                   Header="Розподіл навантаження по групах м'язів"
-                  Padding="8"
+                  Style="{StaticResource AppGroupBox}"
                   Margin="0,0,0,12">
             <DataGrid ItemsSource="{Binding MuscleGroups}"
                       Style="{StaticResource AppDataGrid}"
                       AutoGenerateColumns="False"
                       IsReadOnly="True"
                       CanUserAddRows="False"
-                      CanUserDeleteRows="False"
-                      HeadersVisibility="Column"
-                      GridLinesVisibility="Horizontal"
-                      RowHeaderWidth="0"
-                      FontSize="13"
-                      Background="{StaticResource SurfaceBrush}"
-                      BorderBrush="{StaticResource BorderBrushLight}"
-                      BorderThickness="1">
+                      CanUserDeleteRows="False">
                 <DataGrid.Columns>
                     <DataGridTextColumn Header="Група м'язів"
                                         Binding="{Binding MuscleGroupName}"
@@ -139,15 +123,13 @@
                     <DataGridTextColumn Header="Обсяг та частка"
                                         Binding="{Binding LoadText}"
                                         Width="150" />
-                    <DataGridTemplateColumn Header="Частка у балансі" Width="170">
+                    <DataGridTemplateColumn Header="Частка у балансі" Width="175">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
-                                <ProgressBar Minimum="0"
-                                             Maximum="100"
-                                             Value="{Binding SharePercent, Mode=OneWay}"
-                                             Height="12"
-                                             Margin="8,4"
-                                             Foreground="{StaticResource AccentBrush}" />
+                                <ProgressBar Value="{Binding SharePercent, Mode=OneWay}"
+                                             Style="{StaticResource AppProgressBar}"
+                                             Height="10"
+                                             Margin="8,4" />
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                     </DataGridTemplateColumn>
@@ -159,43 +141,11 @@
         </GroupBox>
 
         <!-- Повідомлення про статус / помилку -->
-        <StackPanel Grid.Row="4" Margin="0,0,0,10">
+        <StackPanel Grid.Row="4" Margin="0,0,0,8">
             <TextBlock Text="{Binding StatusMessage}"
-                       Foreground="#2F855A"
-                       FontWeight="SemiBold"
-                       TextWrapping="Wrap"
-                       Margin="0,0,0,4">
-                <TextBlock.Style>
-                    <Style TargetType="TextBlock">
-                        <Style.Triggers>
-                            <Trigger Property="Text" Value="">
-                                <Setter Property="Visibility" Value="Collapsed" />
-                            </Trigger>
-                            <Trigger Property="Text" Value="{x:Null}">
-                                <Setter Property="Visibility" Value="Collapsed" />
-                            </Trigger>
-                        </Style.Triggers>
-                    </Style>
-                </TextBlock.Style>
-            </TextBlock>
-
+                       Style="{StaticResource SuccessMessageText}" />
             <TextBlock Text="{Binding ErrorMessage}"
-                       Foreground="{StaticResource ErrorBrush}"
-                       FontWeight="SemiBold"
-                       TextWrapping="Wrap">
-                <TextBlock.Style>
-                    <Style TargetType="TextBlock">
-                        <Style.Triggers>
-                            <Trigger Property="Text" Value="">
-                                <Setter Property="Visibility" Value="Collapsed" />
-                            </Trigger>
-                            <Trigger Property="Text" Value="{x:Null}">
-                                <Setter Property="Visibility" Value="Collapsed" />
-                            </Trigger>
-                        </Style.Triggers>
-                    </Style>
-                </TextBlock.Style>
-            </TextBlock>
+                       Style="{StaticResource ErrorMessageText}" />
         </StackPanel>
 
         <!-- Кнопки дій -->
@@ -205,7 +155,7 @@
             <Button Content="Закрити"
                     Click="OnCloseClick"
                     Style="{StaticResource PrimaryButton}"
-                    Padding="20,8" />
+                    Padding="22,8" />
         </StackPanel>
     </Grid>
 </Window>

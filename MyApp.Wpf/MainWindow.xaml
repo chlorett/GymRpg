@@ -2,9 +2,9 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Style="{StaticResource AppWindow}"
-        Title="PulseForge" Height="560" Width="1040"
+        Title="PulseForge" Height="760" Width="1240"
         Icon="/Resources/Icon/logo.png"
-        MinHeight="560" MinWidth="820"
+        MinHeight="640" MinWidth="1000"
         WindowStartupLocation="CenterScreen">
     <Grid>
         <Grid.RowDefinitions>
@@ -12,12 +12,12 @@
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
 
-        <!-- ===== Верхня панель ===== -->
+        <!-- ===== Верхня панель навігації (5-вкладковий Shell) ===== -->
         <Border Grid.Row="0"
                 Background="{StaticResource SurfaceBrush}"
                 BorderBrush="{StaticResource BorderBrushLight}"
                 BorderThickness="0,0,0,1"
-                Padding="28,14">
+                Padding="24,10">
             <Grid>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="Auto" />
@@ -25,118 +25,72 @@
                     <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
 
+                <!-- Логотип -->
                 <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
-                    <Image Source="/Resources/Icon/logo.png" Height="32"
+                    <Image Source="/Resources/Icon/logo.png" Height="30"
                            RenderOptions.BitmapScalingMode="HighQuality" />
                     <TextBlock Text="PulseForge" Style="{StaticResource FormTitle}"
-                               Margin="10,0,0,0" VerticalAlignment="Center" />
+                               FontSize="22" Margin="10,0,0,0" VerticalAlignment="Center" />
                 </StackPanel>
 
-                <!-- x:Name залишаємо, його використовує code-behind -->
-                <TextBlock Grid.Column="1" x:Name="ActiveUserText"
-                           Text="Поточний атлет: athlete (ID: 1) | Тренер: coach_ivan (ID: 2)"
-                           HorizontalAlignment="Right"
-                           VerticalAlignment="Center"
-                           Foreground="{StaticResource TextSecondaryBrush}"
-                           FontSize="12"
-                           TextTrimming="CharacterEllipsis"
-                           Margin="24,0,16,0" />
+                <!-- 4 центральні вкладки -->
+                <StackPanel Grid.Column="1" Orientation="Horizontal"
+                            HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <RadioButton x:Name="HomeNavButton"
+                                 GroupName="MainNav"
+                                 Content="🏠  Головна"
+                                 Style="{StaticResource TopNavTabRadioButton}"
+                                 IsChecked="True"
+                                 Checked="OnNavTabChecked" />
+                    <RadioButton x:Name="CalendarNavButton"
+                                 GroupName="MainNav"
+                                 Content="📅  Календар"
+                                 Style="{StaticResource TopNavTabRadioButton}"
+                                 Margin="6,0,0,0"
+                                 Checked="OnNavTabChecked" />
+                    <RadioButton x:Name="LeaderboardNavButton"
+                                 GroupName="MainNav"
+                                 Content="🏆  Рейтинги"
+                                 Style="{StaticResource TopNavTabRadioButton}"
+                                 Margin="6,0,0,0"
+                                 Checked="OnNavTabChecked" />
+                    <RadioButton x:Name="AnalyticsNavButton"
+                                 GroupName="MainNav"
+                                 Content="📈  Аналітика"
+                                 Style="{StaticResource TopNavTabRadioButton}"
+                                 Margin="6,0,0,0"
+                                 Checked="OnNavTabChecked" />
+                </StackPanel>
 
+                <!-- Права частина: статус користувача, Вхід/Реєстрація, Аватар (Вкладка 5) -->
                 <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock x:Name="ActiveUserText"
+                               Text="athlete (ID: 1)"
+                               VerticalAlignment="Center"
+                               Foreground="{StaticResource TextSecondaryBrush}"
+                               FontSize="12"
+                               TextTrimming="CharacterEllipsis"
+                               MaxWidth="190"
+                               Margin="0,0,12,0" />
                     <Button Content="Вхід" Style="{StaticResource SecondaryButton}"
-                            MinHeight="34" Padding="18,4" Click="OnLoginClick" />
+                            MinHeight="34" Padding="14,4" Click="OnLoginClick" />
                     <Button Content="Реєстрація" Style="{StaticResource SecondaryButton}"
-                            MinHeight="34" Padding="18,4" Margin="8,0,0,0" Click="OnRegisterClick" />
+                            MinHeight="34" Padding="14,4" Margin="6,0,10,0" Click="OnRegisterClick" />
+                    <RadioButton x:Name="ProfileNavButton"
+                                 GroupName="MainNav"
+                                 Style="{StaticResource AvatarNavRadioButton}"
+                                 ToolTip="Профіль та Карта відновлення м'язів"
+                                 Checked="OnNavTabChecked">
+                        <TextBlock x:Name="AvatarInitialsText"
+                                   Text="AT"
+                                   FontWeight="Bold"
+                                   FontSize="13" />
+                    </RadioButton>
                 </StackPanel>
             </Grid>
         </Border>
 
-        <!-- ===== Контент ===== -->
-        <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="0,67,0,58" Grid.RowSpan="2">
-            <StackPanel Margin="32,24" MaxWidth="1000">
-
-                <!-- Головна дія -->
-                <Border Background="{StaticResource AccentBrush}"
-                        CornerRadius="12" Padding="28,24" Margin="8,0,8,8">
-                    <Grid>
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*" />
-                            <ColumnDefinition Width="Auto" />
-                        </Grid.ColumnDefinitions>
-                        <StackPanel Grid.Column="0" VerticalAlignment="Center">
-                            <TextBlock Text="Готовий до тренування?"
-                                       FontSize="22" FontWeight="SemiBold" Foreground="White" />
-                            <TextBlock Text="Занотуй підходи та дивись, як росте твій рівень."
-                                       FontSize="13" Foreground="White" Opacity="0.85"
-                                       Margin="0,4,0,0" TextWrapping="Wrap" />
-                        </StackPanel>
-                        <Button Grid.Column="1" Content="Нове тренування"
-                                Style="{StaticResource SecondaryButton}"
-                                FontWeight="SemiBold" Padding="26,8" MinHeight="44"
-                                VerticalAlignment="Center"
-                                Click="OnTrackWorkoutClick" />
-                    </Grid>
-                </Border>
-
-                <!-- Картки розділів -->
-                <UniformGrid Columns="3">
-
-                    <Border Style="{StaticResource CardBorder}">
-                        <StackPanel>
-                            <TextBlock Text="Тренування" Style="{StaticResource CardTitle}" />
-                            <Button Content="Каталог вправ" Style="{StaticResource MenuItemButton}"
-                                     Click="OnExerciseCatalogClick" />
-                            <Button Content="Шаблон тренування" Style="{StaticResource MenuItemButton}"
-                                    Click="OnCreateTemplateClick" />
-                            <Button Content="Мої шаблони тренувань" Style="{StaticResource MenuItemButton}"
-                                    Click="OnManageTemplatesClick" />
-                            <Button Content="Розклад тренувань" Style="{StaticResource MenuItemButton}"
-                                    Click="OnWorkoutSessionsClick" />
-                        </StackPanel>
-                    </Border>
-
-                    <Border Style="{StaticResource CardBorder}">
-                        <StackPanel>
-                            <TextBlock Text="Прогрес" Style="{StaticResource CardTitle}" />
-                            <Button Content="Мій прогрес (RPG)" Style="{StaticResource MenuItemButton}"
-                                    Click="OnUserProgressClick" />
-                            <Button Content="Лідерборд (Рейтинг)" Style="{StaticResource MenuItemButton}"
-                                    Click="OnLeaderboardClick" />
-                            <Button Content="Рейтинг спортзалів" Style="{StaticResource MenuItemButton}"
-                                    Click="OnGymStandingsClick" />
-                            <Button Content="Дивізіони та кваліфікація" Style="{StaticResource MenuItemButton}"
-                                    Click="OnDivisionQualificationClick" />
-                            <Button Content="Дуелі та порівняння (Head-to-Head)" Style="{StaticResource MenuItemButton}"
-                                    Click="OnHeadToHeadClick" />
-                            <Button Content="Медалі та досягнення" Style="{StaticResource MenuItemButton}"
-                                    Click="OnMedalsClick" />
-                            <Button Content="Аналітика м'язів" Style="{StaticResource MenuItemButton}"
-                                    Click="OnMuscleLoadClick" />
-                            <Button Content="Історія та рекорди (PR)" Style="{StaticResource MenuItemButton}"
-                                    Click="OnPersonalRecordsClick" />
-                            <Button Content="Активність та відновлення" Style="{StaticResource MenuItemButton}"
-                                    Click="OnRecoveryClick" />
-                            <Button Content="Силові стандарти та симетрія" Style="{StaticResource MenuItemButton}"
-                                    Click="OnStrengthStandardsClick" />
-                        </StackPanel>
-                    </Border>
-
-                    <Border Style="{StaticResource CardBorder}">
-                        <StackPanel>
-                            <TextBlock Text="Акаунт" Style="{StaticResource CardTitle}" />
-                            <Button Content="Профіль" Style="{StaticResource MenuItemButton}"
-                                    Click="OnProfileClick" />
-                            <Button Content="Змінити пароль" Style="{StaticResource MenuItemButton}"
-                                    Click="OnChangePasswordClick" />
-                            <Button Content="Мій зал та дивізіон" Style="{StaticResource MenuItemButton}"
-                                    Click="OnAffiliationClick" />
-                            <Button Content="Учасники залу та модерація" Style="{StaticResource MenuItemButton}"
-                                    Click="OnGymModerationClick" />
-                        </StackPanel>
-                    </Border>
-
-                </UniformGrid>
-            </StackPanel>
-        </ScrollViewer>
+        <!-- ===== Контейнер активної вкладки ===== -->
+        <ContentControl x:Name="ActiveTabHost" Grid.Row="1" />
     </Grid>
 </Window>

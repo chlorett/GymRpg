@@ -8,8 +8,8 @@
         d:DataContext="{d:DesignInstance Type=viewModels:PersonalRecordsViewModel}"
         Style="{StaticResource AppWindow}"
         Title="Історія тренувань та особисті рекорди (PR / 1RM) — PulseForge"
-        Height="740" Width="1100"
-        MinHeight="620" MinWidth="920"
+        Height="760" Width="1120"
+        MinHeight="640" MinWidth="940"
         WindowStartupLocation="CenterScreen">
     <Grid Margin="24">
         <Grid.RowDefinitions>
@@ -22,34 +22,32 @@
         </Grid.RowDefinitions>
 
         <!-- Заголовок -->
-        <StackPanel Grid.Row="0" Margin="0,0,0,12">
+        <StackPanel Grid.Row="0" Margin="0,0,0,14">
             <TextBlock Text="Історія тренувань та рекорди (PR / 1RM)"
                        Style="{StaticResource FormTitle}"
-                       Margin="0,0,0,4" />
+                       Margin="0" />
             <TextBlock Text="Аналіз особистих силових рекордів по кожній вправі, розрахунковий 1RM (формула Еплі) та керування журналом виконаних підходів."
-                       Foreground="{StaticResource TextSecondaryBrush}"
-                       FontSize="13" />
+                       Style="{StaticResource FormSubtitle}" />
         </StackPanel>
 
-        <!-- Фільтри -->
+        <!-- Панель фільтрів -->
         <Border Grid.Row="1"
-                Background="{StaticResource SurfaceBrush}"
-                BorderBrush="{StaticResource BorderBrushLight}"
-                BorderThickness="1"
-                CornerRadius="8"
+                Style="{StaticResource StatCardBorder}"
                 Padding="16,12"
-                Margin="0,0,0,12">
+                Margin="0,0,0,14">
             <Grid>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="280" />
+                    <ColumnDefinition Width="12" />
                     <ColumnDefinition Width="220" />
                     <ColumnDefinition Width="*" />
                     <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="10" />
                     <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
 
-                <StackPanel Grid.Column="0" Margin="0,0,12,0">
-                    <TextBlock Text="Вправа" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,4" />
+                <StackPanel Grid.Column="0">
+                    <TextBlock Text="ВПРАВА" Style="{StaticResource FilterLabel}" />
                     <ComboBox ItemsSource="{Binding Exercises}"
                               SelectedValuePath="Id"
                               DisplayMemberPath="Name"
@@ -57,23 +55,22 @@
                               Style="{StaticResource FieldComboBox}" />
                 </StackPanel>
 
-                <StackPanel Grid.Column="1" Margin="0,0,12,0">
-                    <TextBlock Text="Статус чесності записів" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,4" />
+                <StackPanel Grid.Column="2">
+                    <TextBlock Text="СТАТУС ЧЕСНОСТІ ЗАПИСІВ" Style="{StaticResource FilterLabel}" />
                     <ComboBox ItemsSource="{Binding HonestyFilterOptions}"
                               SelectedItem="{Binding SelectedHonestyFilter, Mode=TwoWay}"
                               Style="{StaticResource FieldComboBox}" />
                 </StackPanel>
 
-                <Button Grid.Column="3"
+                <Button Grid.Column="4"
                         Content="Скинути"
                         Command="{Binding ResetFiltersCommand}"
                         Style="{StaticResource SecondaryButton}"
                         VerticalAlignment="Bottom"
                         MinHeight="36"
-                        Padding="14,6"
-                        Margin="0,0,8,0" />
+                        Padding="16,6" />
 
-                <Button Grid.Column="4"
+                <Button Grid.Column="6"
                         Content="Оновити"
                         Command="{Binding LoadOverviewCommand}"
                         Style="{StaticResource PrimaryButton}"
@@ -83,65 +80,55 @@
             </Grid>
         </Border>
 
-        <!-- Картки статистики -->
-        <UniformGrid Grid.Row="2" Columns="4" Margin="0,0,0,12">
-            <Border Background="{StaticResource SurfaceBrush}"
-                    BorderBrush="{StaticResource BorderBrushLight}"
-                    BorderThickness="1"
-                    CornerRadius="8"
-                    Padding="14,10"
-                    Margin="0,0,6,0">
+        <!-- Картки статистики (KPI) -->
+        <UniformGrid Grid.Row="2" Columns="4" Margin="0,0,0,14">
+            <Border Style="{StaticResource StatCardBorder}" Margin="0,0,6,0">
                 <StackPanel>
-                    <TextBlock Text="Усього записів у журналі" Foreground="{StaticResource TextSecondaryBrush}" FontSize="12" />
-                    <TextBlock Text="{Binding TotalWorkoutsLogged}" FontSize="22" FontWeight="Bold" Foreground="{StaticResource TextPrimaryBrush}" />
+                    <TextBlock Text="УСЬОГО ЗАПИСІВ У ЖУРНАЛІ" Style="{StaticResource StatCardLabel}" />
+                    <TextBlock Text="{Binding TotalWorkoutsLogged}" Style="{StaticResource StatCardValue}" />
                 </StackPanel>
             </Border>
-            <Border Background="{StaticResource SurfaceBrush}"
-                    BorderBrush="{StaticResource BorderBrushLight}"
-                    BorderThickness="1"
-                    CornerRadius="8"
-                    Padding="14,10"
-                    Margin="3,0">
+
+            <Border Style="{StaticResource StatCardBorder}" Margin="6,0,6,0">
                 <StackPanel>
-                    <TextBlock Text="Вправ із рекордами" Foreground="{StaticResource TextSecondaryBrush}" FontSize="12" />
-                    <TextBlock Text="{Binding ExercisesWithRecordsCount}" FontSize="22" FontWeight="Bold" Foreground="{StaticResource AccentBrush}" />
+                    <TextBlock Text="ВПРАВ ІЗ РЕКОРДАМИ" Style="{StaticResource StatCardLabel}" />
+                    <TextBlock Text="{Binding ExercisesWithRecordsCount}"
+                               Style="{StaticResource StatCardValue}"
+                               Foreground="{StaticResource AccentBrush}" />
                 </StackPanel>
             </Border>
-            <Border Background="{StaticResource SurfaceBrush}"
-                    BorderBrush="{StaticResource BorderBrushLight}"
-                    BorderThickness="1"
-                    CornerRadius="8"
-                    Padding="14,10"
-                    Margin="3,0">
+
+            <Border Style="{StaticResource StatCardBorder}" Margin="6,0,6,0">
                 <StackPanel>
-                    <TextBlock Text="Абсолютний рекорд 1RM" Foreground="{StaticResource TextSecondaryBrush}" FontSize="12" />
-                    <TextBlock Text="{Binding BestOneRepMaxText}" FontSize="22" FontWeight="Bold" Foreground="{StaticResource SuccessBrush}" />
+                    <TextBlock Text="АБСОЛЮТНИЙ РЕКОРД 1RM" Style="{StaticResource StatCardLabel}" />
+                    <TextBlock Text="{Binding BestOneRepMaxText}"
+                               Style="{StaticResource StatCardValue}"
+                               Foreground="{StaticResource SuccessBrush}" />
                 </StackPanel>
             </Border>
-            <Border Background="{StaticResource SurfaceBrush}"
-                    BorderBrush="{StaticResource BorderBrushLight}"
-                    BorderThickness="1"
-                    CornerRadius="8"
-                    Padding="14,10"
-                    Margin="6,0,0,0">
+
+            <Border Style="{StaticResource StatCardBorder}" Margin="6,0,0,0">
                 <StackPanel>
-                    <TextBlock Text="Коронна вправа" Foreground="{StaticResource TextSecondaryBrush}" FontSize="12" />
-                    <TextBlock Text="{Binding BestExerciseName}" FontSize="16" FontWeight="Bold" Foreground="{StaticResource TextPrimaryBrush}" TextTrimming="CharacterEllipsis" Margin="0,4,0,0" />
+                    <TextBlock Text="КОРОННА ВПРАВА" Style="{StaticResource StatCardLabel}" />
+                    <TextBlock Text="{Binding BestExerciseName}"
+                               Style="{StaticResource StatCardValue}"
+                               FontSize="17"
+                               Margin="0,7,0,0" />
                 </StackPanel>
             </Border>
         </UniformGrid>
 
         <!-- Таблиця 1: Особисті рекорди по вправах -->
-        <DockPanel Grid.Row="3" Margin="0,0,0,10">
-            <TextBlock DockPanel.Dock="Top"
-                       Text="Особисті рекорди по вправах (PR та розрахунковий 1RM — тільки чесні записи)"
-                       FontWeight="SemiBold"
-                       FontSize="14"
-                       Margin="0,0,0,6" />
+        <GroupBox Grid.Row="3"
+                  Header="Особисті рекорди по вправах (PR та розрахунковий 1RM — тільки чесні записи)"
+                  Style="{StaticResource AppGroupBox}"
+                  Margin="0,0,0,12">
             <DataGrid ItemsSource="{Binding PersonalRecords}"
                       Style="{StaticResource AppDataGrid}"
                       AutoGenerateColumns="False"
-                      IsReadOnly="True">
+                      IsReadOnly="True"
+                      CanUserAddRows="False"
+                      CanUserDeleteRows="False">
                 <DataGrid.Columns>
                     <DataGridTextColumn Header="Вправа" Binding="{Binding ExerciseName}" Width="*" />
                     <DataGridTextColumn Header="Макс. вага (кг)" Binding="{Binding MaxWeightKg, StringFormat={}{0:0.#}}" Width="140" />
@@ -151,20 +138,20 @@
                     <DataGridTextColumn Header="Дата рекорду" Binding="{Binding AchievedAt, StringFormat={}{0:dd.MM.yyyy HH:mm}}" Width="145" />
                 </DataGrid.Columns>
             </DataGrid>
-        </DockPanel>
+        </GroupBox>
 
         <!-- Таблиця 2: Повний журнал виконаних тренувань -->
-        <DockPanel Grid.Row="4" Margin="0,0,0,12">
-            <TextBlock DockPanel.Dock="Top"
-                       Text="Журнал виконаних тренувань (оберіть рядок, щоб видалити помилковий запис)"
-                       FontWeight="SemiBold"
-                       FontSize="14"
-                       Margin="0,0,0,6" />
+        <GroupBox Grid.Row="4"
+                  Header="Журнал виконаних тренувань (оберіть рядок, щоб видалити помилковий запис)"
+                  Style="{StaticResource AppGroupBox}"
+                  Margin="0,0,0,12">
             <DataGrid ItemsSource="{Binding WorkoutLogs}"
                       SelectedItem="{Binding SelectedLogEntry, Mode=TwoWay}"
                       Style="{StaticResource AppDataGrid}"
                       AutoGenerateColumns="False"
                       IsReadOnly="True"
+                      CanUserAddRows="False"
+                      CanUserDeleteRows="False"
                       SelectionMode="Single">
                 <DataGrid.Columns>
                     <DataGridTextColumn Header="Дата" Binding="{Binding CreatedAt, StringFormat={}{0:dd.MM.yyyy HH:mm}}" Width="135" />
@@ -178,30 +165,24 @@
                     <DataGridTextColumn Header="Деталі підходів" Binding="{Binding SetsSummaryText}" Width="*" />
                 </DataGrid.Columns>
             </DataGrid>
-        </DockPanel>
+        </GroupBox>
 
         <!-- Нижня панель керування журналом -->
         <Border Grid.Row="5"
-                Background="{StaticResource SurfaceBrush}"
-                BorderBrush="{StaticResource BorderBrushLight}"
-                BorderThickness="1"
-                CornerRadius="8"
+                Style="{StaticResource StatCardBorder}"
                 Padding="16,12">
             <DockPanel LastChildFill="True">
                 <Button DockPanel.Dock="Right"
                         Content="Видалити вибраний запис із журналу"
                         Command="{Binding DeleteSelectedRecordCommand}"
                         IsEnabled="{Binding HasSelectedLogEntry}"
-                        Style="{StaticResource PrimaryButton}"
+                        Style="{StaticResource InlineDangerButton}"
                         Padding="18,8" />
                 <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
                     <TextBlock Text="{Binding ErrorMessage}"
-                               Foreground="{StaticResource ErrorBrush}"
-                               FontWeight="SemiBold"
-                               TextWrapping="Wrap" />
+                               Style="{StaticResource ErrorMessageText}" />
                     <TextBlock Text="{Binding StatusMessage}"
-                               Foreground="{StaticResource TextSecondaryBrush}"
-                               TextWrapping="Wrap" />
+                               Style="{StaticResource SuccessMessageText}" />
                 </StackPanel>
             </DockPanel>
         </Border>

@@ -21,131 +21,108 @@
         </Grid.RowDefinitions>
 
         <!-- Заголовок -->
-        <StackPanel Grid.Row="0" Margin="0,0,0,16">
+        <StackPanel Grid.Row="0" Margin="0,0,0,14">
             <TextBlock Text="Активність, серії тренувань (Streak) та індекс відновлення"
                        Style="{StaticResource FormTitle}"
                        Margin="0" />
             <TextBlock Text="{Binding ReadinessSummaryText}"
-                       Foreground="{StaticResource TextSecondaryBrush}"
-                       FontSize="13"
-                       FontWeight="SemiBold"
-                       Margin="0,4,0,0" />
+                       Style="{StaticResource FormSubtitle}"
+                       FontWeight="SemiBold" />
         </StackPanel>
 
         <!-- Картки статистики (4 блоки) -->
-        <UniformGrid Grid.Row="1" Columns="4" Margin="0,0,0,16">
-            <Border Style="{StaticResource CardBorder}" Margin="0,0,8,0">
+        <UniformGrid Grid.Row="1" Columns="4" Margin="0,0,0,14">
+            <Border Style="{StaticResource StatCardBorder}" Margin="0,0,6,0">
                 <StackPanel>
-                    <TextBlock Text="ПОТОЧНА СЕРІЯ (STREAK)"
-                               FontSize="11"
-                               FontWeight="Bold"
-                               Foreground="{StaticResource TextSecondaryBrush}" />
+                    <TextBlock Text="ПОТОЧНА СЕРІЯ (STREAK)" Style="{StaticResource StatCardLabel}" />
                     <TextBlock Text="{Binding CurrentStreakDays, StringFormat={}{0} дн.}"
-                               FontSize="24"
-                               FontWeight="Bold"
-                               Foreground="{StaticResource AccentBrush}"
-                               Margin="0,4,0,0" />
+                               Style="{StaticResource StatCardValue}"
+                               Foreground="{StaticResource AccentBrush}" />
                     <TextBlock Text="{Binding BestStreakDays, StringFormat=Рекорд серії: {0} дн.}"
-                               FontSize="12"
-                               Foreground="{StaticResource TextSecondaryBrush}"
-                               Margin="0,2,0,0" />
+                               Style="{StaticResource StatCardSubtext}" />
                 </StackPanel>
             </Border>
 
-            <Border Style="{StaticResource CardBorder}" Margin="4,0,4,0">
+            <Border Style="{StaticResource StatCardBorder}" Margin="6,0,6,0">
                 <StackPanel>
-                    <TextBlock Text="ІНДЕКС ГОТОВНОСТІ"
-                               FontSize="11"
-                               FontWeight="Bold"
-                               Foreground="{StaticResource TextSecondaryBrush}" />
+                    <TextBlock Text="ІНДЕКС ГОТОВНОСТІ" Style="{StaticResource StatCardLabel}" />
                     <TextBlock Text="{Binding ReadinessScoreText}"
-                               FontSize="24"
-                               FontWeight="Bold"
-                               Foreground="{StaticResource SuccessBrush}"
-                               Margin="0,4,0,0" />
+                               Style="{StaticResource StatCardValue}"
+                               Foreground="{StaticResource SuccessBrush}" />
                     <ProgressBar Value="{Binding ReadinessScorePercent, Mode=OneWay}"
-                                 Minimum="0"
-                                 Maximum="100"
+                                 Style="{StaticResource AppProgressBar}"
+                                 Foreground="{StaticResource SuccessBrush}"
                                  Height="8"
-                                 Margin="0,6,0,0"
-                                 Foreground="{StaticResource SuccessBrush}" />
+                                 Margin="0,6,0,0" />
                 </StackPanel>
             </Border>
 
-            <Border Style="{StaticResource CardBorder}" Margin="4,0,4,0">
+            <Border Style="{StaticResource StatCardBorder}" Margin="6,0,6,0">
                 <StackPanel>
-                    <TextBlock Text="ТРЕНУВАНЬ ЗА ПЕРІОД"
-                               FontSize="11"
-                               FontWeight="Bold"
-                               Foreground="{StaticResource TextSecondaryBrush}" />
-                    <TextBlock Text="{Binding WorkoutsInPeriod}"
-                               FontSize="24"
-                               FontWeight="Bold"
-                               Foreground="{StaticResource TextPrimaryBrush}"
-                               Margin="0,4,0,0" />
+                    <TextBlock Text="ТРЕНУВАНЬ ЗА ПЕРІОД" Style="{StaticResource StatCardLabel}" />
+                    <TextBlock Text="{Binding WorkoutsInPeriod}" Style="{StaticResource StatCardValue}" />
                     <TextBlock Text="{Binding TotalSetsInPeriod, StringFormat=Всього підходів: {0}}"
-                               FontSize="12"
-                               Foreground="{StaticResource TextSecondaryBrush}"
-                               Margin="0,2,0,0" />
+                               Style="{StaticResource StatCardSubtext}" />
                 </StackPanel>
             </Border>
 
-            <Border Style="{StaticResource CardBorder}" Margin="8,0,0,0">
+            <Border Style="{StaticResource StatCardBorder}" Margin="6,0,0,0">
                 <StackPanel>
-                    <TextBlock Text="ТОННАЖ ТА XP ЗА ПЕРІОД"
-                               FontSize="11"
-                               FontWeight="Bold"
-                               Foreground="{StaticResource TextSecondaryBrush}" />
+                    <TextBlock Text="ТОННАЖ ТА XP ЗА ПЕРІОД" Style="{StaticResource StatCardLabel}" />
                     <TextBlock Text="{Binding TotalVolumeInPeriodText}"
-                               FontSize="24"
-                               FontWeight="Bold"
-                               Foreground="{StaticResource AccentBrush}"
-                               Margin="0,4,0,0" />
+                               Style="{StaticResource StatCardValue}"
+                               Foreground="{StaticResource AccentBrush}" />
                     <TextBlock Text="{Binding EarnedXpInPeriod, StringFormat=Здобуто: +{0} XP}"
-                               FontSize="12"
+                               Style="{StaticResource StatCardSubtext}"
                                Foreground="{StaticResource SuccessBrush}"
-                               FontWeight="SemiBold"
-                               Margin="0,2,0,0" />
+                               FontWeight="SemiBold" />
                 </StackPanel>
             </Border>
         </UniformGrid>
 
         <!-- Панель керування періодом та Deload -->
-        <Grid Grid.Row="2" Margin="0,0,0,12">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="220" />
-                <ColumnDefinition Width="12" />
-                <ColumnDefinition Width="Auto" />
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="Auto" />
-            </Grid.ColumnDefinitions>
+        <Border Grid.Row="2"
+                Style="{StaticResource StatCardBorder}"
+                Padding="16,12"
+                Margin="0,0,0,14">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="220" />
+                    <ColumnDefinition Width="12" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
 
-            <StackPanel Grid.Column="0">
-                <TextBlock Text="Період аналізу (днів)" Style="{StaticResource FieldLabel}" />
-                <ComboBox ItemsSource="{Binding PeriodDayOptions}"
-                          SelectedItem="{Binding SelectedPeriodDays, Mode=TwoWay}"
-                          Style="{StaticResource FieldComboBox}" />
-            </StackPanel>
+                <StackPanel Grid.Column="0">
+                    <TextBlock Text="ПЕРІОД АНАЛІЗУ (ДНІВ)" Style="{StaticResource FilterLabel}" />
+                    <ComboBox ItemsSource="{Binding PeriodDayOptions}"
+                              SelectedItem="{Binding SelectedPeriodDays, Mode=TwoWay}"
+                              Style="{StaticResource FieldComboBox}" />
+                </StackPanel>
 
-            <Button Grid.Column="2"
-                    Content="Оновити показники"
-                    Command="{Binding LoadOverviewCommand}"
-                    Style="{StaticResource SecondaryButton}"
-                    VerticalAlignment="Bottom"
-                    Padding="16,8" />
+                <Button Grid.Column="2"
+                        Content="Оновити показники"
+                        Command="{Binding LoadOverviewCommand}"
+                        Style="{StaticResource SecondaryButton}"
+                        VerticalAlignment="Bottom"
+                        MinHeight="36"
+                        Padding="16,6" />
 
-            <Button Grid.Column="4"
-                    Content="Зареєструвати день відновлення (Deload -30% втоми)"
-                    Command="{Binding ApplyDeloadCommand}"
-                    Style="{StaticResource PrimaryButton}"
-                    VerticalAlignment="Bottom"
-                    Padding="18,8" />
-        </Grid>
+                <Button Grid.Column="4"
+                        Content="Зареєструвати день відновлення (Deload -30% втоми)"
+                        Command="{Binding ApplyDeloadCommand}"
+                        Style="{StaticResource PrimaryButton}"
+                        VerticalAlignment="Bottom"
+                        MinHeight="36"
+                        Padding="18,6" />
+            </Grid>
+        </Border>
 
         <!-- Таблиця стану відновлення м'язових груп -->
         <GroupBox Grid.Row="3"
                   Header="Стан відновлення м'язових груп та рекомендації до тренування"
-                  Padding="8"
+                  Style="{StaticResource AppGroupBox}"
                   Margin="0,0,0,12">
             <DataGrid ItemsSource="{Binding MuscleRecoveryItems}"
                       Style="{StaticResource AppDataGrid}"
@@ -185,13 +162,9 @@
 
             <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="0,0,16,0">
                 <TextBlock Text="{Binding ErrorMessage}"
-                           Style="{StaticResource FieldError}"
-                           FontWeight="SemiBold" />
+                           Style="{StaticResource ErrorMessageText}" />
                 <TextBlock Text="{Binding StatusMessage}"
-                           Foreground="{StaticResource SuccessBrush}"
-                           FontSize="13"
-                           FontWeight="SemiBold"
-                           TextWrapping="Wrap" />
+                           Style="{StaticResource SuccessMessageText}" />
             </StackPanel>
 
             <Button Grid.Column="1"

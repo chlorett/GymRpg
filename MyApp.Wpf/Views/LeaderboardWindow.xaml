@@ -8,8 +8,8 @@
         d:DataContext="{d:DesignInstance Type=viewModels:LeaderboardViewModel}"
         Style="{StaticResource AppWindow}"
         Title="Лідерборд (Рейтинг атлетів) — PulseForge"
-        Height="640" Width="740"
-        MinHeight="520" MinWidth="600"
+        Height="660" Width="820"
+        MinHeight="540" MinWidth="640"
         WindowStartupLocation="CenterScreen">
     <Grid Margin="24">
         <Grid.RowDefinitions>
@@ -22,24 +22,18 @@
         </Grid.RowDefinitions>
 
         <!-- Заголовок -->
-        <StackPanel Grid.Row="0" Margin="0,0,0,12">
+        <StackPanel Grid.Row="0" Margin="0,0,0,14">
             <TextBlock Text="Рейтинг атлетів (Leaderboard)"
                        Style="{StaticResource FormTitle}"
                        Margin="0" />
             <TextBlock Text="Змагайтеся за першість за кількістю заробленого досвіду (XP) та рівнем персонажа"
-                       Foreground="{StaticResource TextSecondaryBrush}"
-                       FontSize="13"
-                       Margin="0,4,0,0" />
+                       Style="{StaticResource FormSubtitle}" />
         </StackPanel>
 
         <!-- Картка позиції поточного користувача -->
         <Border Grid.Row="1"
-                Background="{StaticResource SurfaceBrush}"
-                BorderBrush="{StaticResource AccentBrush}"
-                BorderThickness="1.5"
-                CornerRadius="8"
-                Padding="16,12"
-                Margin="0,0,0,12">
+                Style="{StaticResource HighlightCardBorder}"
+                Margin="0,0,0,14">
             <Grid>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="Auto" />
@@ -48,13 +42,7 @@
                     <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
 
-                <Border Grid.Column="0"
-                        Background="#FFF3EE"
-                        BorderBrush="{StaticResource AccentBrush}"
-                        BorderThickness="1"
-                        CornerRadius="8"
-                        Padding="14,8"
-                        VerticalAlignment="Center">
+                <Border Grid.Column="0" Style="{StaticResource AccentBadgeBorder}">
                     <TextBlock Text="{Binding CurrentUserRankBadge}"
                                FontSize="22"
                                FontWeight="Bold"
@@ -68,9 +56,7 @@
                                FontWeight="Bold"
                                Foreground="{StaticResource TextPrimaryBrush}" />
                     <TextBlock Text="{Binding CurrentUserSummaryText}"
-                               FontSize="13"
-                               Foreground="{StaticResource TextSecondaryBrush}"
-                               Margin="0,3,0,0" />
+                               Style="{StaticResource StatCardSubtext}" />
                 </StackPanel>
 
                 <Border Grid.Column="3"
@@ -93,47 +79,51 @@
         </Border>
 
         <!-- Панель пошуку за іменем атлета -->
-        <Grid Grid.Row="2" Margin="0,0,0,12">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="8" />
-                <ColumnDefinition Width="Auto" />
-                <ColumnDefinition Width="8" />
-                <ColumnDefinition Width="Auto" />
-            </Grid.ColumnDefinitions>
+        <Border Grid.Row="2"
+                Style="{StaticResource StatCardBorder}"
+                Padding="14,10"
+                Margin="0,0,0,14">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="10" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="8" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
 
-            <TextBox Grid.Column="0"
-                     Text="{Binding SearchQuery, UpdateSourceTrigger=PropertyChanged}"
-                     Style="{StaticResource FieldInput}"
-                     VerticalContentAlignment="Center"
-                     ToolTip="Введіть ім'я користувача для пошуку в рейтингу" />
+                <TextBox Grid.Column="0"
+                         Text="{Binding SearchQuery, UpdateSourceTrigger=PropertyChanged}"
+                         Style="{StaticResource FieldInput}"
+                         MinHeight="40"
+                         ToolTip="Введіть ім'я користувача для пошуку в рейтингу" />
 
-            <Button Grid.Column="2"
-                    Content="Знайти"
-                    Command="{Binding LoadLeaderboardCommand}"
-                    IsDefault="True"
-                    Padding="16,8"
-                    Style="{StaticResource PrimaryButton}" />
+                <Button Grid.Column="2"
+                        Content="Знайти"
+                        Command="{Binding LoadLeaderboardCommand}"
+                        IsDefault="True"
+                        Padding="18,8"
+                        Style="{StaticResource PrimaryButton}" />
 
-            <Button Grid.Column="4"
-                    Content="Скинути"
-                    Command="{Binding ClearSearchCommand}"
-                    Padding="14,8"
-                    Style="{StaticResource SecondaryButton}" />
-        </Grid>
+                <Button Grid.Column="4"
+                        Content="Скинути"
+                        Command="{Binding ClearSearchCommand}"
+                        Padding="16,8"
+                        Style="{StaticResource SecondaryButton}" />
+            </Grid>
+        </Border>
 
         <!-- Таблиця лідерів -->
         <GroupBox Grid.Row="3"
                   Header="Таблиця лідерів PulseForge"
-                  Padding="8"
+                  Style="{StaticResource AppGroupBox}"
                   Margin="0,0,0,12">
             <DataGrid ItemsSource="{Binding Entries}"
-          Style="{StaticResource AppDataGrid}"
-          AutoGenerateColumns="False"
-          IsReadOnly="True"
-          CanUserAddRows="False"
-          CanUserDeleteRows="False"
-          FontSize="13">
+                      Style="{StaticResource AppDataGrid}"
+                      AutoGenerateColumns="False"
+                      IsReadOnly="True"
+                      CanUserAddRows="False"
+                      CanUserDeleteRows="False">
                 <DataGrid.RowStyle>
                     <Style TargetType="DataGridRow" BasedOn="{StaticResource AppDataGridRow}">
                         <Style.Triggers>
@@ -146,20 +136,20 @@
                 </DataGrid.RowStyle>
                 <DataGrid.Columns>
                     <DataGridTextColumn Header="Місце"
-                            Binding="{Binding Rank, StringFormat=#{0}}"
-                            Width="75" />
+                                        Binding="{Binding Rank, StringFormat=#{0}}"
+                                        Width="80" />
                     <DataGridTextColumn Header="Атлет"
-                            Binding="{Binding Username}"
-                            Width="1.6*" />
+                                        Binding="{Binding Username}"
+                                        Width="1.6*" />
                     <DataGridTextColumn Header="Рівень"
-                            Binding="{Binding Level, StringFormat=Рівень {0}}"
-                            Width="100" />
+                                        Binding="{Binding Level, StringFormat=Рівень {0}}"
+                                        Width="105" />
                     <DataGridTextColumn Header="Ранг"
-                            Binding="{Binding RankTitle}"
-                            Width="1.4*" />
+                                        Binding="{Binding RankTitle}"
+                                        Width="1.4*" />
                     <DataGridTextColumn Header="Загальний XP"
-                            Binding="{Binding TotalXp, StringFormat={}{0} XP}"
-                            Width="130" />
+                                        Binding="{Binding TotalXp, StringFormat={}{0} XP}"
+                                        Width="135" />
                 </DataGrid.Columns>
             </DataGrid>
         </GroupBox>
@@ -167,23 +157,8 @@
         <!-- Повідомлення про помилку -->
         <TextBlock Grid.Row="4"
                    Text="{Binding ErrorMessage}"
-                   Foreground="{StaticResource ErrorBrush}"
-                   FontWeight="SemiBold"
-                   TextWrapping="Wrap"
-                   Margin="0,0,0,10">
-            <TextBlock.Style>
-                <Style TargetType="TextBlock">
-                    <Style.Triggers>
-                        <Trigger Property="Text" Value="">
-                            <Setter Property="Visibility" Value="Collapsed" />
-                        </Trigger>
-                        <Trigger Property="Text" Value="{x:Null}">
-                            <Setter Property="Visibility" Value="Collapsed" />
-                        </Trigger>
-                    </Style.Triggers>
-                </Style>
-            </TextBlock.Style>
-        </TextBlock>
+                   Style="{StaticResource ErrorMessageText}"
+                   Margin="0,0,0,8" />
 
         <!-- Кнопки дій -->
         <StackPanel Grid.Row="5"
@@ -192,12 +167,12 @@
             <Button Content="Оновити рейтинг"
                     Command="{Binding LoadLeaderboardCommand}"
                     Style="{StaticResource SecondaryButton}"
-                    Padding="16,8"
+                    Padding="18,8"
                     Margin="0,0,10,0" />
             <Button Content="Закрити"
                     Click="OnCloseClick"
                     Style="{StaticResource PrimaryButton}"
-                    Padding="20,8" />
+                    Padding="22,8" />
         </StackPanel>
     </Grid>
 </Window>

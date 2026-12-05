@@ -21,140 +21,120 @@
         </Grid.RowDefinitions>
 
         <!-- Заголовок -->
-        <StackPanel Grid.Row="0" Margin="0,0,0,16">
+        <StackPanel Grid.Row="0" Margin="0,0,0,14">
             <TextBlock Text="Силові стандарти відносно маси тіла та баланс симетрії (Push / Pull / Legs)"
                        Style="{StaticResource FormTitle}"
                        Margin="0" />
             <TextBlock Text="{Binding SymmetryAdviceText}"
-                       Foreground="{StaticResource TextSecondaryBrush}"
-                       FontSize="13"
-                       FontWeight="SemiBold"
-                       Margin="0,4,0,0" />
+                       Style="{StaticResource FormSubtitle}"
+                       FontWeight="SemiBold" />
         </StackPanel>
 
         <!-- Картки статистики (4 блоки) -->
-        <UniformGrid Grid.Row="1" Columns="4" Margin="0,0,0,16">
-            <Border Style="{StaticResource CardBorder}" Margin="0,0,8,0">
+        <UniformGrid Grid.Row="1" Columns="4" Margin="0,0,0,14">
+            <Border Style="{StaticResource StatCardBorder}" Margin="0,0,6,0">
                 <StackPanel>
-                    <TextBlock Text="СИЛОВИЙ РОЗРЯД АТЛЕТА"
-                               FontSize="11"
-                               FontWeight="Bold"
-                               Foreground="{StaticResource TextSecondaryBrush}" />
+                    <TextBlock Text="СИЛОВИЙ РОЗРЯД АТЛЕТА" Style="{StaticResource StatCardLabel}" />
                     <TextBlock Text="{Binding OverallStrengthRank}"
-                               FontSize="22"
-                               FontWeight="Bold"
-                               Foreground="{StaticResource AccentBrush}"
-                               Margin="0,4,0,0" />
+                               Style="{StaticResource StatCardValue}"
+                               Foreground="{StaticResource AccentBrush}" />
                     <TextBlock Text="{Binding AthleteBodyWeightText, StringFormat=Власна вага: {0}}"
-                               FontSize="12"
-                               Foreground="{StaticResource TextSecondaryBrush}"
-                               Margin="0,2,0,0" />
+                               Style="{StaticResource StatCardSubtext}" />
                 </StackPanel>
             </Border>
 
-            <Border Style="{StaticResource CardBorder}" Margin="4,0,4,0">
+            <Border Style="{StaticResource StatCardBorder}" Margin="6,0,6,0">
                 <StackPanel>
-                    <TextBlock Text="КРАЩА ВІДНОСНА СИЛА (1RM / BW)"
-                               FontSize="11"
-                               FontWeight="Bold"
-                               Foreground="{StaticResource TextSecondaryBrush}" />
+                    <TextBlock Text="КРАЩА ВІДНОСНА СИЛА (1RM / BW)" Style="{StaticResource StatCardLabel}" />
                     <TextBlock Text="{Binding BestRelativeRatioText}"
-                               FontSize="20"
-                               FontWeight="Bold"
-                               Foreground="{StaticResource TextPrimaryBrush}"
-                               Margin="0,6,0,0" />
+                               Style="{StaticResource StatCardValue}"
+                               FontSize="19" />
                     <TextBlock Text="Еліта: від 1.75x власної ваги"
-                               FontSize="12"
-                               Foreground="{StaticResource TextSecondaryBrush}"
-                               Margin="0,4,0,0" />
+                               Style="{StaticResource StatCardSubtext}" />
                 </StackPanel>
             </Border>
 
-            <Border Style="{StaticResource CardBorder}" Margin="4,0,4,0">
+            <Border Style="{StaticResource StatCardBorder}" Margin="6,0,6,0">
                 <StackPanel>
-                    <TextBlock Text="ІНДЕКС СИМЕТРІЇ М'ЯЗІВ"
-                               FontSize="11"
-                               FontWeight="Bold"
-                               Foreground="{StaticResource TextSecondaryBrush}" />
+                    <TextBlock Text="ІНДЕКС СИМЕТРІЇ М'ЯЗІВ" Style="{StaticResource StatCardLabel}" />
                     <TextBlock Text="{Binding SymmetryScoreText}"
-                               FontSize="22"
-                               FontWeight="Bold"
-                               Foreground="{StaticResource SuccessBrush}"
-                               Margin="0,4,0,0" />
+                               Style="{StaticResource StatCardValue}"
+                               Foreground="{StaticResource SuccessBrush}" />
                     <ProgressBar Value="{Binding SymmetryScorePercent, Mode=OneWay}"
-                                 Minimum="0"
-                                 Maximum="100"
+                                 Style="{StaticResource AppProgressBar}"
+                                 Foreground="{StaticResource SuccessBrush}"
                                  Height="8"
-                                 Margin="0,6,0,0"
-                                 Foreground="{StaticResource SuccessBrush}" />
+                                 Margin="0,6,0,0" />
                 </StackPanel>
             </Border>
 
-            <Border Style="{StaticResource CardBorder}" Margin="8,0,0,0">
+            <Border Style="{StaticResource StatCardBorder}" Margin="6,0,0,0">
                 <StackPanel>
-                    <TextBlock Text="БАЛАНС АНТАГОНІСТІВ"
-                               FontSize="11"
-                               FontWeight="Bold"
-                               Foreground="{StaticResource TextSecondaryBrush}" />
+                    <TextBlock Text="БАЛАНС АНТАГОНІСТІВ" Style="{StaticResource StatCardLabel}" />
                     <TextBlock Text="{Binding BalanceDistributionText}"
                                FontSize="14"
                                FontWeight="Bold"
                                Foreground="{StaticResource AccentBrush}"
                                TextWrapping="Wrap"
-                               Margin="0,8,0,0" />
+                               Margin="0,6,0,0" />
                     <TextBlock Text="Еталон: ~34% / 33% / 33%"
-                               FontSize="12"
-                               Foreground="{StaticResource TextSecondaryBrush}"
-                               Margin="0,4,0,0" />
+                               Style="{StaticResource StatCardSubtext}" />
                 </StackPanel>
             </Border>
         </UniformGrid>
 
         <!-- Панель фільтрації та калькулятора робочої ваги для наступного розряду -->
-        <Grid Grid.Row="2" Margin="0,0,0,12">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="210" />
-                <ColumnDefinition Width="12" />
-                <ColumnDefinition Width="Auto" />
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="170" />
-                <ColumnDefinition Width="12" />
-                <ColumnDefinition Width="Auto" />
-            </Grid.ColumnDefinitions>
+        <Border Grid.Row="2"
+                Style="{StaticResource StatCardBorder}"
+                Padding="16,12"
+                Margin="0,0,0,14">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="210" />
+                    <ColumnDefinition Width="12" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="180" />
+                    <ColumnDefinition Width="12" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
 
-            <StackPanel Grid.Column="0">
-                <TextBlock Text="Фільтр за розрядом" Style="{StaticResource FieldLabel}" />
-                <ComboBox ItemsSource="{Binding RankFilterOptions}"
-                          SelectedItem="{Binding SelectedRankFilter, Mode=TwoWay}"
-                          Style="{StaticResource FieldComboBox}" />
-            </StackPanel>
+                <StackPanel Grid.Column="0">
+                    <TextBlock Text="ФІЛЬТР ЗА РОЗРЯДОМ" Style="{StaticResource FilterLabel}" />
+                    <ComboBox ItemsSource="{Binding RankFilterOptions}"
+                              SelectedItem="{Binding SelectedRankFilter, Mode=TwoWay}"
+                              Style="{StaticResource FieldComboBox}" />
+                </StackPanel>
 
-            <Button Grid.Column="2"
-                    Content="Скинути фільтр"
-                    Command="{Binding ResetFilterCommand}"
-                    Style="{StaticResource SecondaryButton}"
-                    VerticalAlignment="Bottom"
-                    Padding="16,8" />
+                <Button Grid.Column="2"
+                        Content="Скинути фільтр"
+                        Command="{Binding ResetFilterCommand}"
+                        Style="{StaticResource SecondaryButton}"
+                        VerticalAlignment="Bottom"
+                        MinHeight="36"
+                        Padding="16,6" />
 
-            <StackPanel Grid.Column="4">
-                <TextBlock Text="Цільові повтори в підході" Style="{StaticResource FieldLabel}" />
-                <ComboBox ItemsSource="{Binding TargetRepsOptions}"
-                          SelectedItem="{Binding TargetReps, Mode=TwoWay}"
-                          Style="{StaticResource FieldComboBox}" />
-            </StackPanel>
+                <StackPanel Grid.Column="4">
+                    <TextBlock Text="ЦІЛЬОВІ ПОВТОРИ В ПІДХОДІ" Style="{StaticResource FilterLabel}" />
+                    <ComboBox ItemsSource="{Binding TargetRepsOptions}"
+                              SelectedItem="{Binding TargetReps, Mode=TwoWay}"
+                              Style="{StaticResource FieldComboBox}" />
+                </StackPanel>
 
-            <Button Grid.Column="6"
-                    Content="Розрахувати робочу вагу для наступного розряду"
-                    Command="{Binding CalculateTargetCommand}"
-                    Style="{StaticResource PrimaryButton}"
-                    VerticalAlignment="Bottom"
-                    Padding="18,8" />
-        </Grid>
+                <Button Grid.Column="6"
+                        Content="Розрахувати робочу вагу для наступного розряду"
+                        Command="{Binding CalculateTargetCommand}"
+                        Style="{StaticResource PrimaryButton}"
+                        VerticalAlignment="Bottom"
+                        MinHeight="36"
+                        Padding="18,6" />
+            </Grid>
+        </Border>
 
         <!-- Таблиця силових стандартів по вправах -->
         <GroupBox Grid.Row="3"
                   Header="Силові нормативи по вправах відносно маси тіла (оберіть рядок для розрахунку робочої ваги)"
-                  Padding="8"
+                  Style="{StaticResource AppGroupBox}"
                   Margin="0,0,0,12">
             <DataGrid ItemsSource="{Binding ExerciseStandards}"
                       SelectedItem="{Binding SelectedStandard, Mode=TwoWay}"
@@ -201,13 +181,9 @@
 
             <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="0,0,16,0">
                 <TextBlock Text="{Binding ErrorMessage}"
-                           Style="{StaticResource FieldError}"
-                           FontWeight="SemiBold" />
+                           Style="{StaticResource ErrorMessageText}" />
                 <TextBlock Text="{Binding StatusMessage}"
-                           Foreground="{StaticResource SuccessBrush}"
-                           FontSize="13"
-                           FontWeight="SemiBold"
-                           TextWrapping="Wrap" />
+                           Style="{StaticResource SuccessMessageText}" />
             </StackPanel>
 
             <Button Grid.Column="1"

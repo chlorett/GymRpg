@@ -1,0 +1,22 @@
+<UserControl x:Class="MyApp.Wpf.Views.Tabs.LeaderboardTabView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="24,20" MaxWidth="1120">
+            <TextBlock Text="Глобальний рейтинг, зали та дуелі" Style="{StaticResource FormTitle}" Margin="0,0,0,4" />
+            <TextBlock Text="Зона Дениса: таблиця лідерів, рейтинг спортзалів, дивізіони та дуелі Head-to-Head."
+                       Style="{StaticResource FormSubtitle}" Margin="0,0,0,16" />
+
+            <Border Style="{StaticResource CardBorder}" Margin="0">
+                <StackPanel>
+                    <TextBlock Text="Швидкий доступ до рейтингів і спільноти" Style="{StaticResource CardTitle}" />
+                    <Button Content="Лідерборд (Глобальний рейтинг)" Style="{StaticResource MenuItemButton}" Click="OnLeaderboardClick" />
+                    <Button Content="Рейтинг спортзалів" Style="{StaticResource MenuItemButton}" Click="OnGymStandingsClick" />
+                    <Button Content="Дивізіони та кваліфікація" Style="{StaticResource MenuItemButton}" Click="OnDivisionQualificationClick" />
+                    <Button Content="Дуелі та порівняння (Head-to-Head)" Style="{StaticResource MenuItemButton}" Click="OnHeadToHeadClick" />
+                    <Button Content="Учасники залу та модерація" Style="{StaticResource MenuItemButton}" Click="OnGymModerationClick" />
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

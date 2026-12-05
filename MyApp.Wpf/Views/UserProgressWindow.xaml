@@ -7,9 +7,9 @@
         mc:Ignorable="d"
         d:DataContext="{d:DesignInstance Type=viewModels:UserProgressViewModel}"
         Style="{StaticResource AppWindow}"
-        Title="Профіль та RPG-прогрес атлета - PulseForge"
-        Height="640" Width="720"
-        MinHeight="520" MinWidth="580"
+        Title="Профіль та RPG-прогрес атлета — PulseForge"
+        Height="660" Width="820"
+        MinHeight="540" MinWidth="660"
         WindowStartupLocation="CenterScreen">
     <Grid Margin="24">
         <Grid.RowDefinitions>
@@ -22,26 +22,20 @@
         </Grid.RowDefinitions>
 
         <!-- Заголовок -->
-        <StackPanel Grid.Row="0" Margin="0,0,0,12">
+        <StackPanel Grid.Row="0" Margin="0,0,0,14">
             <TextBlock Text="RPG-прогрес атлета"
                        Style="{StaticResource FormTitle}"
                        Margin="0" />
             <TextBlock Text="{Binding AthleteHeaderText}"
-                       Foreground="{StaticResource TextSecondaryBrush}"
-                       FontSize="13"
-                       Margin="0,4,0,0" />
+                       Style="{StaticResource FormSubtitle}" />
         </StackPanel>
 
         <!-- Картка рівня та досвіду -->
         <Border Grid.Row="1"
-                Background="{StaticResource SurfaceBrush}"
-                BorderBrush="{StaticResource BorderBrushLight}"
-                BorderThickness="1"
-                CornerRadius="8"
-                Padding="16"
-                Margin="0,0,0,12">
+                Style="{StaticResource HighlightCardBorder}"
+                Margin="0,0,0,14">
             <StackPanel>
-                <Grid Margin="0,0,0,8">
+                <Grid Margin="0,0,0,10">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*" />
                         <ColumnDefinition Width="Auto" />
@@ -59,13 +53,7 @@
                                    Margin="0,2,0,0" />
                     </StackPanel>
 
-                    <Border Grid.Column="1"
-                            Background="#FFF3EE"
-                            BorderBrush="{StaticResource AccentBrush}"
-                            BorderThickness="1"
-                            CornerRadius="6"
-                            Padding="12,6"
-                            VerticalAlignment="Center">
+                    <Border Grid.Column="1" Style="{StaticResource AccentBadgeBorder}">
                         <StackPanel Orientation="Horizontal">
                             <TextBlock Text="Всього XP: "
                                        Foreground="{StaticResource TextSecondaryBrush}"
@@ -78,120 +66,72 @@
                 </Grid>
 
                 <ProgressBar Value="{Binding ProgressPercentage, Mode=OneWay}"
-                             Minimum="0"
-                             Maximum="100"
-                             Height="14"
-                             Foreground="{StaticResource AccentBrush}"
-                             Background="#E2E8F0"
-                             Margin="0,4,0,6" />
+                             Style="{StaticResource AppProgressBar}"
+                             Height="12"
+                             Margin="0,2,0,6" />
 
                 <TextBlock Text="{Binding XpBarLabel}"
-                           FontSize="12"
-                           Foreground="{StaticResource TextSecondaryBrush}"
+                           Style="{StaticResource StatCardSubtext}"
                            HorizontalAlignment="Right" />
             </StackPanel>
         </Border>
 
-        <!-- Зведені показники -->
-        <Grid Grid.Row="2" Margin="0,0,0,14">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="12" />
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="12" />
-                <ColumnDefinition Width="*" />
-            </Grid.ColumnDefinitions>
-
-            <Border Grid.Column="0"
-                    Background="{StaticResource SurfaceBrush}"
-                    BorderBrush="{StaticResource BorderBrushLight}"
-                    BorderThickness="1"
-                    CornerRadius="8"
-                    Padding="12">
+        <!-- Зведені KPI-показники -->
+        <UniformGrid Grid.Row="2" Columns="3" Margin="0,0,0,14">
+            <Border Style="{StaticResource StatCardBorder}" Margin="0,0,6,0">
                 <StackPanel>
-                    <TextBlock Text="Тренувань виконано"
-                               FontSize="12"
-                               Foreground="{StaticResource TextSecondaryBrush}" />
-                    <TextBlock Text="{Binding WorkoutsCount}"
-                               FontSize="20"
-                               FontWeight="Bold"
-                               Margin="0,4,0,0" />
+                    <TextBlock Text="ТРЕНУВАНЬ ВИКОНАНО" Style="{StaticResource StatCardLabel}" />
+                    <TextBlock Text="{Binding WorkoutsCount}" Style="{StaticResource StatCardValue}" />
                 </StackPanel>
             </Border>
 
-            <Border Grid.Column="2"
-                    Background="{StaticResource SurfaceBrush}"
-                    BorderBrush="{StaticResource BorderBrushLight}"
-                    BorderThickness="1"
-                    CornerRadius="8"
-                    Padding="12">
+            <Border Style="{StaticResource StatCardBorder}" Margin="6,0,6,0">
                 <StackPanel>
-                    <TextBlock Text="Загальний тоннаж (кг)"
-                               FontSize="12"
-                               Foreground="{StaticResource TextSecondaryBrush}" />
-                    <TextBlock Text="{Binding TotalVolumeKg, StringFormat={}{0:F1}}"
-                               FontSize="20"
-                               FontWeight="Bold"
-                               Margin="0,4,0,0" />
+                    <TextBlock Text="ЗАГАЛЬНИЙ ТОННАЖ (КГ)" Style="{StaticResource StatCardLabel}" />
+                    <TextBlock Text="{Binding TotalVolumeKg, StringFormat={}{0:F1}}" Style="{StaticResource StatCardValue}" />
                 </StackPanel>
             </Border>
 
-            <Border Grid.Column="4"
-                    Background="{StaticResource SurfaceBrush}"
-                    BorderBrush="{StaticResource BorderBrushLight}"
-                    BorderThickness="1"
-                    CornerRadius="8"
-                    Padding="12">
+            <Border Style="{StaticResource StatCardBorder}" Margin="6,0,0,0">
                 <StackPanel>
-                    <TextBlock Text="Поточний рівень"
-                               FontSize="12"
-                               Foreground="{StaticResource TextSecondaryBrush}" />
+                    <TextBlock Text="ПОТОЧНИЙ РІВЕНЬ" Style="{StaticResource StatCardLabel}" />
                     <TextBlock Text="{Binding Level}"
-                               FontSize="20"
-                               FontWeight="Bold"
-                               Foreground="{StaticResource AccentBrush}"
-                               Margin="0,4,0,0" />
+                               Style="{StaticResource StatCardValue}"
+                               Foreground="{StaticResource AccentBrush}" />
                 </StackPanel>
             </Border>
-        </Grid>
+        </UniformGrid>
 
         <!-- Історія тренувань -->
         <GroupBox Grid.Row="3"
                   Header="Журнал виконаних тренувань"
-                  Padding="8"
+                  Style="{StaticResource AppGroupBox}"
                   Margin="0,0,0,12">
             <DataGrid ItemsSource="{Binding RecentWorkouts}"
                       Style="{StaticResource AppDataGrid}"
                       AutoGenerateColumns="False"
                       IsReadOnly="True"
                       CanUserAddRows="False"
-                      CanUserDeleteRows="False"
-                      HeadersVisibility="Column"
-                      GridLinesVisibility="Horizontal"
-                      RowHeaderWidth="0"
-                      FontSize="13"
-                      Background="{StaticResource SurfaceBrush}"
-                      BorderBrush="{StaticResource BorderBrushLight}"
-                      BorderThickness="1">
+                      CanUserDeleteRows="False">
                 <DataGrid.Columns>
                     <DataGridTextColumn Header="Вправа"
                                         Binding="{Binding ExerciseName}"
                                         Width="2*" />
                     <DataGridTextColumn Header="Підходи"
                                         Binding="{Binding SetsCount}"
-                                        Width="75" />
+                                        Width="80" />
                     <DataGridTextColumn Header="Повторення"
                                         Binding="{Binding TotalReps}"
-                                        Width="95" />
+                                        Width="100" />
                     <DataGridTextColumn Header="Тоннаж (кг)"
                                         Binding="{Binding TotalWeightKg, StringFormat={}{0:F1}}"
-                                        Width="100" />
+                                        Width="110" />
                     <DataGridTextColumn Header="Нараховано XP"
                                         Binding="{Binding XpEarned, StringFormat=+{0} XP}"
-                                        Width="115" />
+                                        Width="120" />
                     <DataGridTextColumn Header="Час запису"
                                         Binding="{Binding RecordedAt, StringFormat={}{0:dd.MM.yyyy HH:mm}}"
-                                        Width="130" />
+                                        Width="135" />
                 </DataGrid.Columns>
             </DataGrid>
         </GroupBox>
@@ -199,7 +139,7 @@
         <!-- Повідомлення про помилку -->
         <TextBlock Grid.Row="4"
                    Text="{Binding ErrorMessage}"
-                   Style="{StaticResource FieldError}"
+                   Style="{StaticResource ErrorMessageText}"
                    Margin="0,0,0,8" />
 
         <!-- Кнопки дій -->

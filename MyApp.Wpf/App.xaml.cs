@@ -9,6 +9,7 @@ using MyApp.Infrastructure.Data;
 using MyApp.Wpf.Services;
 using MyApp.Wpf.ViewModels;
 using MyApp.Wpf.Views;
+using MyApp.Wpf.Views.Tabs;
 using Serilog;
 
 namespace MyApp.Wpf;
@@ -60,6 +61,15 @@ public partial class App : System.Windows.Application
 
         services.AddSingleton<CurrentUserSession>();
         services.AddTransient<MainWindow>();
+
+        // --- Вкладки одно­віконного Shell (Views/Tabs) ---
+        services.AddTransient<HomeTabView>();
+        services.AddTransient<CalendarTabView>();
+        services.AddTransient<LeaderboardTabView>();
+        services.AddTransient<AnalyticsTabView>();
+        services.AddTransient<AnalyticsTabViewModel>();
+        services.AddTransient<ProfileRecoveryTabView>();
+        services.AddTransient<ProfileRecoveryTabViewModel>();
 
         // --- Денис ---
         services.AddTransient<LoginWindow>();
