@@ -25,18 +25,11 @@
                        Style="{StaticResource FormTitle}"
                        Margin="0,0,0,4" />
             <TextBlock Text="Перегляд складу спортзалів, фільтрація за дивізіонами та модерація чесної гри (Fair Play) у лідерборді."
-                       Foreground="{StaticResource TextSecondaryBrush}"
-                       FontSize="13" />
+                       Style="{StaticResource FormSubtitle}" />
         </StackPanel>
 
         <!-- Фільтри: Зал, Дивізіон, Пошук за нікнеймом -->
-        <Border Grid.Row="1"
-                Background="{StaticResource SurfaceBrush}"
-                BorderBrush="{StaticResource BorderBrushLight}"
-                BorderThickness="1"
-                CornerRadius="8"
-                Padding="16,12"
-                Margin="0,0,0,12">
+        <Border Grid.Row="1" Style="{StaticResource CardBorder}" Margin="0,0,0,12">
             <Grid>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="240"/>
@@ -47,7 +40,7 @@
                 </Grid.ColumnDefinitions>
 
                 <StackPanel Grid.Column="0" Margin="0,0,12,0">
-                    <TextBlock Text="Спортзал" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,4"/>
+                    <TextBlock Text="Спортзал" Style="{StaticResource FilterLabel}"/>
                     <ComboBox ItemsSource="{Binding Gyms}"
                               SelectedValuePath="Id"
                               DisplayMemberPath="Name"
@@ -56,7 +49,7 @@
                 </StackPanel>
 
                 <StackPanel Grid.Column="1" Margin="0,0,12,0">
-                    <TextBlock Text="Дивізіон" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,4"/>
+                    <TextBlock Text="Дивізіон" Style="{StaticResource FilterLabel}"/>
                     <ComboBox ItemsSource="{Binding Divisions}"
                               SelectedValuePath="Id"
                               DisplayMemberPath="Name"
@@ -65,9 +58,9 @@
                 </StackPanel>
 
                 <StackPanel Grid.Column="2" Margin="0,0,12,0">
-                    <TextBlock Text="Пошук за нікнеймом / залом" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,4"/>
+                    <TextBlock Text="Пошук за нікнеймом / залом" Style="{StaticResource FilterLabel}"/>
                     <TextBox Text="{Binding SearchQuery, UpdateSourceTrigger=PropertyChanged}"
-                             Style="{StaticResource FieldInput}" />
+                             Style="{StaticResource FieldTextBox}" />
                 </StackPanel>
 
                 <Button Grid.Column="3"
@@ -91,48 +84,28 @@
 
         <!-- Зведена статистика залу -->
         <UniformGrid Grid.Row="2" Columns="4" Margin="0,0,0,12">
-            <Border Background="{StaticResource SurfaceBrush}"
-                    BorderBrush="{StaticResource BorderBrushLight}"
-                    BorderThickness="1"
-                    CornerRadius="8"
-                    Padding="14,10"
-                    Margin="0,0,6,0">
+            <Border Style="{StaticResource StatCardBorder}" Margin="0,0,6,0">
                 <StackPanel>
-                    <TextBlock Text="Усього у списку" Foreground="{StaticResource TextSecondaryBrush}" FontSize="12"/>
-                    <TextBlock Text="{Binding TotalAthletes}" FontSize="22" FontWeight="Bold" Foreground="{StaticResource TextPrimaryBrush}"/>
+                    <TextBlock Text="Усього у списку" Style="{StaticResource StatCardLabel}"/>
+                    <TextBlock Text="{Binding TotalAthletes}" Style="{StaticResource StatCardValue}"/>
                 </StackPanel>
             </Border>
-            <Border Background="{StaticResource SurfaceBrush}"
-                    BorderBrush="{StaticResource BorderBrushLight}"
-                    BorderThickness="1"
-                    CornerRadius="8"
-                    Padding="14,10"
-                    Margin="3,0">
+            <Border Style="{StaticResource StatCardBorder}" Margin="3,0">
                 <StackPanel>
-                    <TextBlock Text="Активні у рейтингу" Foreground="{StaticResource TextSecondaryBrush}" FontSize="12"/>
-                    <TextBlock Text="{Binding ActiveInLeaderboard}" FontSize="22" FontWeight="Bold" Foreground="{StaticResource SuccessBrush}"/>
+                    <TextBlock Text="Активні у рейтингу" Style="{StaticResource StatCardLabel}"/>
+                    <TextBlock Text="{Binding ActiveInLeaderboard}" Style="{StaticResource StatCardValue}" Foreground="{StaticResource SuccessBrush}"/>
                 </StackPanel>
             </Border>
-            <Border Background="{StaticResource SurfaceBrush}"
-                    BorderBrush="{StaticResource BorderBrushLight}"
-                    BorderThickness="1"
-                    CornerRadius="8"
-                    Padding="14,10"
-                    Margin="3,0">
+            <Border Style="{StaticResource StatCardBorder}" Margin="3,0">
                 <StackPanel>
-                    <TextBlock Text="Приховані з лідерборду" Foreground="{StaticResource TextSecondaryBrush}" FontSize="12"/>
-                    <TextBlock Text="{Binding ExcludedFromLeaderboard}" FontSize="22" FontWeight="Bold" Foreground="#D97706"/>
+                    <TextBlock Text="Приховані з лідерборду" Style="{StaticResource StatCardLabel}"/>
+                    <TextBlock Text="{Binding ExcludedFromLeaderboard}" Style="{StaticResource StatCardValue}"/>
                 </StackPanel>
             </Border>
-            <Border Background="{StaticResource SurfaceBrush}"
-                    BorderBrush="{StaticResource BorderBrushLight}"
-                    BorderThickness="1"
-                    CornerRadius="8"
-                    Padding="14,10"
-                    Margin="6,0,0,0">
+            <Border Style="{StaticResource StatCardBorder}" Margin="6,0,0,0">
                 <StackPanel>
-                    <TextBlock Text="Заблоковані акаунти" Foreground="{StaticResource TextSecondaryBrush}" FontSize="12"/>
-                    <TextBlock Text="{Binding BlockedAthletes}" FontSize="22" FontWeight="Bold" Foreground="{StaticResource ErrorBrush}"/>
+                    <TextBlock Text="Заблоковані акаунти" Style="{StaticResource StatCardLabel}"/>
+                    <TextBlock Text="{Binding BlockedAthletes}" Style="{StaticResource StatCardValue}" Foreground="{StaticResource ErrorBrush}"/>
                 </StackPanel>
             </Border>
         </UniformGrid>
@@ -159,12 +132,7 @@
         </DataGrid>
 
         <!-- Панель керування обраним атлетом -->
-        <Border Grid.Row="4"
-                Background="{StaticResource SurfaceBrush}"
-                BorderBrush="{StaticResource BorderBrushLight}"
-                BorderThickness="1"
-                CornerRadius="8"
-                Padding="16,12">
+        <Border Grid.Row="4" Style="{StaticResource CardBorder}">
             <DockPanel LastChildFill="True">
                 <StackPanel Orientation="Horizontal" DockPanel.Dock="Right">
                     <Button Content="{Binding ExcludeButtonText}"
@@ -176,17 +144,14 @@
                     <Button Content="{Binding BlockButtonText}"
                             Command="{Binding ToggleBlockStatusCommand}"
                             IsEnabled="{Binding HasSelectedMember}"
-                            Style="{StaticResource PrimaryButton}"
+                            Style="{StaticResource InlineDangerButton}"
                             Padding="16,8"/>
                 </StackPanel>
                 <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
                     <TextBlock Text="{Binding ErrorMessage}"
-                               Foreground="{StaticResource ErrorBrush}"
-                               FontWeight="SemiBold"
-                               TextWrapping="Wrap" />
+                               Style="{StaticResource ErrorMessageText}" />
                     <TextBlock Text="{Binding StatusMessage}"
-                               Foreground="{StaticResource TextSecondaryBrush}"
-                               TextWrapping="Wrap" />
+                               Style="{StaticResource SuccessMessageText}" />
                 </StackPanel>
             </DockPanel>
         </Border>

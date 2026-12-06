@@ -2,21 +2,211 @@
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <ScrollViewer VerticalScrollBarVisibility="Auto">
-        <StackPanel Margin="24,20" MaxWidth="1120">
-            <TextBlock Text="Глобальний рейтинг, зали та дуелі" Style="{StaticResource FormTitle}" Margin="0,0,0,4" />
-            <TextBlock Text="Зона Дениса: таблиця лідерів, рейтинг спортзалів, дивізіони та дуелі Head-to-Head."
-                       Style="{StaticResource FormSubtitle}" Margin="0,0,0,16" />
+        <StackPanel Margin="24,20" MaxWidth="1160">
 
-            <Border Style="{StaticResource CardBorder}" Margin="0">
-                <StackPanel>
-                    <TextBlock Text="Швидкий доступ до рейтингів і спільноти" Style="{StaticResource CardTitle}" />
-                    <Button Content="Лідерборд (Глобальний рейтинг)" Style="{StaticResource MenuItemButton}" Click="OnLeaderboardClick" />
-                    <Button Content="Рейтинг спортзалів" Style="{StaticResource MenuItemButton}" Click="OnGymStandingsClick" />
-                    <Button Content="Дивізіони та кваліфікація" Style="{StaticResource MenuItemButton}" Click="OnDivisionQualificationClick" />
-                    <Button Content="Дуелі та порівняння (Head-to-Head)" Style="{StaticResource MenuItemButton}" Click="OnHeadToHeadClick" />
-                    <Button Content="Учасники залу та модерація" Style="{StaticResource MenuItemButton}" Click="OnGymModerationClick" />
+            <!-- Шапка вкладки, позиція користувача та фільтри (LeaderboardViewModel) -->
+            <StackPanel x:Name="LeaderboardHeader">
+                <TextBlock Text="Глобальний рейтинг атлетів"
+                           Style="{StaticResource FormTitle}"
+                           Margin="0" />
+                <TextBlock Text="Таблиця лідерів, рейтинг спортзалів, дивізіони та дуелі Head-to-Head. У рейтингу враховуються лише чесні результати (Fair Play)."
+                           Style="{StaticResource FormSubtitle}"
+                           Margin="0,4,0,16" />
+
+                <Border Style="{StaticResource HighlightCardBorder}" Margin="0,0,0,16">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="16" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+
+                        <Border Grid.Column="0" Style="{StaticResource AccentBadgeBorder}">
+                            <TextBlock Text="{Binding CurrentUserRankBadge}"
+                                       Style="{StaticResource StatCardValue}"
+                                       Margin="0"
+                                       Foreground="{StaticResource AccentBrush}"
+                                       HorizontalAlignment="Center" />
+                        </Border>
+
+                        <StackPanel Grid.Column="2" VerticalAlignment="Center">
+                            <TextBlock Text="{Binding CurrentUserPositionText}" Style="{StaticResource CardTitle}" Margin="0" />
+                            <TextBlock Text="{Binding CurrentUserSummaryText}" Style="{StaticResource StatCardSubtext}" />
+                        </StackPanel>
+
+                        <Border Grid.Column="3" Style="{StaticResource SuccessBadgeBorder}" VerticalAlignment="Center">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="Учасників: " Style="{StaticResource StatCardLabel}" VerticalAlignment="Center" />
+                                <TextBlock Text="{Binding TotalParticipants}"
+                                           FontWeight="Bold"
+                                           Foreground="{StaticResource SuccessBrush}" />
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+                </Border>
+
+                <!-- Панель фільтрів -->
+                <Border Style="{StaticResource StatCardBorder}" Margin="0,0,0,16">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="12" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="8" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="Пошук атлета" Style="{StaticResource FilterLabel}" />
+                            <TextBox Text="{Binding SearchQuery, UpdateSourceTrigger=PropertyChanged}"
+                                     Style="{StaticResource FieldTextBox}"
+                                     ToolTip="Введіть ім'я користувача й натисніть Enter">
+                                <TextBox.InputBindings>
+                                    <KeyBinding Key="Enter" Command="{Binding LoadLeaderboardCommand}" />
+                                </TextBox.InputBindings>
+                            </TextBox>
+                        </StackPanel>
+
+                        <Button Grid.Column="2"
+                                Content="Скинути"
+                                Command="{Binding ClearSearchCommand}"
+                                Style="{StaticResource SecondaryButton}"
+                                VerticalAlignment="Bottom"
+                                Padding="18,6" />
+
+                        <Button Grid.Column="4"
+                                Content="Оновити"
+                                Command="{Binding LoadLeaderboardCommand}"
+                                Style="{StaticResource SecondaryButton}"
+                                VerticalAlignment="Bottom"
+                                Padding="18,6" />
+                    </Grid>
+                </Border>
+
+                <TextBlock Text="{Binding ErrorMessage}"
+                           Style="{StaticResource ErrorMessageText}"
+                           Margin="0,0,0,12" />
+            </StackPanel>
+
+            <!-- Основна сітка: таблиця лідерів ліворуч, картки праворуч -->
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="2*" />
+                    <ColumnDefinition Width="16" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <!-- Топ атлетів -->
+                <GroupBox x:Name="LeaderboardTable"
+                          Grid.Column="0"
+                          Header="Топ атлетів"
+                          Style="{StaticResource AppGroupBox}"
+                          VerticalAlignment="Top">
+                    <DataGrid ItemsSource="{Binding Entries}"
+                              Style="{StaticResource AppDataGrid}"
+                              AutoGenerateColumns="False"
+                              IsReadOnly="True"
+                              CanUserAddRows="False"
+                              CanUserDeleteRows="False"
+                              Height="460">
+                        <DataGrid.RowStyle>
+                            <Style TargetType="DataGridRow" BasedOn="{StaticResource AppDataGridRow}">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsCurrentUser}" Value="True">
+                                        <Setter Property="Foreground" Value="{StaticResource AccentBrush}" />
+                                        <Setter Property="FontWeight" Value="Bold" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </DataGrid.RowStyle>
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Місце" Binding="{Binding Rank, StringFormat=#{0}}" Width="80" />
+                            <DataGridTextColumn Header="Атлет" Binding="{Binding Username}" Width="1.4*" />
+                            <DataGridTextColumn Header="Рівень" Binding="{Binding Level}" Width="80" />
+                            <DataGridTextColumn Header="Загальний XP" Binding="{Binding TotalXp}" Width="1.1*" />
+                            <DataGridTextColumn Header="Звання" Binding="{Binding RankTitle}" Width="1.2*" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </GroupBox>
+
+                <StackPanel Grid.Column="2">
+
+                    <!-- Рейтинг спортзалів (GymStandingsViewModel) -->
+                    <Border x:Name="GymStandingsCard" Style="{StaticResource CardBorder}" Margin="0,0,0,16">
+                        <StackPanel>
+                            <TextBlock Text="Рейтинг спортзалів" Style="{StaticResource CardTitle}" />
+                            <TextBlock Text="{Binding Summary}" Style="{StaticResource FormSubtitle}" Margin="0,0,0,10" />
+
+                            <DataGrid ItemsSource="{Binding Standings}"
+                                      Style="{StaticResource AppDataGrid}"
+                                      AutoGenerateColumns="False"
+                                      IsReadOnly="True"
+                                      CanUserAddRows="False"
+                                      CanUserDeleteRows="False"
+                                      Height="190"
+                                      FontSize="12">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="№" Binding="{Binding Rank}" Width="40" />
+                                    <DataGridTextColumn Header="Спортзал" Binding="{Binding GymName}" Width="*" />
+                                    <DataGridTextColumn Header="Сер. XP" Binding="{Binding AverageXp}" Width="70" />
+                                </DataGrid.Columns>
+                            </DataGrid>
+
+                            <Button Content="Повний рейтинг залів"
+                                    Click="OnGymStandingsClick"
+                                    Style="{StaticResource SecondaryButton}"
+                                    Margin="0,12,0,0" />
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Мій дивізіон і кваліфікація (DivisionQualificationViewModel) -->
+                    <Border x:Name="DivisionCard" Style="{StaticResource HighlightCardBorder}" Margin="0,0,0,16">
+                        <StackPanel>
+                            <TextBlock Text="Мій дивізіон і кваліфікація" Style="{StaticResource CardTitle}" />
+                            <TextBlock Text="{Binding CurrentDivisionText}"
+                                       Style="{StaticResource SectionTitle}"
+                                       Foreground="{StaticResource AccentBrush}"
+                                       Margin="0" />
+                            <TextBlock Text="{Binding XpText}" Style="{StaticResource FormSubtitle}" />
+
+                            <ProgressBar Value="{Binding ProgressPercent, Mode=OneWay}"
+                                         Style="{StaticResource AppProgressBar}"
+                                         Margin="0,10,0,6" />
+                            <TextBlock Text="{Binding ProgressText}" Style="{StaticResource StatCardSubtext}" TextWrapping="Wrap" />
+
+                            <TextBlock Text="{Binding ErrorMessage}" Style="{StaticResource ErrorMessageText}" Margin="0,8,0,0" />
+                            <TextBlock Text="{Binding StatusMessage}" Style="{StaticResource SuccessMessageText}" Margin="0,8,0,0" />
+
+                            <Button Content="Підвищити дивізіон"
+                                    Command="{Binding PromoteCommand}"
+                                    Style="{StaticResource PrimaryButton}"
+                                    Margin="0,12,0,0" />
+                            <Button Content="Кваліфікація та ліги"
+                                    Click="OnDivisionQualificationClick"
+                                    Style="{StaticResource SecondaryButton}"
+                                    Margin="0,8,0,0" />
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Дуелі та модерація -->
+                    <Border Style="{StaticResource CardBorder}" Margin="0">
+                        <StackPanel>
+                            <TextBlock Text="Дуелі (Head-to-Head) та модерація" Style="{StaticResource CardTitle}" />
+                            <TextBlock Text="Порівняйте себе з іншим атлетом або проведіть клубну дуель двох спортзалів."
+                                       Style="{StaticResource FormSubtitle}"
+                                       Margin="0,0,0,12" />
+                            <Button Content="Дуелі та порівняння"
+                                    Click="OnHeadToHeadClick"
+                                    Style="{StaticResource PrimaryButton}" />
+                            <Button Content="Учасники залу та модерація"
+                                    Click="OnGymModerationClick"
+                                    Style="{StaticResource SecondaryButton}"
+                                    Margin="0,8,0,0" />
+                        </StackPanel>
+                    </Border>
                 </StackPanel>
-            </Border>
+            </Grid>
         </StackPanel>
     </ScrollViewer>
 </UserControl>

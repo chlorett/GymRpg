@@ -13,19 +13,6 @@
         WindowStartupLocation="CenterScreen">
     <Window.Resources>
         <BooleanToVisibilityConverter x:Key="BoolToVisibility" />
-        <Style x:Key="CollapsedWhenEmpty" TargetType="TextBlock" BasedOn="{StaticResource FieldError}">
-            <Style.Triggers>
-                <Trigger Property="Text" Value="">
-                    <Setter Property="Visibility" Value="Collapsed" />
-                </Trigger>
-                <Trigger Property="Text" Value="{x:Null}">
-                    <Setter Property="Visibility" Value="Collapsed" />
-                </Trigger>
-            </Style.Triggers>
-        </Style>
-        <Style x:Key="SuccessText" TargetType="TextBlock" BasedOn="{StaticResource CollapsedWhenEmpty}">
-            <Setter Property="Foreground" Value="{StaticResource SuccessBrush}" />
-        </Style>
     </Window.Resources>
     <Grid Margin="24">
         <Grid.RowDefinitions>
@@ -42,8 +29,7 @@
                        Style="{StaticResource FormTitle}"
                        Margin="0" />
             <TextBlock Text="{Binding Summary}"
-                       Foreground="{StaticResource TextSecondaryBrush}"
-                       FontSize="13"
+                       Style="{StaticResource FormSubtitle}"
                        Margin="0,4,0,0" />
         </StackPanel>
 
@@ -84,7 +70,7 @@
         <!-- Таблиця клубного рейтингу -->
         <GroupBox Grid.Row="2"
                   Header="Міжклубний рейтинг"
-                  Padding="8"
+                  Style="{StaticResource AppGroupBox}"
                   Margin="0,8,0,12">
             <DataGrid ItemsSource="{Binding Standings}"
                       Style="{StaticResource AppDataGrid}"
@@ -121,17 +107,12 @@
 
         <!-- Реєстрація нового спортзалу: лише для тренера й адміністратора -->
         <Border Grid.Row="3"
-                Background="{StaticResource SurfaceBrush}"
-                BorderBrush="{StaticResource BorderBrushLight}"
-                BorderThickness="1"
-                CornerRadius="8"
-                Padding="16,10,16,14"
+                Style="{StaticResource CardBorder}"
                 Margin="0,0,0,8"
                 Visibility="{Binding CanRegisterGyms, Converter={StaticResource BoolToVisibility}}">
             <StackPanel>
                 <TextBlock Text="Реєстрація нового спортзалу"
-                           FontWeight="Bold"
-                           Foreground="{StaticResource AccentBrush}" />
+                           Style="{StaticResource CardTitle}" />
                 <Grid>
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*" />
@@ -147,14 +128,14 @@
                                   SelectedItem="{Binding NewGymRegion}"
                                   DisplayMemberPath="Name"
                                   Style="{StaticResource FieldComboBox}" />
-                        <TextBlock Text="{Binding RegionError}" Style="{StaticResource CollapsedWhenEmpty}" />
+                        <TextBlock Text="{Binding RegionError}" Style="{StaticResource ErrorMessageText}" />
                     </StackPanel>
 
                     <StackPanel Grid.Column="2">
                         <TextBlock Text="Назва клубу" Style="{StaticResource FieldLabel}" />
                         <TextBox Text="{Binding NewGymName, UpdateSourceTrigger=PropertyChanged}"
-                                 Style="{StaticResource FieldInput}" />
-                        <TextBlock Text="{Binding NameError}" Style="{StaticResource CollapsedWhenEmpty}" />
+                                 Style="{StaticResource FieldTextBox}" />
+                        <TextBlock Text="{Binding NameError}" Style="{StaticResource ErrorMessageText}" />
                     </StackPanel>
 
                     <Button Grid.Column="4"
@@ -177,11 +158,9 @@
 
             <StackPanel Grid.Column="0" VerticalAlignment="Center">
                 <TextBlock Text="{Binding GeneralError}"
-                           FontWeight="SemiBold"
-                           Style="{StaticResource CollapsedWhenEmpty}" />
+                           Style="{StaticResource ErrorMessageText}" />
                 <TextBlock Text="{Binding SuccessMessage}"
-                           FontWeight="SemiBold"
-                           Style="{StaticResource SuccessText}" />
+                           Style="{StaticResource SuccessMessageText}" />
             </StackPanel>
 
             <StackPanel Grid.Column="1" Orientation="Horizontal">
