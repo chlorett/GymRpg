@@ -19,6 +19,8 @@
                             <ColumnDefinition Width="Auto" />
                             <ColumnDefinition Width="8" />
                             <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="8" />
+                            <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
 
                         <Button Grid.Column="0"
@@ -39,6 +41,11 @@
                                 Style="{StaticResource SecondaryButton}" />
 
                         <Button Grid.Column="4"
+                                Content="Оновити"
+                                Command="{Binding LoadCommand}"
+                                Style="{StaticResource SecondaryButton}" />
+
+                        <Button Grid.Column="6"
                                 Content="Сьогодні"
                                 Command="{Binding CurrentMonthCommand}"
                                 Style="{StaticResource PrimaryButton}" />
@@ -160,7 +167,7 @@
                     </StackPanel>
                 </Border>
 
-                <Border x:Name="MicrocycleCard" Style="{StaticResource HighlightCardBorder}" Margin="6,0,0,0">
+                <Border Style="{StaticResource HighlightCardBorder}" Margin="6,0,0,0">
                     <StackPanel>
                         <TextBlock Text="Найближчий тиждень / Мікроцикл" Style="{StaticResource CardTitle}" />
                         <DataGrid ItemsSource="{Binding UpcomingSessions}"

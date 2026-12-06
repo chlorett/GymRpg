@@ -17,7 +17,6 @@ public partial class CalendarTabView : UserControl
         _viewModel = viewModel;
 
         DataContext = viewModel;
-        MicrocycleCard.DataContext = viewModel.Microcycle;
 
         Loaded += OnLoaded;
     }
