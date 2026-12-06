@@ -11,33 +11,6 @@
         Height="780" Width="1060"
         MinHeight="660" MinWidth="920"
         WindowStartupLocation="CenterScreen">
-    <Window.Resources>
-        <Style x:Key="CollapsedWhenEmpty" TargetType="TextBlock" BasedOn="{StaticResource FieldError}">
-            <Style.Triggers>
-                <Trigger Property="Text" Value="">
-                    <Setter Property="Visibility" Value="Collapsed" />
-                </Trigger>
-                <Trigger Property="Text" Value="{x:Null}">
-                    <Setter Property="Visibility" Value="Collapsed" />
-                </Trigger>
-            </Style.Triggers>
-        </Style>
-        <Style x:Key="SuccessText" TargetType="TextBlock" BasedOn="{StaticResource CollapsedWhenEmpty}">
-            <Setter Property="Foreground" Value="{StaticResource SuccessBrush}" />
-        </Style>
-        <Style x:Key="CardCaption" TargetType="TextBlock">
-            <Setter Property="FontSize" Value="11" />
-            <Setter Property="FontWeight" Value="Bold" />
-            <Setter Property="Foreground" Value="{StaticResource TextSecondaryBrush}" />
-        </Style>
-        <Style x:Key="CardBody" TargetType="TextBlock">
-            <Setter Property="FontSize" Value="14" />
-            <Setter Property="FontWeight" Value="SemiBold" />
-            <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}" />
-            <Setter Property="TextWrapping" Value="Wrap" />
-            <Setter Property="Margin" Value="0,8,0,0" />
-        </Style>
-    </Window.Resources>
     <Grid Margin="24">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
@@ -79,38 +52,36 @@
 
         <!-- Картки порівняння атлетів -->
         <UniformGrid Grid.Row="2" Columns="3" Margin="0,0,0,16">
-            <Border Style="{StaticResource CardBorder}" Margin="0,0,8,0">
+            <Border Style="{StaticResource CardBorder}" Margin="0,0,6,0">
                 <StackPanel>
-                    <TextBlock Text="ВИ" Style="{StaticResource CardCaption}" />
-                    <TextBlock Text="{Binding AthleteSummaryText}" Style="{StaticResource CardBody}" />
+                    <TextBlock Text="ВИ" Style="{StaticResource StatCardLabel}" />
+                    <TextBlock Text="{Binding AthleteSummaryText}" Style="{StaticResource CardTitle}" />
                 </StackPanel>
             </Border>
 
-            <Border Style="{StaticResource CardBorder}" Margin="4,0,4,0">
+            <Border Style="{StaticResource CardBorder}" Margin="6,0,6,0">
                 <StackPanel>
-                    <TextBlock Text="ВІДРИВ У XP" Style="{StaticResource CardCaption}" />
+                    <TextBlock Text="ВІДРИВ У XP" Style="{StaticResource StatCardLabel}" />
                     <TextBlock Text="{Binding XpDifferenceText}"
-                               FontSize="26"
-                               FontWeight="Bold"
-                               Foreground="{StaticResource AccentBrush}"
-                               Margin="0,6,0,0" />
-                    <TextBlock Text="{Binding AdvantageText}" Style="{StaticResource CardBody}" />
+                               Style="{StaticResource StatCardValue}"
+                               Foreground="{StaticResource AccentBrush}" />
+                    <TextBlock Text="{Binding AdvantageText}" Style="{StaticResource CardTitle}" />
                     <TextBlock Text="{Binding DuelStatusText}"
-                               Style="{StaticResource CardBody}"
+                               Style="{StaticResource CardTitle}"
                                Foreground="{StaticResource SuccessBrush}" />
                 </StackPanel>
             </Border>
 
-            <Border Style="{StaticResource CardBorder}" Margin="8,0,0,0">
+            <Border Style="{StaticResource CardBorder}" Margin="6,0,0,0">
                 <StackPanel>
-                    <TextBlock Text="СУПЕРНИК" Style="{StaticResource CardCaption}" />
-                    <TextBlock Text="{Binding OpponentSummaryText}" Style="{StaticResource CardBody}" />
+                    <TextBlock Text="СУПЕРНИК" Style="{StaticResource StatCardLabel}" />
+                    <TextBlock Text="{Binding OpponentSummaryText}" Style="{StaticResource CardTitle}" />
                 </StackPanel>
             </Border>
         </UniformGrid>
 
         <!-- Клубна дуель спортзалів -->
-        <GroupBox Grid.Row="3" Header="Клубна дуель спортзалів" Padding="12" Margin="0,0,0,12">
+        <GroupBox Grid.Row="3" Header="Клубна дуель спортзалів" Style="{StaticResource AppGroupBox}" Margin="0,0,0,12">
             <Grid>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*" />
@@ -149,18 +120,17 @@
         <UniformGrid Grid.Row="4" Columns="2" VerticalAlignment="Top">
             <Border Style="{StaticResource CardBorder}" Margin="0,0,6,0">
                 <StackPanel>
-                    <TextBlock Text="ПЕРШИЙ ЗАЛ" Style="{StaticResource CardCaption}" />
-                    <TextBlock Text="{Binding FirstGymSummaryText}" Style="{StaticResource CardBody}" />
+                    <TextBlock Text="ПЕРШИЙ ЗАЛ" Style="{StaticResource StatCardLabel}" />
+                    <TextBlock Text="{Binding FirstGymSummaryText}" Style="{StaticResource CardTitle}" />
                 </StackPanel>
             </Border>
 
             <Border Style="{StaticResource CardBorder}" Margin="6,0,0,0">
                 <StackPanel>
-                    <TextBlock Text="ДРУГИЙ ЗАЛ" Style="{StaticResource CardCaption}" />
-                    <TextBlock Text="{Binding SecondGymSummaryText}" Style="{StaticResource CardBody}" />
+                    <TextBlock Text="ДРУГИЙ ЗАЛ" Style="{StaticResource StatCardLabel}" />
+                    <TextBlock Text="{Binding SecondGymSummaryText}" Style="{StaticResource CardTitle}" />
                     <TextBlock Text="{Binding GymDifferenceText}"
-                               FontSize="12"
-                               Foreground="{StaticResource TextSecondaryBrush}"
+                               Style="{StaticResource StatCardSubtext}"
                                Margin="0,8,0,0" />
                 </StackPanel>
             </Border>
@@ -175,13 +145,9 @@
 
             <StackPanel Grid.Column="0" VerticalAlignment="Center">
                 <TextBlock Text="{Binding ErrorMessage}"
-                           FontWeight="SemiBold"
-                           TextWrapping="Wrap"
-                           Style="{StaticResource CollapsedWhenEmpty}" />
+                           Style="{StaticResource ErrorMessageText}" />
                 <TextBlock Text="{Binding StatusMessage}"
-                           FontWeight="SemiBold"
-                           TextWrapping="Wrap"
-                           Style="{StaticResource SuccessText}" />
+                           Style="{StaticResource SuccessMessageText}" />
             </StackPanel>
 
             <Button Grid.Column="1"

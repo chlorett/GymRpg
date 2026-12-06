@@ -11,21 +11,6 @@
         Height="760" Width="1040"
         MinHeight="640" MinWidth="900"
         WindowStartupLocation="CenterScreen">
-    <Window.Resources>
-        <Style x:Key="CollapsedWhenEmpty" TargetType="TextBlock" BasedOn="{StaticResource FieldError}">
-            <Style.Triggers>
-                <Trigger Property="Text" Value="">
-                    <Setter Property="Visibility" Value="Collapsed" />
-                </Trigger>
-                <Trigger Property="Text" Value="{x:Null}">
-                    <Setter Property="Visibility" Value="Collapsed" />
-                </Trigger>
-            </Style.Triggers>
-        </Style>
-        <Style x:Key="SuccessText" TargetType="TextBlock" BasedOn="{StaticResource CollapsedWhenEmpty}">
-            <Setter Property="Foreground" Value="{StaticResource SuccessBrush}" />
-        </Style>
-    </Window.Resources>
     <Grid Margin="24">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
@@ -42,7 +27,7 @@
 
         <!-- Поточний статус і перехід у вищу лігу -->
         <Border Grid.Row="1"
-                Style="{StaticResource CardBorder}"
+                Style="{StaticResource HighlightCardBorder}"
                 Margin="0,0,0,12">
             <Grid>
                 <Grid.ColumnDefinitions>
@@ -53,19 +38,15 @@
                 <StackPanel Grid.Column="0" Margin="0,0,16,0">
                     <TextBlock Text="Мій дивізіон" Style="{StaticResource FieldLabel}" />
                     <TextBlock Text="{Binding CurrentDivisionText}"
-                               FontSize="22"
-                               FontWeight="Bold"
+                               Style="{StaticResource SectionTitle}"
                                Foreground="{StaticResource AccentBrush}" />
                     <TextBlock Text="{Binding XpText}"
-                               Foreground="{StaticResource TextSecondaryBrush}"
+                               Style="{StaticResource FormSubtitle}"
                                Margin="0,2,0,8" />
-                    <ProgressBar Minimum="0"
-                                 Maximum="100"
-                                 Height="16"
-                                 Value="{Binding ProgressPercent, Mode=OneWay}"
-                                 Foreground="{StaticResource AccentBrush}" />
+                    <ProgressBar Value="{Binding ProgressPercent, Mode=OneWay}"
+                                 Style="{StaticResource AppProgressBar}" />
                     <TextBlock Text="{Binding ProgressText}"
-                               Foreground="{StaticResource TextPrimaryBrush}"
+                               Style="{StaticResource StatCardSubtext}"
                                Margin="0,6,0,0" />
                 </StackPanel>
 
@@ -88,7 +69,7 @@
 
             <GroupBox Grid.Column="0"
                       Header="Кваліфікаційні вимоги"
-                      Padding="8">
+                      Style="{StaticResource AppGroupBox}">
                 <DataGrid ItemsSource="{Binding Requirements}"
                           Style="{StaticResource AppDataGrid}"
                           AutoGenerateColumns="False"
@@ -107,10 +88,8 @@
             </GroupBox>
 
             <GroupBox Grid.Column="2"
-                      Padding="8">
-                <GroupBox.Header>
-                    <TextBlock Text="{Binding StandingsTitle}" />
-                </GroupBox.Header>
+                      Header="{Binding StandingsTitle}"
+                      Style="{StaticResource AppGroupBox}">
                 <Grid>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto" />
@@ -154,13 +133,9 @@
 
             <StackPanel Grid.Column="0" VerticalAlignment="Center">
                 <TextBlock Text="{Binding ErrorMessage}"
-                           FontWeight="SemiBold"
-                           TextWrapping="Wrap"
-                           Style="{StaticResource CollapsedWhenEmpty}" />
+                           Style="{StaticResource ErrorMessageText}" />
                 <TextBlock Text="{Binding StatusMessage}"
-                           FontWeight="SemiBold"
-                           TextWrapping="Wrap"
-                           Style="{StaticResource SuccessText}" />
+                           Style="{StaticResource SuccessMessageText}" />
             </StackPanel>
 
             <StackPanel Grid.Column="1" Orientation="Horizontal">

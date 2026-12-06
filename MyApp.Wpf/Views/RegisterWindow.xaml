@@ -6,6 +6,7 @@
         xmlns:viewModels="clr-namespace:MyApp.Wpf.ViewModels"
         mc:Ignorable="d"
         d:DataContext="{d:DesignInstance Type=viewModels:RegisterViewModel}"
+        Style="{StaticResource AppWindow}"
         Title="Реєстрація" Height="700" Width="560"
         MinHeight="520" MinWidth="460"
         WindowStartupLocation="CenterScreen">
@@ -18,24 +19,24 @@
             <TextBlock Text="Email" Style="{StaticResource FieldLabel}" />
             <TextBox Text="{Binding Email, UpdateSourceTrigger=PropertyChanged}"
                      Margin="0,4,0,12"
-                     Style="{StaticResource FieldInput}" />
+                     Style="{StaticResource FieldTextBox}" />
 
             <TextBlock Text="Ім'я користувача" Style="{StaticResource FieldLabel}" />
             <TextBox Text="{Binding Username, UpdateSourceTrigger=PropertyChanged}"
                      Margin="0,4,0,12"
-                     Style="{StaticResource FieldInput}" />
+                     Style="{StaticResource FieldTextBox}" />
 
             <TextBlock Text="Пароль" Style="{StaticResource FieldLabel}" />
             <PasswordBox x:Name="PasswordInput"
                          PasswordChanged="OnPasswordChanged"
                          Margin="0,4,0,12"
-                         Style="{StaticResource FieldInput}" />
+                         Style="{StaticResource FieldPasswordBox}" />
 
             <TextBlock Text="Підтвердіть пароль" Style="{StaticResource FieldLabel}" />
             <PasswordBox x:Name="ConfirmPasswordInput"
                          PasswordChanged="OnConfirmPasswordChanged"
                          Margin="0,4,0,12"
-                         Style="{StaticResource FieldInput}" />
+                         Style="{StaticResource FieldPasswordBox}" />
 
             <Grid Margin="0,0,0,12">
                 <Grid.ColumnDefinitions>
@@ -48,14 +49,14 @@
                     <TextBlock Text="Вага, кг" Style="{StaticResource FieldLabel}" />
                     <TextBox Text="{Binding WeightKg, UpdateSourceTrigger=PropertyChanged}"
                              Margin="0,4,0,0"
-                             Style="{StaticResource FieldInput}" />
+                             Style="{StaticResource FieldTextBox}" />
                 </StackPanel>
 
                 <StackPanel Grid.Column="2">
                     <TextBlock Text="Зріст, см" Style="{StaticResource FieldLabel}" />
                     <TextBox Text="{Binding HeightCm, UpdateSourceTrigger=PropertyChanged}"
                              Margin="0,4,0,0"
-                             Style="{StaticResource FieldInput}" />
+                             Style="{StaticResource FieldTextBox}" />
                 </StackPanel>
             </Grid>
 
@@ -65,30 +66,12 @@
                         Style="{StaticResource AppDatePicker}" />
 
             <TextBlock Text="{Binding ErrorMessage}"
-                       Foreground="Crimson"
-                       FontWeight="SemiBold"
-                       TextWrapping="Wrap"
-                       Margin="0,0,0,12">
-                <TextBlock.Style>
-                    <Style TargetType="TextBlock" BasedOn="{StaticResource FieldError}">
-                        <Style.Triggers>
-                            <Trigger Property="Text" Value="">
-                                <Setter Property="Visibility" Value="Collapsed" />
-                            </Trigger>
-                            <Trigger Property="Text" Value="{x:Null}">
-                                <Setter Property="Visibility" Value="Collapsed" />
-                            </Trigger>
-                        </Style.Triggers>
-                    </Style>
-                </TextBlock.Style>
-            </TextBlock>
+                   Style="{StaticResource ErrorMessageText}"
+                   Margin="0,0,0,12" />
 
             <Button Content="Зареєструватися"
                     Command="{Binding RegisterCommand}"
                     IsDefault="True"
-                    Padding="16,10"
-                    FontSize="15"
-                    FontWeight="Bold"
                     Style="{StaticResource PrimaryButton}" />
         </StackPanel>
     </ScrollViewer>
