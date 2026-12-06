@@ -69,6 +69,7 @@ public partial class App : System.Windows.Application
         // --- Вкладки одно­віконного Shell (Views/Tabs) ---
         services.AddTransient<HomeTabView>();
         services.AddTransient<CalendarTabView>();
+        services.AddTransient<CalendarTabViewModel>();
         services.AddTransient<LeaderboardTabView>();
         services.AddTransient<AnalyticsTabView>();
         services.AddTransient<AnalyticsTabViewModel>();

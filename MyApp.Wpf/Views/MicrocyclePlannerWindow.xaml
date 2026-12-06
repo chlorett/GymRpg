@@ -11,22 +11,6 @@
         Height="840" Width="1000"
 MinHeight="720" MinWidth="900"
         WindowStartupLocation="CenterScreen">
-	<Window.Resources>
-		<!-- Повідомлення ховається, коли текст порожній -->
-		<Style x:Key="MessageText" TargetType="TextBlock">
-			<Setter Property="FontWeight" Value="SemiBold" />
-			<Setter Property="TextWrapping" Value="Wrap" />
-			<Style.Triggers>
-				<Trigger Property="Text" Value="">
-					<Setter Property="Visibility" Value="Collapsed" />
-				</Trigger>
-				<Trigger Property="Text" Value="{x:Null}">
-					<Setter Property="Visibility" Value="Collapsed" />
-				</Trigger>
-			</Style.Triggers>
-		</Style>
-	</Window.Resources>
-
 	<Grid Margin="24">
 		<Grid.RowDefinitions>
 			<RowDefinition Height="Auto" />
@@ -42,9 +26,7 @@ MinHeight="720" MinWidth="900"
                        Style="{StaticResource FormTitle}"
                        Margin="0" />
 			<TextBlock Text="Змінюйте схему вправ у шаблоні та створюйте тижневий мікроцикл запланованих сесій"
-                       Foreground="{StaticResource TextSecondaryBrush}"
-                       FontSize="13"
-                       Margin="0,4,0,0" />
+                       Style="{StaticResource FormSubtitle}" />
 		</StackPanel>
 
 		<!-- Основна частина: шаблон ліворуч, генерація праворуч -->
@@ -57,7 +39,7 @@ MinHeight="720" MinWidth="900"
 
 			<GroupBox Grid.Column="0"
                       Header="Шаблон і схема вправ"
-                      Padding="12">
+                      Style="{StaticResource AppGroupBox}">
 				<Grid>
 					<Grid.RowDefinitions>
 						<RowDefinition Height="Auto" />
@@ -80,8 +62,7 @@ MinHeight="720" MinWidth="900"
                               AutoGenerateColumns="False"
                               IsReadOnly="True"
                               CanUserAddRows="False"
-                              CanUserDeleteRows="False"
-                              FontSize="13">
+                              CanUserDeleteRows="False">
 						<DataGrid.Columns>
 							<DataGridTextColumn Header="№"
                                                 Binding="{Binding Position}"
@@ -103,18 +84,18 @@ MinHeight="720" MinWidth="900"
                                 Orientation="Horizontal"
                                 Margin="0,12,0,0">
 						<TextBlock Text="Підходів:"
-                                   Foreground="{StaticResource TextSecondaryBrush}"
+                                   Style="{StaticResource FilterLabel}"
                                    VerticalAlignment="Center"
                                    Margin="0,0,8,0" />
 						<TextBox Width="70"
-                                 Style="{StaticResource FieldInput}"
+                                 Style="{StaticResource FieldTextBox}"
                                  Text="{Binding EditSets, UpdateSourceTrigger=PropertyChanged}" />
 						<TextBlock Text="Повторень:"
-                                   Foreground="{StaticResource TextSecondaryBrush}"
+                                   Style="{StaticResource FilterLabel}"
                                    VerticalAlignment="Center"
                                    Margin="16,0,8,0" />
 						<TextBox Width="70"
-                                 Style="{StaticResource FieldInput}"
+                                 Style="{StaticResource FieldTextBox}"
                                  Text="{Binding EditReps, UpdateSourceTrigger=PropertyChanged}" />
 						<Button Content="Зберегти схему"
                                 Command="{Binding UpdateSchemeCommand}"
@@ -127,15 +108,14 @@ MinHeight="720" MinWidth="900"
 			
 			<GroupBox Grid.Column="2"
 					  Header="Генерація мікроциклу"
-					  Padding="12">
+					  Style="{StaticResource AppGroupBox}">
 				<ScrollViewer VerticalScrollBarVisibility="Auto">
 					<StackPanel>
 					<TextBlock Text="Шаблон"
                                Style="{StaticResource FieldLabel}"
                                Margin="0,0,0,4" />
 					<TextBlock Text="{Binding SelectedTemplateName}"
-                               FontWeight="SemiBold"
-                               TextWrapping="Wrap" />
+                               Style="{StaticResource CardTitle}" />
 
 					<TextBlock Text="Дата старту" Style="{StaticResource FieldLabel}" />
 					<DatePicker Style="{StaticResource AppDatePicker}"
@@ -152,7 +132,7 @@ MinHeight="720" MinWidth="900"
                               SelectedItem="{Binding IntervalDays}" />
 
 					<TextBlock Text="Наприклад, інтервал 2 дні дає Пн / Ср / Пт."
-                               Style="{StaticResource StatusText}" />
+                               Style="{StaticResource FormSubtitle}" Margin="0,8,0,0" />
 
 					<Button Content="Згенерувати мікроцикл сесій"
                             Command="{Binding GenerateMicrocycleCommand}"
@@ -167,7 +147,7 @@ MinHeight="720" MinWidth="900"
 		<!-- Найближчі заплановані сесії -->
 		<GroupBox Grid.Row="2"
                   Header="Найближчі заплановані сесії"
-                  Padding="8"
+                  Style="{StaticResource AppGroupBox}"
                   Margin="0,0,0,12">
 			<DataGrid Style="{StaticResource AppDataGrid}"
                       ItemsSource="{Binding UpcomingSessions}"
@@ -175,7 +155,6 @@ MinHeight="720" MinWidth="900"
                       IsReadOnly="True"
                       CanUserAddRows="False"
                       CanUserDeleteRows="False"
-                      FontSize="13"
                       Height="120">
 				<DataGrid.Columns>
 					<DataGridTextColumn Header="Дата"
@@ -197,12 +176,10 @@ MinHeight="720" MinWidth="900"
 		<!-- Повідомлення про успіх / помилку -->
 		<StackPanel Grid.Row="3" Margin="0,0,0,10">
 			<TextBlock Text="{Binding StatusMessage}"
-                       Style="{StaticResource MessageText}"
-                       Foreground="{StaticResource SuccessBrush}"
+                       Style="{StaticResource SuccessMessageText}"
                        Margin="0,0,0,4" />
 			<TextBlock Text="{Binding ErrorMessage}"
-                       Style="{StaticResource MessageText}"
-                       Foreground="{StaticResource ErrorBrush}" />
+                       Style="{StaticResource ErrorMessageText}" />
 		</StackPanel>
 
 		<!-- Кнопки: «Оновити» (команда) і «Закрити» (IsCancel закриває діалог без code-behind) -->

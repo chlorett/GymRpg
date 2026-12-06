@@ -1,6 +1,7 @@
 <Window x:Class="MyApp.Wpf.Views.ExerciseCatalogWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Style="{StaticResource AppWindow}"
         Title="Каталог вправ"
         Width="900" Height="640"
         MinWidth="720" MinHeight="520"
@@ -27,7 +28,8 @@
             <TextBox Grid.Row="1"
                      Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"
                      ToolTip="Пошук за назвою або описом"
-                     Padding="6" Margin="0,0,0,8"/>
+                     Style="{StaticResource FieldTextBox}"
+                     Margin="0,0,0,8"/>
 
             <ComboBox Grid.Row="2"
                       ItemsSource="{Binding FilterOptions}"
@@ -40,10 +42,9 @@
                          SelectedItem="{Binding SelectedExercise}"
                          DisplayMemberPath="Name"/>
                 <TextBlock Text="Вправ не знайдено"
-                           HorizontalAlignment="Center" VerticalAlignment="Center"
-                           Foreground="Gray">
+                           HorizontalAlignment="Center" VerticalAlignment="Center">
                     <TextBlock.Style>
-                        <Style TargetType="TextBlock">
+                        <Style TargetType="TextBlock" BasedOn="{StaticResource FormSubtitle}">
                             <Setter Property="Visibility" Value="Collapsed"/>
                             <Style.Triggers>
                                 <DataTrigger Binding="{Binding IsEmpty}" Value="True">
@@ -57,7 +58,7 @@
         </Grid>
 
         <!-- Права частина: деталі вправи (користувач) або форма керування (тренер / адмін) -->
-        <Border Grid.Column="2" BorderBrush="#DDDDDD" BorderThickness="1" Padding="16">
+        <Border Grid.Column="2" Style="{StaticResource CardBorder}" Margin="0">
             <Grid>
                 <!-- Деталі вправи: лише для звичайного користувача -->
                 <Grid>
@@ -72,10 +73,9 @@
                     </Grid.Style>
 
                     <TextBlock Text="Оберіть вправу зі списку"
-                               HorizontalAlignment="Center" VerticalAlignment="Center"
-                               Foreground="Gray">
+                               HorizontalAlignment="Center" VerticalAlignment="Center">
                         <TextBlock.Style>
-                            <Style TargetType="TextBlock">
+                            <Style TargetType="TextBlock" BasedOn="{StaticResource FormSubtitle}">
                                 <Setter Property="Visibility" Value="Collapsed"/>
                                 <Style.Triggers>
                                     <DataTrigger Binding="{Binding SelectedExercise}" Value="{x:Null}">
@@ -98,15 +98,15 @@
                                 </Style>
                             </StackPanel.Style>
 
-                            <TextBlock Text="{Binding Name}" FontSize="22" FontWeight="Bold"
-                                       TextWrapping="Wrap" Foreground="#C53E17"/>
-                            <TextBlock Text="{Binding EquipmentLabel}" Foreground="Gray" Margin="0,4,0,16"/>
+                            <TextBlock Text="{Binding Name}" Style="{StaticResource FormTitle}"
+                                       TextWrapping="Wrap" Margin="0"/>
+                            <TextBlock Text="{Binding EquipmentLabel}" Style="{StaticResource FormSubtitle}" Margin="0,4,0,16"/>
 
-                            <TextBlock Text="Опис" FontWeight="SemiBold"/>
-                            <TextBlock Text="{Binding Description}" TextWrapping="Wrap" Margin="0,4,0,16"/>
+                            <TextBlock Text="Опис" Style="{StaticResource FieldLabel}"/>
+                            <TextBlock Text="{Binding Description}" Style="{StaticResource StatCardSubtext}" TextWrapping="Wrap" Margin="0,4,0,16"/>
 
-                            <TextBlock Text="Техніка виконання" FontWeight="SemiBold"/>
-                            <TextBlock Text="{Binding Technique}" TextWrapping="Wrap" Margin="0,4,0,0"/>
+                            <TextBlock Text="Техніка виконання" Style="{StaticResource FieldLabel}"/>
+                            <TextBlock Text="{Binding Technique}" Style="{StaticResource StatCardSubtext}" TextWrapping="Wrap" Margin="0,4,0,0"/>
                         </StackPanel>
                     </ScrollViewer>
                 </Grid>
@@ -131,10 +131,9 @@
                                 <ColumnDefinition Width="Auto"/>
                             </Grid.ColumnDefinitions>
 
-                            <TextBlock Grid.Column="0" FontSize="20" FontWeight="Bold"
-                                       Foreground="#C53E17" VerticalAlignment="Center">
+                            <TextBlock Grid.Column="0" VerticalAlignment="Center">
                                 <TextBlock.Style>
-                                    <Style TargetType="TextBlock">
+                                    <Style TargetType="TextBlock" BasedOn="{StaticResource CardTitle}">
                                         <Setter Property="Text" Value="Нова вправа"/>
                                         <Style.Triggers>
                                             <DataTrigger Binding="{Binding IsEditing}" Value="True">
@@ -148,15 +147,15 @@
                             <Button Grid.Column="1"
                                     Content="＋ Нова вправа"
                                     Command="{Binding NewExerciseCommand}"
-                                    Padding="10,4"/>
+                                    Style="{StaticResource SecondaryButton}"/>
                         </Grid>
 
-                        <TextBlock Text="Назва вправи" FontWeight="SemiBold"/>
+                        <TextBlock Text="Назва вправи" Style="{StaticResource FieldLabel}"/>
                         <TextBox Text="{Binding FormName, UpdateSourceTrigger=PropertyChanged}"
                                  IsEnabled="{Binding IsCreating}"
-                                 Padding="6" Margin="0,4,0,12"/>
+                                 Style="{StaticResource FieldTextBox}" Margin="0,4,0,12"/>
 
-                        <TextBlock Text="Тип обладнання" FontWeight="SemiBold"/>
+                        <TextBlock Text="Тип обладнання" Style="{StaticResource FieldLabel}"/>
                         <ComboBox ItemsSource="{Binding FormEquipmentOptions}"
                                   SelectedItem="{Binding SelectedFormEquipment}"
                                   DisplayMemberPath="Label"
@@ -165,9 +164,9 @@
                                   Margin="0,4,0,4"/>
 
                         <TextBlock Text="Назву й тип обладнання під час редагування змінити не можна."
-                                   Foreground="Gray" FontSize="11" TextWrapping="Wrap" Margin="0,0,0,12">
+                                   TextWrapping="Wrap" Margin="0,0,0,12">
                             <TextBlock.Style>
-                                <Style TargetType="TextBlock">
+                                <Style TargetType="TextBlock" BasedOn="{StaticResource FormSubtitle}">
                                     <Setter Property="Visibility" Value="Collapsed"/>
                                     <Style.Triggers>
                                         <DataTrigger Binding="{Binding IsEditing}" Value="True">
@@ -178,53 +177,31 @@
                             </TextBlock.Style>
                         </TextBlock>
 
-                        <TextBlock Text="Короткий опис" FontWeight="SemiBold"/>
+                        <TextBlock Text="Короткий опис" Style="{StaticResource FieldLabel}"/>
                         <TextBox Text="{Binding FormDescription, UpdateSourceTrigger=PropertyChanged}"
                                  AcceptsReturn="True" TextWrapping="Wrap"
                                  MinHeight="60" MaxHeight="100"
                                  VerticalScrollBarVisibility="Auto"
-                                 Padding="6" Margin="0,4,0,12"/>
+                                 Style="{StaticResource FieldTextBox}" Margin="0,4,0,12"/>
 
-                        <TextBlock Text="Техніка виконання" FontWeight="SemiBold"/>
+                        <TextBlock Text="Техніка виконання" Style="{StaticResource FieldLabel}"/>
                         <TextBox Text="{Binding FormTechnique, UpdateSourceTrigger=PropertyChanged}"
                                  AcceptsReturn="True" TextWrapping="Wrap"
                                  MinHeight="100" MaxHeight="160"
                                  VerticalScrollBarVisibility="Auto"
-                                 Padding="6" Margin="0,4,0,12"/>
+                                 Style="{StaticResource FieldTextBox}" Margin="0,4,0,12"/>
 
-                        <TextBlock Text="{Binding ErrorMessage}" Foreground="#C0392B"
-                                   TextWrapping="Wrap" Margin="0,0,0,8">
-                            <TextBlock.Style>
-                                <Style TargetType="TextBlock">
-                                    <Style.Triggers>
-                                        <DataTrigger Binding="{Binding ErrorMessage}" Value="{x:Null}">
-                                            <Setter Property="Visibility" Value="Collapsed"/>
-                                        </DataTrigger>
-                                    </Style.Triggers>
-                                </Style>
-                            </TextBlock.Style>
-                        </TextBlock>
+                        <TextBlock Text="{Binding ErrorMessage}" Style="{StaticResource ErrorMessageText}" Margin="0,0,0,8" />
 
-                        <TextBlock Text="{Binding StatusMessage}" Foreground="#2E7D32"
-                                   TextWrapping="Wrap" Margin="0,0,0,8">
-                            <TextBlock.Style>
-                                <Style TargetType="TextBlock">
-                                    <Style.Triggers>
-                                        <DataTrigger Binding="{Binding StatusMessage}" Value="{x:Null}">
-                                            <Setter Property="Visibility" Value="Collapsed"/>
-                                        </DataTrigger>
-                                    </Style.Triggers>
-                                </Style>
-                            </TextBlock.Style>
-                        </TextBlock>
+                        <TextBlock Text="{Binding StatusMessage}" Style="{StaticResource SuccessMessageText}" Margin="0,0,0,8" />
 
                         <StackPanel Orientation="Horizontal">
                             <Button Content="Зберегти вправу"
                                     Command="{Binding SaveExerciseCommand}"
-                                    Padding="14,6" Margin="0,0,8,0"/>
+                                    Style="{StaticResource PrimaryButton}" Margin="0,0,8,0"/>
                             <Button Content="Архівувати"
                                     Command="{Binding ArchiveExerciseCommand}"
-                                    Padding="14,6"/>
+                                    Style="{StaticResource InlineDangerButton}"/>
                         </StackPanel>
                     </StackPanel>
                 </ScrollViewer>
