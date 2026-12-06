@@ -27,15 +27,13 @@
                        Style="{StaticResource FormTitle}"
                        Margin="0" />
             <TextBlock Text="Плануйте тренування на основі шаблонів і відстежуйте їхній статус"
-                       Foreground="{StaticResource TextSecondaryBrush}"
-                       FontSize="13"
-                       Margin="0,4,0,0" />
+                       Style="{StaticResource FormSubtitle}" />
         </StackPanel>
 
         <!-- Планування нового тренування -->
         <GroupBox Grid.Row="1"
                   Header="Нове тренування"
-                  Padding="12"
+                  Style="{StaticResource AppGroupBox}"
                   Margin="0,0,0,12">
             <Grid>
                 <Grid.ColumnDefinitions>
@@ -53,19 +51,16 @@
                           ItemsSource="{Binding Templates}"
                           DisplayMemberPath="Name"
                           SelectedItem="{Binding SelectedTemplate}"
-                          VerticalContentAlignment="Center"
                           ToolTip="Оберіть шаблон тренування" />
 
                 <DatePicker Grid.Column="2"
                             Style="{StaticResource AppDatePicker}"
                             SelectedDate="{Binding ScheduledDate}"
-                            VerticalContentAlignment="Center"
-                            ToolTip="Дата тренування" />
+                              ToolTip="Дата тренування" />
 
                 <TextBox Grid.Column="4"
                          Text="{Binding WorkoutName, UpdateSourceTrigger=PropertyChanged}"
-                         Style="{StaticResource FieldInput}"
-                         VerticalContentAlignment="Center"
+                         Style="{StaticResource FieldTextBox}"
                          ToolTip="Назва тренування" />
 
                 <Button Grid.Column="6"
@@ -82,21 +77,20 @@
                     Orientation="Horizontal"
                     Margin="0,0,0,12">
             <TextBlock Text="Статус:"
-                       Foreground="{StaticResource TextSecondaryBrush}"
-                       FontSize="13"
+                       Style="{StaticResource FilterLabel}"
                        VerticalAlignment="Center"
                        Margin="0,0,10,0" />
             <ComboBox Width="190"
+                      Style="{StaticResource FieldComboBox}"
                       ItemsSource="{Binding StatusFilters}"
                       DisplayMemberPath="Label"
-                      SelectedItem="{Binding SelectedFilter}"
-                      VerticalContentAlignment="Center" />
+                      SelectedItem="{Binding SelectedFilter}" />
         </StackPanel>
 
         <!-- Таблиця розкладу -->
         <GroupBox Grid.Row="3"
                   Header="Мої заплановані тренування"
-                  Padding="8"
+                  Style="{StaticResource AppGroupBox}"
                   Margin="0,0,0,12">
             <DataGrid ItemsSource="{Binding Sessions}"
                       Style="{StaticResource AppDataGrid}"
@@ -105,14 +99,7 @@
                       IsReadOnly="True"
                       CanUserAddRows="False"
                       CanUserDeleteRows="False"
-                      SelectionMode="Single"
-                      HeadersVisibility="Column"
-                      GridLinesVisibility="Horizontal"
-                      RowHeaderWidth="0"
-                      FontSize="13"
-                      Background="{StaticResource SurfaceBrush}"
-                      BorderBrush="{StaticResource BorderBrushLight}"
-                      BorderThickness="1">
+                      SelectionMode="Single">
                 <DataGrid.Columns>
                     <DataGridTextColumn Header="Дата"
                                         Binding="{Binding ScheduledDate, StringFormat=dd.MM.yyyy}"
@@ -136,41 +123,11 @@
         <!-- Повідомлення про статус / помилку -->
         <StackPanel Grid.Row="4" Margin="0,0,0,10">
             <TextBlock Text="{Binding StatusMessage}"
-                       Foreground="#2F855A"
-                       FontWeight="SemiBold"
-                       TextWrapping="Wrap"
-                       Margin="0,0,0,4">
-                <TextBlock.Style>
-                    <Style TargetType="TextBlock">
-                        <Style.Triggers>
-                            <Trigger Property="Text" Value="">
-                                <Setter Property="Visibility" Value="Collapsed" />
-                            </Trigger>
-                            <Trigger Property="Text" Value="{x:Null}">
-                                <Setter Property="Visibility" Value="Collapsed" />
-                            </Trigger>
-                        </Style.Triggers>
-                    </Style>
-                </TextBlock.Style>
-            </TextBlock>
+                       Style="{StaticResource SuccessMessageText}"
+                       Margin="0,0,0,4" />
 
             <TextBlock Text="{Binding ErrorMessage}"
-                       Foreground="{StaticResource ErrorBrush}"
-                       FontWeight="SemiBold"
-                       TextWrapping="Wrap">
-                <TextBlock.Style>
-                    <Style TargetType="TextBlock">
-                        <Style.Triggers>
-                            <Trigger Property="Text" Value="">
-                                <Setter Property="Visibility" Value="Collapsed" />
-                            </Trigger>
-                            <Trigger Property="Text" Value="{x:Null}">
-                                <Setter Property="Visibility" Value="Collapsed" />
-                            </Trigger>
-                        </Style.Triggers>
-                    </Style>
-                </TextBlock.Style>
-            </TextBlock>
+                       Style="{StaticResource ErrorMessageText}" />
         </StackPanel>
 
         <!-- Кнопки швидкої зміни статусу -->

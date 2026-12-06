@@ -16,13 +16,12 @@
         <StackPanel Grid.Row="0">
             <TextBlock Text="Новий шаблон тренування" Style="{StaticResource FormTitle}" />
             <TextBlock Text="{Binding CurrentTrainerInfo}"
-                       Foreground="#718096"
-                       FontSize="13"
+                       Style="{StaticResource FormSubtitle}"
                        Margin="0,4,0,8" />
 
             <TextBlock Text="Назва шаблону" Style="{StaticResource FieldLabel}" />
             <TextBox Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}"
-                     Style="{StaticResource FieldInput}" />
+                     Style="{StaticResource FieldTextBox}" />
 
             <TextBlock Text="Вправа з каталогу" Style="{StaticResource FieldLabel}" />
             <ComboBox ItemsSource="{Binding Exercises}"
@@ -40,13 +39,13 @@
                 <StackPanel Grid.Column="0">
                     <TextBlock Text="Цільові підходи" Style="{StaticResource FieldLabel}" Margin="0,0,0,4" />
                     <TextBox Text="{Binding TargetSets, UpdateSourceTrigger=PropertyChanged}"
-                             Style="{StaticResource FieldInput}" />
+                             Style="{StaticResource FieldTextBox}" />
                 </StackPanel>
 
                 <StackPanel Grid.Column="2">
                     <TextBlock Text="Цільові повторення" Style="{StaticResource FieldLabel}" Margin="0,0,0,4" />
                     <TextBox Text="{Binding TargetReps, UpdateSourceTrigger=PropertyChanged}"
-                             Style="{StaticResource FieldInput}" />
+                             Style="{StaticResource FieldTextBox}" />
                 </StackPanel>
             </Grid>
 
@@ -57,20 +56,16 @@
             <TextBlock Text="Вправи шаблону" Style="{StaticResource FieldLabel}" />
         </StackPanel>
 
-        <ListBox x:Name="TemplateExercisesList" Grid.Row="1"
-                 ItemsSource="{Binding TemplateExercises}"
-                 Background="{StaticResource SurfaceBrush}"
-                 BorderBrush="{StaticResource BorderBrushLight}">
-            <ListBox.ItemTemplate>
-                <DataTemplate>
-                    <TextBlock Text="{Binding Summary}" Padding="4" />
-                </DataTemplate>
-            </ListBox.ItemTemplate>
-        </ListBox>
+        <Border Grid.Row="1" Style="{StaticResource CardBorder}" Margin="0" Padding="4">
+            <ListBox x:Name="TemplateExercisesList"
+                     ItemsSource="{Binding TemplateExercises}"
+                     DisplayMemberPath="Summary"
+                     BorderThickness="0" />
+        </Border>
 
         <StackPanel Grid.Row="2">
-            <TextBlock Text="{Binding ErrorMessage}" Style="{StaticResource FieldError}" />
-            <TextBlock Text="{Binding StatusMessage}" Style="{StaticResource StatusText}" Margin="0,4,0,0" />
+            <TextBlock Text="{Binding ErrorMessage}" Style="{StaticResource ErrorMessageText}" Margin="0,8,0,0" />
+            <TextBlock Text="{Binding StatusMessage}" Style="{StaticResource SuccessMessageText}" Margin="0,4,0,0" />
         </StackPanel>
 
         <StackPanel Grid.Row="3" Orientation="Horizontal" Margin="0,16,0,0">
