@@ -247,7 +247,9 @@ public sealed partial class MicrocycleViewModel : ObservableObject
         int previousTemplateId = SelectedTemplate?.TemplateId ?? 0;
         int previousExerciseId = SelectedExercise?.ExerciseId ?? 0;
 
-        var result = await _sessionService.GetMicrocycleTemplatesOverviewAsync(_userSession.UserId);
+        var result = await _sessionService.GetMicrocycleTemplatesOverviewAsync(
+            _userSession.UserId,
+            _userSession.TrainerId);
         if (!result.IsSuccess || result.Value is null)
         {
             ErrorMessage = result.Message ?? "Не вдалося завантажити дані.";
