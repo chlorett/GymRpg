@@ -14,6 +14,7 @@ public sealed partial class CalendarTabViewModel : ObservableObject
 {
     private const int DaysInWeek = 7;
     private const int CalendarCells = 42;
+    private const int UpcomingSessionsLimit = 5;
 
     private readonly IWorkoutSessionService _sessionService;
     private readonly CurrentUserSession _userSession;
@@ -40,18 +41,16 @@ public sealed partial class CalendarTabViewModel : ObservableObject
     public CalendarTabViewModel(
         IWorkoutSessionService sessionService,
         CurrentUserSession userSession,
-        MicrocycleViewModel microcycle,
         ILogger<CalendarTabViewModel> logger)
     {
         _sessionService = sessionService ?? throw new ArgumentNullException(nameof(sessionService));
         _userSession = userSession ?? throw new ArgumentNullException(nameof(userSession));
-        Microcycle = microcycle ?? throw new ArgumentNullException(nameof(microcycle));
         _logger = logger ?? throw new ArgumentNullException(nameof(logger));
 
         BuildMonth();
     }
 
-    public MicrocycleViewModel Microcycle { get; }
+    public ObservableCollection<WorkoutSessionItemDto> UpcomingSessions { get; } = new();
 
     public ObservableCollection<CalendarDayItem> Days { get; } = new();
 
@@ -68,6 +67,7 @@ public sealed partial class CalendarTabViewModel : ObservableObject
         {
             _sessions = await _sessionService.GetUserSessionsAsync(_userSession.UserId, null);
             BuildMonth();
+            BuildUpcoming();
         }
         catch (Exception ex)
         {
@@ -127,5 +127,19 @@ public sealed partial class CalendarTabViewModel : ObservableObject
         MonthTotalCount = monthSessions.Count;
         MonthPlannedCount = monthSessions.Count(s => s.Status == SessionStatus.Planned);
         MonthCompletedCount = monthSessions.Count(s => s.Status == SessionStatus.Completed);
+    }
+
+    private void BuildUpcoming()
+    {
+        DateTime today = DateTime.Today;
+
+        UpcomingSessions.Clear();
+        foreach (var session in _sessions
+            .Where(s => s.Status == SessionStatus.Planned && s.ScheduledDate.Date >= today)
+            .OrderBy(s => s.ScheduledDate)
+            .Take(UpcomingSessionsLimit))
+        {
+            UpcomingSessions.Add(session);
+        }
     }
 }
