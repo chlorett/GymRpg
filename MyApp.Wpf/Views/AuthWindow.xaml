@@ -67,15 +67,15 @@
                                Margin="0,0,0,24" />
 
                     <Border Background="#22FFFFFF" CornerRadius="8" Padding="12,10" Margin="0,0,0,10">
-                        <TextBlock Text="📈  Силові стандарти 1RM та симетрія Push / Pull / Legs"
+                        <TextBlock Text="Силові стандарти 1RM та симетрія Push / Pull / Legs"
                                    Foreground="White" FontSize="13" TextWrapping="Wrap" />
                     </Border>
                     <Border Background="#22FFFFFF" CornerRadius="8" Padding="12,10" Margin="0,0,0,10">
-                        <TextBlock Text="💪  Інтерактивна карта відновлення м'язів і Deload -30%"
+                        <TextBlock Text="Інтерактивна карта відновлення м'язів і Deload -30%"
                                    Foreground="White" FontSize="13" TextWrapping="Wrap" />
                     </Border>
                     <Border Background="#22FFFFFF" CornerRadius="8" Padding="12,10">
-                        <TextBlock Text="🏆  Глобальний рейтинг, зали, дивізіони, медалі та дуелі"
+                        <TextBlock Text="Глобальний рейтинг, зали, дивізіони, медалі та дуелі"
                                    Foreground="White" FontSize="13" TextWrapping="Wrap" />
                     </Border>
                 </StackPanel>
@@ -246,7 +246,7 @@
                     <!-- КРОК 2: Антропометрія -->
                     <StackPanel Visibility="{Binding IsRegisterStep2, Converter={StaticResource BoolToVis}}">
                         <Border Style="{StaticResource AccentBadgeBorder}" Padding="12,10" Margin="0,0,0,14">
-                            <TextBlock Text="💡 Вага та зріст використовуються для розрахунку силових стандартів (1RM / власна вага) та підбору дивізіону."
+                            <TextBlock Text="Вага та зріст використовуються для розрахунку силових стандартів (1RM / власна вага) та підбору дивізіону."
                                        FontSize="12" Foreground="{StaticResource AccentPressedBrush}" TextWrapping="Wrap" />
                         </Border>
 

@@ -90,13 +90,22 @@
                                        Style="{StaticResource FormSubtitle}" Margin="0" VerticalAlignment="Center" />
                             <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" HorizontalAlignment="Right">
                                 <Border Background="#F8FAFC" BorderBrush="{StaticResource BorderBrushLight}" BorderThickness="1" CornerRadius="6" Padding="8,3" Margin="0,0,6,0">
-                                    <TextBlock Text="⚪ Відновлено" FontSize="11" Foreground="{StaticResource TextSecondaryBrush}" />
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                        <Ellipse Width="8" Height="8" Fill="#F8FAFC" Stroke="#94A3B8" StrokeThickness="1" Margin="0,0,5,0" />
+                                        <TextBlock Text="Відновлено" FontSize="11" Foreground="{StaticResource TextSecondaryBrush}" />
+                                    </StackPanel>
                                 </Border>
                                 <Border Style="{StaticResource WarningBadgeBorder}" Padding="8,3" Margin="0,0,6,0">
-                                    <TextBlock Text="🟡 Відновлюється" FontSize="11" Foreground="#92400E" />
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                        <Ellipse Width="8" Height="8" Fill="#FACC15" Stroke="#CA8A04" StrokeThickness="1" Margin="0,0,5,0" />
+                                        <TextBlock Text="Відновлюється" FontSize="11" Foreground="#92400E" />
+                                    </StackPanel>
                                 </Border>
                                 <Border Style="{StaticResource DangerBadgeBorder}" Padding="8,3">
-                                    <TextBlock Text="🔴 Перетреновано" FontSize="11" Foreground="{StaticResource ErrorBrush}" />
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                        <Ellipse Width="8" Height="8" Fill="#EF4444" Stroke="#B91C1C" StrokeThickness="1" Margin="0,0,5,0" />
+                                        <TextBlock Text="Перетреновано" FontSize="11" Foreground="{StaticResource ErrorBrush}" />
+                                    </StackPanel>
                                 </Border>
                             </StackPanel>
                         </DockPanel>
