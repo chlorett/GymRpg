@@ -35,4 +35,12 @@ public interface IWorkoutSessionService
     Task<OperationResult<MicrocycleOverviewDto>> GetMicrocycleTemplatesOverviewAsync(
     int userId,
     CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// Шаблони беруться за власником шаблонів (тренером), а сесії — за користувачем.
+    /// </summary>
+    Task<OperationResult<MicrocycleOverviewDto>> GetMicrocycleTemplatesOverviewAsync(
+        int userId,
+        int templatesOwnerUserId,
+        CancellationToken cancellationToken = default);
 }

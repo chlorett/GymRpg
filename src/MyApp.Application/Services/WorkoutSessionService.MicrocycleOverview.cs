@@ -8,17 +8,23 @@ public sealed partial class WorkoutSessionService
 {
     private const int UpcomingSessionsLimit = 5;
 
+    public Task<OperationResult<MicrocycleOverviewDto>> GetMicrocycleTemplatesOverviewAsync(
+        int userId,
+        CancellationToken cancellationToken = default) =>
+        GetMicrocycleTemplatesOverviewAsync(userId, userId, cancellationToken);
+
     public async Task<OperationResult<MicrocycleOverviewDto>> GetMicrocycleTemplatesOverviewAsync(
         int userId,
+        int templatesOwnerUserId,
         CancellationToken cancellationToken = default)
     {
-        if (userId <= 0)
+        if (userId <= 0 || templatesOwnerUserId <= 0)
         {
             return Fail<MicrocycleOverviewDto>(
                 ErrorCodes.UserNotFound, nameof(userId), "Невідомий користувач.");
         }
 
-        var templates = await _templateRepository.GetByUserIdAsync(userId, cancellationToken);
+        var templates = await _templateRepository.GetByUserIdAsync(templatesOwnerUserId, cancellationToken);
         var sessions = await _sessionRepository.GetSessionsByUserIdAsync(userId, cancellationToken);
 
         var templateItems = templates
