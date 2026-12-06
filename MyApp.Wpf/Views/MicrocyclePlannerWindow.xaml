@@ -182,7 +182,7 @@ MinHeight="720" MinWidth="900"
                        Style="{StaticResource ErrorMessageText}" />
 		</StackPanel>
 
-		<!-- Кнопки: «Оновити» (команда) і «Закрити» (IsCancel закриває діалог без code-behind) -->
+		<!-- Кнопки: «Оновити» (команда) і «Закрити» (Click закриває вікно) -->
 		<Grid Grid.Row="4">
 			<Grid.ColumnDefinitions>
 				<ColumnDefinition Width="*" />
@@ -198,7 +198,7 @@ MinHeight="720" MinWidth="900"
 
 			<Button Grid.Column="1"
                     Content="Закрити"
-                    IsCancel="True"
+                    Click="OnCloseClick"
                     Style="{StaticResource PrimaryButton}"
                     Padding="20,8" />
 		</Grid>
