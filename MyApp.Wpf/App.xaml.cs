@@ -21,6 +21,7 @@ public partial class App : System.Windows.Application
     protected override async void OnStartup(StartupEventArgs e)
     {
         base.OnStartup(e);
+        DispatcherUnhandledException += OnDispatcherUnhandledException;
 
         _host = Host.CreateDefaultBuilder()
             .UseContentRoot(AppContext.BaseDirectory)
@@ -34,8 +35,6 @@ public partial class App : System.Windows.Application
                     ?? throw new InvalidOperationException("Seq:Url не задано.")))
             .ConfigureServices((context, services) => ConfigureServices(context.Configuration, services))
             .Build();
-
-        DispatcherUnhandledException += OnDispatcherUnhandledException;
 
         await _host.StartAsync();
         await DatabaseInitializer.InitializeAsync(_host.Services);

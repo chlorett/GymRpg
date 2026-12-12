@@ -3,15 +3,21 @@
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
     <TargetFramework>net10.0-windows</TargetFramework>
+    <RuntimeIdentifiers>win-x64</RuntimeIdentifiers>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <UseWPF>true</UseWPF>
+    <Version>1.0.0</Version>
+    <AssemblyVersion>1.0.0.0</AssemblyVersion>
+    <FileVersion>1.0.0.0</FileVersion>
+    <Product>PulseForge</Product>
+    <Company>PulseForge Team</Company>
+    <AssemblyTitle>PulseForge</AssemblyTitle>
   </PropertyGroup>
 
   <ItemGroup>
     <None Remove="Fonts\ScienceGothicRegular.ttf" />
     <None Remove="Resources\Icon\logo.png" />
-    <None Remove="Views\WorkoutSessionsWindow.xalm" />
   </ItemGroup>
 
   <ItemGroup>
@@ -37,9 +43,11 @@
   </ItemGroup>
 
   <ItemGroup>
-    <None Update="appsettings.json">
+    <None Remove="appsettings.json" />
+    <Content Include="appsettings.json">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </None>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
     <None Update="appsettings.Local.json">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>

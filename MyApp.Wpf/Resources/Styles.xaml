@@ -13,9 +13,7 @@
     <SolidColorBrush x:Key="ErrorBrush" Color="#C62828" />
     <SolidColorBrush x:Key="SuccessBrush" Color="#2E7D32" />
 
-    <!-- ===== Шрифти =====
-         BrandFont: ScienceGothic (файл у Fonts/, Build Action = Resource).
-         Якщо шрифт не завантажився або в ньому немає кирилиці, WPF бере Segoe UI. -->
+    <!-- ===== Шрифти ===== -->
     <FontFamily x:Key="BrandFont">/Fonts/#Science Gothic, Segoe UI</FontFamily>
     <FontFamily x:Key="BodyFont">Segoe UI</FontFamily>
 
@@ -170,7 +168,7 @@
         <Setter Property="Margin" Value="0,0,0,10" />
     </Style>
 
-    <!-- ===== Пункт меню всередині картки (плоский, зі стрілкою) ===== -->
+    <!-- ===== Середина картки ===== -->
     <Style x:Key="MenuItemButton" TargetType="Button">
         <Setter Property="Background" Value="Transparent" />
         <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}" />
@@ -461,13 +459,7 @@
         </Style.Resources>
     </Style>
 
-    <!-- ======================================================================
-     ДОДАТИ в Resources/Styles.xaml ПЕРЕД закриваючим </ResourceDictionary>.
-     Порядок блоків не змінювати (кожен використовує попередні).
-     Використання:  <DatePicker Style="{StaticResource AppDatePicker}" ... />
-     ====================================================================== -->
-
-    <!-- ===== DatePicker: текстове поле всередині (з українським підказковим текстом) ===== -->
+    <!-- ===== DatePicker: текстове поле всередині ===== -->
     <Style x:Key="AppDatePickerTextBox" TargetType="DatePickerTextBox">
         <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}" />
         <Setter Property="Background" Value="Transparent" />
@@ -594,7 +586,7 @@
         </Setter>
     </Style>
 
-    <!-- ===== Календар: кнопка місяця/року (режими вибору місяця та року) ===== -->
+    <!-- ===== Календар: кнопка місяця/року ===== -->
     <Style x:Key="AppCalendarButton" TargetType="CalendarButton">
         <Setter Property="MinWidth" Value="52" />
         <Setter Property="MinHeight" Value="38" />
@@ -898,7 +890,7 @@
         </Setter>
     </Style>
 
-    <!-- ===== Підзаголовки, мітки фільтрів та повідомлення (з тригерами) ===== -->
+    <!-- ===== Підзаголовки, мітки фільтрів та повідомлення  ===== -->
     <Style x:Key="FormSubtitle" TargetType="TextBlock">
         <Setter Property="FontSize" Value="13" />
         <Setter Property="Foreground" Value="{StaticResource TextSecondaryBrush}" />

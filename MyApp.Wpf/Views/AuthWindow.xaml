@@ -22,7 +22,7 @@
             <ColumnDefinition Width="1.25*" />
         </Grid.ColumnDefinitions>
 
-        <!-- ===== ЛІВА БРЕНДОВАНА ПАНЕЛЬ (Варіант 1: Split-Screen) ===== -->
+        <!-- ===== ЛІВА ПАНЕЛЬ ===== -->
         <Border Grid.Column="0" Padding="34,36">
             <Border.Background>
                 <LinearGradientBrush StartPoint="0,0" EndPoint="0.8,1">
@@ -89,7 +89,7 @@
             </Grid>
         </Border>
 
-        <!-- ===== ПРАВА ПАНЕЛЬ: ВХІД + 2-КРОКОВА РЕЄСТРАЦІЯ (Варіант 3) ===== -->
+        <!-- ===== ПРАВА ПАНЕЛЬ ===== -->
         <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto">
             <StackPanel Margin="38,30" VerticalAlignment="Center">
                 <!-- Перемикач Вхід / Реєстрація -->
