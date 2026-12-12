@@ -99,9 +99,7 @@ public sealed partial class ProfileRecoveryTabViewModel : ObservableObject
 
     public async Task InitializeAsync()
     {
-        await Task.WhenAll(
-            Profile.InitializeAsync(),
-            Recovery.LoadOverviewAsync());
+        await Profile.InitializeAsync();
         UpdateMuscleMapVisuals();
     }
 

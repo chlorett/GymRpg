@@ -6,16 +6,34 @@
              xmlns:viewModels="clr-namespace:MyApp.Wpf.ViewModels"
              mc:Ignorable="d"
              d:DataContext="{d:DesignInstance Type=viewModels:ProfileRecoveryTabViewModel}">
-    <ScrollViewer VerticalScrollBarVisibility="Auto">
-        <Grid Margin="24,20" MaxWidth="1180">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="1.65*" />
-                <ColumnDefinition Width="20" />
-                <ColumnDefinition Width="*" />
-            </Grid.ColumnDefinitions>
+    <UserControl.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolToVis" />
+    </UserControl.Resources>
 
-            <!-- ===== ЛІВА КОЛОНКА: Карта відновлення м'язів та Deload ===== -->
-            <StackPanel Grid.Column="0">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="24,20" MaxWidth="1160">
+            <!-- Внутрішній перемикач: Карта відновлення / Профіль і акаунт -->
+            <Border Background="{StaticResource SurfaceBrush}"
+                    BorderBrush="{StaticResource BorderBrushLight}"
+                    BorderThickness="1"
+                    CornerRadius="10"
+                    Padding="4"
+                    Margin="0,0,0,16">
+                <UniformGrid Columns="2">
+                    <RadioButton x:Name="RecoverySubTab"
+                                 GroupName="ProfileRecoverySection"
+                                 Content="Карта відновлення м'язів"
+                                 IsChecked="True"
+                                 Style="{StaticResource TopNavTabRadioButton}" />
+                    <RadioButton x:Name="ProfileSubTab"
+                                 GroupName="ProfileRecoverySection"
+                                 Content="Профіль та керування акаунтом"
+                                 Style="{StaticResource TopNavTabRadioButton}" />
+                </UniformGrid>
+            </Border>
+
+            <!-- ==================== ПІДРОЗДІЛ 1: КАРТА ВІДНОВЛЕННЯ М'ЯЗІВ ==================== -->
+            <StackPanel Visibility="{Binding IsChecked, ElementName=RecoverySubTab, Converter={StaticResource BoolToVis}}">
                 <Grid Margin="0,0,0,14">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*" />
@@ -77,141 +95,150 @@
                     </Border>
                 </UniformGrid>
 
-                <!-- Інтерактивна векторна карта м'язів (Front / Back) -->
-                <Border Style="{StaticResource CardBorder}" Margin="0,0,0,14" Padding="18">
-                    <Grid>
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                        </Grid.RowDefinitions>
-
-                        <DockPanel Grid.Row="0" Margin="0,0,0,10">
-                            <TextBlock Text="Наведіть на групу м'язів для підказки"
-                                       Style="{StaticResource FormSubtitle}" Margin="0" VerticalAlignment="Center" />
-                            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" HorizontalAlignment="Right">
-                                <Border Background="#F8FAFC" BorderBrush="{StaticResource BorderBrushLight}" BorderThickness="1" CornerRadius="6" Padding="8,3" Margin="0,0,6,0">
-                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                        <Ellipse Width="8" Height="8" Fill="#F8FAFC" Stroke="#94A3B8" StrokeThickness="1" Margin="0,0,5,0" />
-                                        <TextBlock Text="Відновлено" FontSize="11" Foreground="{StaticResource TextSecondaryBrush}" />
-                                    </StackPanel>
-                                </Border>
-                                <Border Style="{StaticResource WarningBadgeBorder}" Padding="8,3" Margin="0,0,6,0">
-                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                        <Ellipse Width="8" Height="8" Fill="#FACC15" Stroke="#CA8A04" StrokeThickness="1" Margin="0,0,5,0" />
-                                        <TextBlock Text="Відновлюється" FontSize="11" Foreground="#92400E" />
-                                    </StackPanel>
-                                </Border>
-                                <Border Style="{StaticResource DangerBadgeBorder}" Padding="8,3">
-                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                        <Ellipse Width="8" Height="8" Fill="#EF4444" Stroke="#B91C1C" StrokeThickness="1" Margin="0,0,5,0" />
-                                        <TextBlock Text="Перетреновано" FontSize="11" Foreground="{StaticResource ErrorBrush}" />
-                                    </StackPanel>
-                                </Border>
-                            </StackPanel>
-                        </DockPanel>
-
-                        <Viewbox Grid.Row="1" MaxHeight="290" Stretch="Uniform">
-                            <Canvas Width="520" Height="300">
-                                <!-- ===== ПЕРЕДНІЙ СИЛУЕТ (FRONT) ===== -->
-                                <TextBlock Canvas.Left="104" Canvas.Top="280" Text="СПЕРЕДУ" FontSize="11" FontWeight="Bold" Foreground="{StaticResource TextSecondaryBrush}" />
-                                <!-- Голова -->
-                                <Ellipse Canvas.Left="111" Canvas.Top="10" Width="34" Height="38" Fill="#1F2933" />
-                                <!-- Шия -->
-                                <Rectangle Canvas.Left="121" Canvas.Top="46" Width="14" Height="14" Fill="#334155" />
-                                <!-- Плечі (Дельти) -->
-                                <Ellipse Canvas.Left="68" Canvas.Top="56" Width="28" Height="30" Fill="{Binding ShouldersBrush}" Stroke="#334155" StrokeThickness="1.6" ToolTip="{Binding ShouldersTooltip}" Cursor="Hand" />
-                                <Ellipse Canvas.Left="160" Canvas.Top="56" Width="28" Height="30" Fill="{Binding ShouldersBrush}" Stroke="#334155" StrokeThickness="1.6" ToolTip="{Binding ShouldersTooltip}" Cursor="Hand" />
-                                <!-- Груди -->
-                                <Path Data="M 92,60 Q 128,56 164,60 L 158,98 Q 128,108 98,98 Z" Fill="{Binding ChestBrush}" Stroke="#334155" StrokeThickness="1.6" ToolTip="{Binding ChestTooltip}" Cursor="Hand" />
-                                <!-- Прес / Кор -->
-                                <Path Data="M 102,100 L 154,100 L 148,158 Q 128,164 108,158 Z" Fill="{Binding AbsBrush}" Stroke="#334155" StrokeThickness="1.6" ToolTip="{Binding AbsTooltip}" Cursor="Hand" />
-                                <!-- Біцепс / Руки -->
-                                <Path Data="M 70,84 L 90,86 L 84,152 L 64,148 Z" Fill="{Binding BicepsBrush}" Stroke="#334155" StrokeThickness="1.6" ToolTip="{Binding BicepsTooltip}" Cursor="Hand" />
-                                <Path Data="M 166,86 L 186,84 L 192,148 L 172,152 Z" Fill="{Binding BicepsBrush}" Stroke="#334155" StrokeThickness="1.6" ToolTip="{Binding BicepsTooltip}" Cursor="Hand" />
-                                <!-- Квадрицепси / Стегна -->
-                                <Path Data="M 104,160 L 126,162 L 122,226 L 96,226 Z" Fill="{Binding QuadsBrush}" Stroke="#334155" StrokeThickness="1.6" ToolTip="{Binding QuadsTooltip}" Cursor="Hand" />
-                                <Path Data="M 130,162 L 152,160 L 160,226 L 134,226 Z" Fill="{Binding QuadsBrush}" Stroke="#334155" StrokeThickness="1.6" ToolTip="{Binding QuadsTooltip}" Cursor="Hand" />
-                                <!-- Гомілки -->
-                                <Path Data="M 98,230 L 120,230 L 116,274 L 100,274 Z" Fill="{Binding CalvesBrush}" Stroke="#334155" StrokeThickness="1.5" ToolTip="{Binding CalvesTooltip}" Cursor="Hand" />
-                                <Path Data="M 136,230 L 158,230 L 156,274 L 140,274 Z" Fill="{Binding CalvesBrush}" Stroke="#334155" StrokeThickness="1.5" ToolTip="{Binding CalvesTooltip}" Cursor="Hand" />
-
-                                <!-- ===== ЗАДНІЙ СИЛУЕТ (BACK) ===== -->
-                                <TextBlock Canvas.Left="368" Canvas.Top="280" Text="ЗЗАДУ" FontSize="11" FontWeight="Bold" Foreground="{StaticResource TextSecondaryBrush}" />
-                                <!-- Голова -->
-                                <Ellipse Canvas.Left="371" Canvas.Top="10" Width="34" Height="38" Fill="#1F2933" />
-                                <!-- Спина / Трапеція -->
-                                <Path Data="M 352,58 L 388,48 L 424,58 L 414,146 L 362,146 Z" Fill="{Binding UpperBackBrush}" Stroke="#334155" StrokeThickness="1.6" ToolTip="{Binding UpperBackTooltip}" Cursor="Hand" />
-                                <!-- Задні дельти -->
-                                <Ellipse Canvas.Left="328" Canvas.Top="56" Width="28" Height="30" Fill="{Binding ShouldersBrush}" Stroke="#334155" StrokeThickness="1.6" ToolTip="{Binding ShouldersTooltip}" Cursor="Hand" />
-                                <Ellipse Canvas.Left="420" Canvas.Top="56" Width="28" Height="30" Fill="{Binding ShouldersBrush}" Stroke="#334155" StrokeThickness="1.6" ToolTip="{Binding ShouldersTooltip}" Cursor="Hand" />
-                                <!-- Трицепс -->
-                                <Path Data="M 330,84 L 350,86 L 344,152 L 324,148 Z" Fill="{Binding TricepsBrush}" Stroke="#334155" StrokeThickness="1.6" ToolTip="{Binding TricepsTooltip}" Cursor="Hand" />
-                                <Path Data="M 426,86 L 446,84 L 452,148 L 432,152 Z" Fill="{Binding TricepsBrush}" Stroke="#334155" StrokeThickness="1.6" ToolTip="{Binding TricepsTooltip}" Cursor="Hand" />
-                                <!-- Сідниці -->
-                                <Path Data="M 360,148 L 416,148 L 420,180 Q 388,188 356,180 Z" Fill="{Binding GlutesBrush}" Stroke="#334155" StrokeThickness="1.6" ToolTip="{Binding GlutesTooltip}" Cursor="Hand" />
-                                <!-- Задня поверхня стегна -->
-                                <Path Data="M 358,182 L 386,184 L 382,226 L 356,226 Z" Fill="{Binding HamstringsBrush}" Stroke="#334155" StrokeThickness="1.6" ToolTip="{Binding HamstringsTooltip}" Cursor="Hand" />
-                                <Path Data="M 390,184 L 418,182 L 420,226 L 394,226 Z" Fill="{Binding HamstringsBrush}" Stroke="#334155" StrokeThickness="1.6" ToolTip="{Binding HamstringsTooltip}" Cursor="Hand" />
-                                <!-- Литки -->
-                                <Path Data="M 358,230 L 380,230 L 376,274 L 360,274 Z" Fill="{Binding CalvesBrush}" Stroke="#334155" StrokeThickness="1.6" ToolTip="{Binding CalvesTooltip}" Cursor="Hand" />
-                                <Path Data="M 396,230 L 418,230 L 416,274 L 400,274 Z" Fill="{Binding CalvesBrush}" Stroke="#334155" StrokeThickness="1.6" ToolTip="{Binding CalvesTooltip}" Cursor="Hand" />
-                            </Canvas>
-                        </Viewbox>
-                    </Grid>
-                </Border>
-
-                <!-- Повідомлення Deload + Таблиця м'язів -->
                 <TextBlock Text="{Binding Recovery.ErrorMessage}" Style="{StaticResource ErrorMessageText}" Margin="0,0,0,6" />
-                <TextBlock Text="{Binding Recovery.StatusMessage}" Style="{StaticResource SuccessMessageText}" Margin="0,0,0,8" />
+                <TextBlock Text="{Binding Recovery.StatusMessage}" Style="{StaticResource SuccessMessageText}" Margin="0,0,0,10" />
 
-                <GroupBox Header="Стан відновлення м'язових груп" Style="{StaticResource AppGroupBox}">
-                    <DataGrid ItemsSource="{Binding Recovery.MuscleRecoveryItems}"
-                              Style="{StaticResource AppDataGrid}"
-                              MaxHeight="220"
-                              AutoGenerateColumns="False"
-                              IsReadOnly="True"
-                              CanUserAddRows="False"
-                              CanUserDeleteRows="False">
-                        <DataGrid.Columns>
-                            <DataGridTextColumn Header="Група м'язів" Binding="{Binding MuscleGroupName}" Width="1.2*" />
-                            <DataGridTextColumn Header="Навантаження" Binding="{Binding CurrentLoadValue, StringFormat={}{0:0.#}}" Width="105" />
-                            <DataGridTextColumn Header="Втома" Binding="{Binding FatiguePercent, StringFormat={}{0}%}" Width="75" />
-                            <DataGridTextColumn Header="Готовність" Binding="{Binding ReadinessPercent, StringFormat={}{0}%}" Width="90" />
-                            <DataGridTextColumn Header="Статус" Binding="{Binding RecoveryStatusText}" Width="1.1*" />
-                        </DataGrid.Columns>
-                    </DataGrid>
-                </GroupBox>
+                <!-- 2 колонки: Карта зліва, Таблиця м'язів справа -->
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="1.15*" />
+                        <ColumnDefinition Width="16" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Інтерактивна векторна карта м'язів -->
+                    <Border Grid.Column="0" Style="{StaticResource CardBorder}" Margin="0" Padding="18">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+
+                            <DockPanel Grid.Row="0" Margin="0,0,0,10">
+                                <TextBlock Text="Наведіть на групу м'язів"
+                                           Style="{StaticResource FormSubtitle}" Margin="0" VerticalAlignment="Center" />
+                                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" HorizontalAlignment="Right">
+                                    <Border Background="#F8FAFC" BorderBrush="{StaticResource BorderBrushLight}" BorderThickness="1" CornerRadius="6" Padding="8,3" Margin="0,0,6,0">
+                                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                            <Ellipse Width="8" Height="8" Fill="#F8FAFC" Stroke="#94A3B8" StrokeThickness="1" Margin="0,0,5,0" />
+                                            <TextBlock Text="Відновлено" FontSize="11" Foreground="{StaticResource TextSecondaryBrush}" />
+                                        </StackPanel>
+                                    </Border>
+                                    <Border Style="{StaticResource WarningBadgeBorder}" Padding="8,3" Margin="0,0,6,0">
+                                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                            <Ellipse Width="8" Height="8" Fill="#FACC15" Stroke="#CA8A04" StrokeThickness="1" Margin="0,0,5,0" />
+                                            <TextBlock Text="Відновлюється" FontSize="11" Foreground="#92400E" />
+                                        </StackPanel>
+                                    </Border>
+                                    <Border Style="{StaticResource DangerBadgeBorder}" Padding="8,3">
+                                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                            <Ellipse Width="8" Height="8" Fill="#EF4444" Stroke="#B91C1C" StrokeThickness="1" Margin="0,0,5,0" />
+                                            <TextBlock Text="Перетреновано" FontSize="11" Foreground="{StaticResource ErrorBrush}" />
+                                        </StackPanel>
+                                    </Border>
+                                </StackPanel>
+                            </DockPanel>
+
+                            <Viewbox Grid.Row="1" MaxHeight="310" Stretch="Uniform">
+                                <Canvas Width="520" Height="300">
+                                    <TextBlock Canvas.Left="104" Canvas.Top="280" Text="СПЕРЕДУ" FontSize="11" FontWeight="Bold" Foreground="{StaticResource TextSecondaryBrush}" />
+                                    <Ellipse Canvas.Left="111" Canvas.Top="10" Width="34" Height="38" Fill="#1F2933" />
+                                    <Rectangle Canvas.Left="121" Canvas.Top="46" Width="14" Height="14" Fill="#334155" />
+                                    <Ellipse Canvas.Left="68" Canvas.Top="56" Width="28" Height="30" Fill="{Binding ShouldersBrush}" Stroke="#334155" StrokeThickness="1.6" ToolTip="{Binding ShouldersTooltip}" Cursor="Hand" />
+                                    <Ellipse Canvas.Left="160" Canvas.Top="56" Width="28" Height="30" Fill="{Binding ShouldersBrush}" Stroke="#334155" StrokeThickness="1.6" ToolTip="{Binding ShouldersTooltip}" Cursor="Hand" />
+                                    <Path Data="M 92,60 Q 128,56 164,60 L 158,98 Q 128,108 98,98 Z" Fill="{Binding ChestBrush}" Stroke="#334155" StrokeThickness="1.6" ToolTip="{Binding ChestTooltip}" Cursor="Hand" />
+                                    <Path Data="M 102,100 L 154,100 L 148,158 Q 128,164 108,158 Z" Fill="{Binding AbsBrush}" Stroke="#334155" StrokeThickness="1.6" ToolTip="{Binding AbsTooltip}" Cursor="Hand" />
+                                    <Path Data="M 70,84 L 90,86 L 84,152 L 64,148 Z" Fill="{Binding BicepsBrush}" Stroke="#334155" StrokeThickness="1.6" ToolTip="{Binding BicepsTooltip}" Cursor="Hand" />
+                                    <Path Data="M 166,86 L 186,84 L 192,148 L 172,152 Z" Fill="{Binding BicepsBrush}" Stroke="#334155" StrokeThickness="1.6" ToolTip="{Binding BicepsTooltip}" Cursor="Hand" />
+                                    <Path Data="M 104,160 L 126,162 L 122,226 L 96,226 Z" Fill="{Binding QuadsBrush}" Stroke="#334155" StrokeThickness="1.6" ToolTip="{Binding QuadsTooltip}" Cursor="Hand" />
+                                    <Path Data="M 130,162 L 152,160 L 160,226 L 134,226 Z" Fill="{Binding QuadsBrush}" Stroke="#334155" StrokeThickness="1.6" ToolTip="{Binding QuadsTooltip}" Cursor="Hand" />
+                                    <Path Data="M 98,230 L 120,230 L 116,274 L 100,274 Z" Fill="{Binding CalvesBrush}" Stroke="#334155" StrokeThickness="1.5" ToolTip="{Binding CalvesTooltip}" Cursor="Hand" />
+                                    <Path Data="M 136,230 L 158,230 L 156,274 L 140,274 Z" Fill="{Binding CalvesBrush}" Stroke="#334155" StrokeThickness="1.5" ToolTip="{Binding CalvesTooltip}" Cursor="Hand" />
+
+                                    <TextBlock Canvas.Left="368" Canvas.Top="280" Text="ЗЗАДУ" FontSize="11" FontWeight="Bold" Foreground="{StaticResource TextSecondaryBrush}" />
+                                    <Ellipse Canvas.Left="371" Canvas.Top="10" Width="34" Height="38" Fill="#1F2933" />
+                                    <Path Data="M 352,58 L 388,48 L 424,58 L 414,146 L 362,146 Z" Fill="{Binding UpperBackBrush}" Stroke="#334155" StrokeThickness="1.6" ToolTip="{Binding UpperBackTooltip}" Cursor="Hand" />
+                                    <Ellipse Canvas.Left="328" Canvas.Top="56" Width="28" Height="30" Fill="{Binding ShouldersBrush}" Stroke="#334155" StrokeThickness="1.6" ToolTip="{Binding ShouldersTooltip}" Cursor="Hand" />
+                                    <Ellipse Canvas.Left="420" Canvas.Top="56" Width="28" Height="30" Fill="{Binding ShouldersBrush}" Stroke="#334155" StrokeThickness="1.6" ToolTip="{Binding ShouldersTooltip}" Cursor="Hand" />
+                                    <Path Data="M 330,84 L 350,86 L 344,152 L 324,148 Z" Fill="{Binding TricepsBrush}" Stroke="#334155" StrokeThickness="1.6" ToolTip="{Binding TricepsTooltip}" Cursor="Hand" />
+                                    <Path Data="M 426,86 L 446,84 L 452,148 L 432,152 Z" Fill="{Binding TricepsBrush}" Stroke="#334155" StrokeThickness="1.6" ToolTip="{Binding TricepsTooltip}" Cursor="Hand" />
+                                    <Path Data="M 360,148 L 416,148 L 420,180 Q 388,188 356,180 Z" Fill="{Binding GlutesBrush}" Stroke="#334155" StrokeThickness="1.6" ToolTip="{Binding GlutesTooltip}" Cursor="Hand" />
+                                    <Path Data="M 358,182 L 386,184 L 382,226 L 356,226 Z" Fill="{Binding HamstringsBrush}" Stroke="#334155" StrokeThickness="1.6" ToolTip="{Binding HamstringsTooltip}" Cursor="Hand" />
+                                    <Path Data="M 390,184 L 418,182 L 420,226 L 394,226 Z" Fill="{Binding HamstringsBrush}" Stroke="#334155" StrokeThickness="1.6" ToolTip="{Binding HamstringsTooltip}" Cursor="Hand" />
+                                    <Path Data="M 358,230 L 380,230 L 376,274 L 360,274 Z" Fill="{Binding CalvesBrush}" Stroke="#334155" StrokeThickness="1.6" ToolTip="{Binding CalvesTooltip}" Cursor="Hand" />
+                                    <Path Data="M 396,230 L 418,230 L 416,274 L 400,274 Z" Fill="{Binding CalvesBrush}" Stroke="#334155" StrokeThickness="1.6" ToolTip="{Binding CalvesTooltip}" Cursor="Hand" />
+                                </Canvas>
+                            </Viewbox>
+                        </Grid>
+                    </Border>
+
+                    <!-- Таблиця стану м'язів -->
+                    <GroupBox Grid.Column="2" Header="Стан відновлення м'язових груп" Style="{StaticResource AppGroupBox}">
+                        <DataGrid ItemsSource="{Binding Recovery.MuscleRecoveryItems}"
+                                  Style="{StaticResource AppDataGrid}"
+                                  MaxHeight="340"
+                                  AutoGenerateColumns="False"
+                                  IsReadOnly="True"
+                                  CanUserAddRows="False"
+                                  CanUserDeleteRows="False">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Група м'язів" Binding="{Binding MuscleGroupName}" Width="1.2*" />
+                                <DataGridTextColumn Header="Втома" Binding="{Binding FatiguePercent, StringFormat={}{0}%}" Width="65" />
+                                <DataGridTextColumn Header="Готовність" Binding="{Binding ReadinessPercent, StringFormat={}{0}%}" Width="85" />
+                                <DataGridTextColumn Header="Статус" Binding="{Binding RecoveryStatusText}" Width="*" />
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </GroupBox>
+                </Grid>
             </StackPanel>
 
-            <!-- ===== ПРАВА КОЛОНКА: Налаштування профілю та акаунта ===== -->
-            <StackPanel Grid.Column="2">
-                <Border Style="{StaticResource CardBorder}" Margin="0,0,0,14">
+            <!-- ==================== ПІДРОЗДІЛ 2: ПРОФІЛЬ ТА АКАУНТ ==================== -->
+            <Grid Visibility="{Binding IsChecked, ElementName=ProfileSubTab, Converter={StaticResource BoolToVis}}">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="1.2*" />
+                    <ColumnDefinition Width="20" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <Border Grid.Column="0" Style="{StaticResource CardBorder}" Margin="0">
                     <StackPanel>
-                        <StackPanel Orientation="Horizontal" Margin="0,0,0,16">
-                            <Border Width="48" Height="48" CornerRadius="24" Background="{StaticResource AccentBrush}">
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,18">
+                            <Border Width="52" Height="52" CornerRadius="26" Background="{StaticResource AccentBrush}">
                                 <TextBlock Text="{Binding UserInitials}"
-                                           Foreground="White" FontWeight="Bold" FontSize="16"
+                                           Foreground="White" FontWeight="Bold" FontSize="18"
                                            HorizontalAlignment="Center" VerticalAlignment="Center" />
                             </Border>
-                            <StackPanel Margin="12,0,0,0" VerticalAlignment="Center">
-                                <TextBlock Text="{Binding UserName}" FontSize="17" FontWeight="Bold" Foreground="{StaticResource TextPrimaryBrush}" />
+                            <StackPanel Margin="14,0,0,0" VerticalAlignment="Center">
+                                <TextBlock Text="{Binding UserName}" FontSize="19" FontWeight="Bold" Foreground="{StaticResource TextPrimaryBrush}" />
                                 <TextBlock Text="{Binding RoleBadgeText}" Style="{StaticResource FormSubtitle}" Margin="0,2,0,0" />
                             </StackPanel>
                         </StackPanel>
 
                         <TextBlock Text="Персональні дані атлета" Style="{StaticResource CardTitle}" Margin="0,0,0,4" />
 
-                        <TextBlock Text="ВАГА ТІЛА (КГ)" Style="{StaticResource FieldLabel}" Margin="0,8,0,4" />
-                        <TextBox Text="{Binding Profile.WeightText, UpdateSourceTrigger=PropertyChanged}"
-                                 Style="{StaticResource FieldTextBox}" />
-                        <TextBlock Text="{Binding Profile.WeightError}" Style="{StaticResource ErrorMessageText}" />
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="12" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
 
-                        <TextBlock Text="ЗРІСТ (СМ)" Style="{StaticResource FieldLabel}" Margin="0,10,0,4" />
-                        <TextBox Text="{Binding Profile.HeightText, UpdateSourceTrigger=PropertyChanged}"
-                                 Style="{StaticResource FieldTextBox}" />
-                        <TextBlock Text="{Binding Profile.HeightError}" Style="{StaticResource ErrorMessageText}" />
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="ВАГА ТІЛА (КГ)" Style="{StaticResource FieldLabel}" Margin="0,8,0,4" />
+                                <TextBox Text="{Binding Profile.WeightText, UpdateSourceTrigger=PropertyChanged}"
+                                         Style="{StaticResource FieldTextBox}" />
+                                <TextBlock Text="{Binding Profile.WeightError}" Style="{StaticResource ErrorMessageText}" />
+                            </StackPanel>
 
-                        <TextBlock Text="ДАТА НАРОДЖЕННЯ" Style="{StaticResource FieldLabel}" Margin="0,10,0,4" />
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Text="ЗРІСТ (СМ)" Style="{StaticResource FieldLabel}" Margin="0,8,0,4" />
+                                <TextBox Text="{Binding Profile.HeightText, UpdateSourceTrigger=PropertyChanged}"
+                                         Style="{StaticResource FieldTextBox}" />
+                                <TextBlock Text="{Binding Profile.HeightError}" Style="{StaticResource ErrorMessageText}" />
+                            </StackPanel>
+                        </Grid>
+
+                        <TextBlock Text="ДАТА НАРОДЖЕННЯ" Style="{StaticResource FieldLabel}" Margin="0,12,0,4" />
                         <DatePicker SelectedDate="{Binding Profile.BirthDate, Mode=TwoWay}"
                                     Style="{StaticResource AppDatePicker}" />
                         <TextBlock Text="{Binding Profile.BirthDateError}" Style="{StaticResource ErrorMessageText}" />
@@ -222,20 +249,20 @@
                         <Button Content="Зберегти зміни"
                                 Command="{Binding Profile.SaveCommand}"
                                 Style="{StaticResource PrimaryButton}"
-                                Margin="0,14,0,0" />
+                                Margin="0,16,0,0" />
                     </StackPanel>
                 </Border>
 
-                <Border Style="{StaticResource CardBorder}" Margin="0">
+                <Border Grid.Column="2" Style="{StaticResource CardBorder}" Margin="0" VerticalAlignment="Top">
                     <StackPanel>
-                        <TextBlock Text="Керування акаунтом" Style="{StaticResource CardTitle}" />
+                        <TextBlock Text="Керування акаунтом та аналітика" Style="{StaticResource CardTitle}" />
                         <Button Content="Змінити пароль" Style="{StaticResource MenuItemButton}" Click="OnChangePasswordClick" />
                         <Button Content="Мій зал та дивізіон" Style="{StaticResource MenuItemButton}" Click="OnAffiliationClick" />
                         <Button Content="Детальна аналітика навантаження м'язів" Style="{StaticResource MenuItemButton}" Click="OnMuscleLoadClick" />
                         <Button Content="Учасники залу та модерація" Style="{StaticResource MenuItemButton}" Click="OnGymModerationClick" />
                     </StackPanel>
                 </Border>
-            </StackPanel>
-        </Grid>
+            </Grid>
+        </StackPanel>
     </ScrollViewer>
 </UserControl>

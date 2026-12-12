@@ -6,16 +6,20 @@
              xmlns:viewModels="clr-namespace:MyApp.Wpf.ViewModels"
              mc:Ignorable="d"
              d:DataContext="{d:DesignInstance Type=viewModels:AnalyticsTabViewModel}">
+    <UserControl.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolToVis" />
+    </UserControl.Resources>
+
     <ScrollViewer VerticalScrollBarVisibility="Auto">
         <StackPanel Margin="24,20" MaxWidth="1160">
             <!-- Шапка вкладки -->
-            <Grid Margin="0,0,0,16">
+            <Grid Margin="0,0,0,14">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*" />
                     <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
                 <StackPanel Grid.Column="0">
-                    <TextBlock Text="Аналітика прогресу та силові стандарти"
+                    <TextBlock Text="Аналітика прогресу"
                                Style="{StaticResource FormTitle}" Margin="0" />
                     <TextBlock Text="{Binding Strength.SymmetryAdviceText}"
                                Style="{StaticResource FormSubtitle}" FontWeight="SemiBold" />
@@ -32,7 +36,7 @@
                 </StackPanel>
             </Grid>
 
-            <!-- 4 KPI-картки -->
+            <!-- 4 компактні KPI-картки -->
             <UniformGrid Columns="4" Margin="0,0,0,16">
                 <Border Style="{StaticResource StatCardBorder}" Margin="0,0,6,0">
                     <StackPanel>
@@ -88,24 +92,42 @@
                 </Border>
             </UniformGrid>
 
-            <!-- Калькулятор наступного розряду (Еплі) + Швидке отримання медалей -->
-            <Grid Margin="0,0,0,16">
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="2*" />
-                    <ColumnDefinition Width="16" />
-                    <ColumnDefinition Width="*" />
-                </Grid.ColumnDefinitions>
+            <!-- Внутрішній перемикач розділів аналітики -->
+            <Border Background="{StaticResource SurfaceBrush}"
+                    BorderBrush="{StaticResource BorderBrushLight}"
+                    BorderThickness="1"
+                    CornerRadius="10"
+                    Padding="4"
+                    Margin="0,0,0,16">
+                <UniformGrid Columns="3">
+                    <RadioButton x:Name="StrengthSubTab"
+                                 GroupName="AnalyticsSection"
+                                 Content="Силові стандарти і Еплі"
+                                 IsChecked="True"
+                                 Style="{StaticResource TopNavTabRadioButton}" />
+                    <RadioButton x:Name="RecordsSubTab"
+                                 GroupName="AnalyticsSection"
+                                 Content="Особисті рекорди (PR)"
+                                 Style="{StaticResource TopNavTabRadioButton}" />
+                    <RadioButton x:Name="MedalsSubTab"
+                                 GroupName="AnalyticsSection"
+                                 Content="Медалі та досягнення"
+                                 Style="{StaticResource TopNavTabRadioButton}" />
+                </UniformGrid>
+            </Border>
 
-                <Border Grid.Column="0" Style="{StaticResource StatCardBorder}" Padding="16,14">
+            <!-- Підрозділ 1: Силові стандарти і калькулятор Еплі -->
+            <StackPanel Visibility="{Binding IsChecked, ElementName=StrengthSubTab, Converter={StaticResource BoolToVis}}">
+                <Border Style="{StaticResource StatCardBorder}" Padding="16,14" Margin="0,0,0,14">
                     <StackPanel>
                         <TextBlock Text="Калькулятор робочої ваги до наступного розряду (Еплі)"
                                    Style="{StaticResource CardTitle}" Margin="0,0,0,10" />
                         <Grid>
                             <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="170" />
-                                <ColumnDefinition Width="10" />
-                                <ColumnDefinition Width="140" />
-                                <ColumnDefinition Width="10" />
+                                <ColumnDefinition Width="190" />
+                                <ColumnDefinition Width="12" />
+                                <ColumnDefinition Width="160" />
+                                <ColumnDefinition Width="12" />
                                 <ColumnDefinition Width="*" />
                             </Grid.ColumnDefinitions>
 
@@ -138,58 +160,32 @@
                     </StackPanel>
                 </Border>
 
-                <Border Grid.Column="2" Style="{StaticResource HighlightCardBorder}" Padding="16,14">
-                    <StackPanel>
-                        <TextBlock Text="Медалі та досягнення" Style="{StaticResource CardTitle}" Margin="0,0,0,6" />
-                        <TextBlock Text="{Binding Medals.SummaryHeaderText}"
-                                   FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}" />
-                        <ProgressBar Value="{Binding Medals.CompletionPercent, Mode=OneWay}"
-                                     Style="{StaticResource AppProgressBar}"
-                                     Height="8" Margin="0,8,0,6" />
-                        <TextBlock Text="{Binding Medals.SummaryDetailsText}"
-                                   Style="{StaticResource StatCardSubtext}" TextWrapping="Wrap" Margin="0,0,0,10" />
-                        <StackPanel Orientation="Horizontal">
-                            <Button Content="Отримати нагороди"
-                                    Command="{Binding Medals.ClaimMedalsCommand}"
-                                    Style="{StaticResource PrimaryButton}"
-                                    MinHeight="34" Padding="14,4" />
-                            <Button Content="Усі медалі"
-                                    Click="OnOpenMedalsWindowClick"
-                                    Style="{StaticResource SecondaryButton}"
-                                    MinHeight="34" Padding="12,4" Margin="8,0,0,0" />
-                        </StackPanel>
-                        <TextBlock Text="{Binding Medals.StatusMessage}"
-                                   Style="{StaticResource SuccessMessageText}" Margin="0,8,0,0" />
-                    </StackPanel>
-                </Border>
-            </Grid>
+                <GroupBox Header="Силові нормативи по вправах (оберіть рядок для розрахунку вище)"
+                          Style="{StaticResource AppGroupBox}">
+                    <DataGrid ItemsSource="{Binding Strength.ExerciseStandards}"
+                              SelectedItem="{Binding Strength.SelectedStandard, Mode=TwoWay}"
+                              Style="{StaticResource AppDataGrid}"
+                              MaxHeight="340"
+                              AutoGenerateColumns="False"
+                              IsReadOnly="True"
+                              CanUserAddRows="False"
+                              CanUserDeleteRows="False">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Вправа" Binding="{Binding ExerciseName}" Width="1.6*" />
+                            <DataGridTextColumn Header="Кращий 1RM" Binding="{Binding BestOneRepMaxKg, StringFormat={}{0:0.#} кг}" Width="115" />
+                            <DataGridTextColumn Header="Відносна сила" Binding="{Binding RelativeStrengthRatio, StringFormat={}{0:0.00}x}" Width="120" />
+                            <DataGridTextColumn Header="Поточний розряд" Binding="{Binding StrengthRankTitle}" Width="130" />
+                            <DataGridTextColumn Header="Наступний розряд" Binding="{Binding NextRankTitle}" Width="130" />
+                            <DataGridTextColumn Header="Норматив 1RM" Binding="{Binding TargetNextRank1RmKg, StringFormat={}{0:0.#} кг}" Width="120" />
+                            <DataGridTextColumn Header="До розряду" Binding="{Binding KgToNextRank, StringFormat=+{0:0.#} кг}" Width="110" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </GroupBox>
+            </StackPanel>
 
-            <!-- Таблиця силових стандартів -->
-            <GroupBox Header="Силові нормативи по вправах (оберіть рядок для розрахунку робочої ваги вище)"
-                      Style="{StaticResource AppGroupBox}"
-                      Margin="0,0,0,16">
-                <DataGrid ItemsSource="{Binding Strength.ExerciseStandards}"
-                          SelectedItem="{Binding Strength.SelectedStandard, Mode=TwoWay}"
-                          Style="{StaticResource AppDataGrid}"
-                          MaxHeight="250"
-                          AutoGenerateColumns="False"
-                          IsReadOnly="True"
-                          CanUserAddRows="False"
-                          CanUserDeleteRows="False">
-                    <DataGrid.Columns>
-                        <DataGridTextColumn Header="Вправа" Binding="{Binding ExerciseName}" Width="1.6*" />
-                        <DataGridTextColumn Header="Кращий 1RM" Binding="{Binding BestOneRepMaxKg, StringFormat={}{0:0.#} кг}" Width="115" />
-                        <DataGridTextColumn Header="Відносна сила" Binding="{Binding RelativeStrengthRatio, StringFormat={}{0:0.00}x}" Width="120" />
-                        <DataGridTextColumn Header="Поточний розряд" Binding="{Binding StrengthRankTitle}" Width="130" />
-                        <DataGridTextColumn Header="Наступний розряд" Binding="{Binding NextRankTitle}" Width="130" />
-                        <DataGridTextColumn Header="Норматив 1RM" Binding="{Binding TargetNextRank1RmKg, StringFormat={}{0:0.#} кг}" Width="120" />
-                        <DataGridTextColumn Header="До розряду" Binding="{Binding KgToNextRank, StringFormat=+{0:0.#} кг}" Width="110" />
-                    </DataGrid.Columns>
-                </DataGrid>
-            </GroupBox>
-
-            <!-- Особисті рекорди (PR) -->
-            <GroupBox Style="{StaticResource AppGroupBox}">
+            <!-- Підрозділ 2: Особисті рекорди (PR) -->
+            <GroupBox Style="{StaticResource AppGroupBox}"
+                      Visibility="{Binding IsChecked, ElementName=RecordsSubTab, Converter={StaticResource BoolToVis}}">
                 <GroupBox.Header>
                     <DockPanel LastChildFill="False">
                         <TextBlock Text="Особисті рекорди (PR) по вправах" VerticalAlignment="Center" />
@@ -202,7 +198,7 @@
                 </GroupBox.Header>
                 <DataGrid ItemsSource="{Binding Records.PersonalRecords}"
                           Style="{StaticResource AppDataGrid}"
-                          MaxHeight="220"
+                          MaxHeight="420"
                           AutoGenerateColumns="False"
                           IsReadOnly="True"
                           CanUserAddRows="False"
@@ -217,6 +213,37 @@
                     </DataGrid.Columns>
                 </DataGrid>
             </GroupBox>
+
+            <!-- Підрозділ 3: Медалі та досягнення -->
+            <Border Style="{StaticResource HighlightCardBorder}"
+                    Padding="24,20"
+                    Visibility="{Binding IsChecked, ElementName=MedalsSubTab, Converter={StaticResource BoolToVis}}">
+                <StackPanel MaxWidth="680" HorizontalAlignment="Left">
+                    <TextBlock Text="Медалі та досягнення" Style="{StaticResource SectionTitle}" Margin="0,0,0,8" />
+                    <TextBlock Text="{Binding Medals.SummaryHeaderText}"
+                               FontSize="15" FontWeight="SemiBold"
+                               Foreground="{StaticResource TextPrimaryBrush}" />
+                    <ProgressBar Value="{Binding Medals.CompletionPercent, Mode=OneWay}"
+                                 Style="{StaticResource AppProgressBar}"
+                                 Height="10" Margin="0,12,0,8" />
+                    <TextBlock Text="{Binding Medals.SummaryDetailsText}"
+                               Style="{StaticResource FormSubtitle}" TextWrapping="Wrap" Margin="0,0,0,16" />
+                    <StackPanel Orientation="Horizontal">
+                        <Button Content="Отримати доступні нагороди"
+                                Command="{Binding Medals.ClaimMedalsCommand}"
+                                Style="{StaticResource PrimaryButton}"
+                                MinHeight="38" Padding="18,6" />
+                        <Button Content="Відкрити вітрину всіх медалей"
+                                Click="OnOpenMedalsWindowClick"
+                                Style="{StaticResource SecondaryButton}"
+                                MinHeight="38" Padding="16,6" Margin="10,0,0,0" />
+                    </StackPanel>
+                    <TextBlock Text="{Binding Medals.ErrorMessage}"
+                               Style="{StaticResource ErrorMessageText}" Margin="0,10,0,0" />
+                    <TextBlock Text="{Binding Medals.StatusMessage}"
+                               Style="{StaticResource SuccessMessageText}" Margin="0,10,0,0" />
+                </StackPanel>
+            </Border>
         </StackPanel>
     </ScrollViewer>
 </UserControl>

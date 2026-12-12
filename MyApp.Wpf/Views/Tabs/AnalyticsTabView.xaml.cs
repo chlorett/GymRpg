@@ -21,7 +21,8 @@ public partial class AnalyticsTabView : UserControl
 
     private async void OnLoaded(object sender, RoutedEventArgs e)
     {
-        await _viewModel.RefreshAllAsync();
+        Loaded -= OnLoaded;
+        await _viewModel.InitializeAsync();
     }
 
     private void OnTrackWorkoutClick(object sender, RoutedEventArgs e) =>

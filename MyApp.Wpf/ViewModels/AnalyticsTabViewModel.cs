@@ -25,13 +25,19 @@ public sealed partial class AnalyticsTabViewModel : ObservableObject
 
     public MedalsViewModel Medals { get; }
 
+    public async Task InitializeAsync()
+    {
+        await Progress.LoadProgressAsync();
+        await Records.LoadOverviewAsync(preserveStatus: false);
+        await Medals.LoadMedalsAsync();
+    }
+
     [RelayCommand]
     public async Task RefreshAllAsync()
     {
-        await Task.WhenAll(
-            Progress.LoadProgressAsync(),
-            Strength.LoadOverviewAsync(),
-            Records.LoadOverviewAsync(preserveStatus: false),
-            Medals.LoadMedalsAsync());
+        await Progress.LoadProgressAsync();
+        await Strength.LoadOverviewAsync();
+        await Records.LoadOverviewAsync(preserveStatus: false);
+        await Medals.LoadMedalsAsync();
     }
 }

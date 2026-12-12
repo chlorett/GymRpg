@@ -177,6 +177,11 @@ public sealed partial class StrengthStandardsViewModel : ObservableObject
 
     private async Task LoadOverviewInternalAsync(bool preserveStatus)
     {
+        if (IsBusy)
+        {
+            return;
+        }
+
         if (!preserveStatus)
         {
             ErrorMessage = null;

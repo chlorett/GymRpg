@@ -134,6 +134,11 @@ public sealed partial class RecoveryViewModel : ObservableObject
 
     private async Task LoadOverviewInternalAsync(bool preserveStatus)
     {
+        if (IsBusy && !preserveStatus)
+        {
+            return;
+        }
+
         if (!preserveStatus)
         {
             ErrorMessage = null;

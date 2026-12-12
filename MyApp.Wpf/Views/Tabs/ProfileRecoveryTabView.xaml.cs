@@ -21,6 +21,7 @@ public partial class ProfileRecoveryTabView : UserControl
 
     private async void OnLoaded(object sender, RoutedEventArgs e)
     {
+        Loaded -= OnLoaded;
         await _viewModel.InitializeAsync();
     }
 
