@@ -168,7 +168,6 @@ public sealed partial class WorkoutSessionService : IWorkoutSessionService
             : Fail(ErrorCodes.SessionNotFound, nameof(request.SessionId), "Сесію не знайдено.");
     }
 
-    // Дозволено лише зі стану Planned у будь-який інший статус.
     private static bool IsTransitionAllowed(SessionStatus from, SessionStatus to) =>
         from != to;
 

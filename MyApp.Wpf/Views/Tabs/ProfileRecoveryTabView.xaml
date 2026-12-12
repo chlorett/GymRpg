@@ -50,7 +50,7 @@
                                   Style="{StaticResource FieldComboBox}"
                                   Width="82" Margin="0,0,10,0"
                                   ToolTip="Період аналізу (днів)" />
-                        <Button Content="Deload -30%"
+                        <Button Content="Розвантаження -30%"
                                 Command="{Binding Recovery.ApplyDeloadCommand}"
                                 Style="{StaticResource PrimaryButton}"
                                 MinHeight="36" Padding="16,6" />
