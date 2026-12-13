@@ -64,6 +64,10 @@ public partial class App : System.Windows.Application
         services.AddTransient<MainWindow>();
         services.AddTransient<AuthWindow>();
         services.AddTransient<AuthWindowViewModel>();
+        services.AddTransient<DeleteAccountWindow>();
+        services.AddTransient<DeleteAccountViewModel>();
+        services.AddTransient<CreateStaffAccountWindow>();
+        services.AddTransient<CreateStaffAccountViewModel>();
 
         // --- Вкладки одно­віконного Shell (Views/Tabs) ---
         services.AddTransient<HomeTabView>();

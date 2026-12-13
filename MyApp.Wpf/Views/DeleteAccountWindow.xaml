@@ -1,0 +1,57 @@
+<Window x:Class="MyApp.Wpf.Views.DeleteAccountWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:viewModels="clr-namespace:MyApp.Wpf.ViewModels"
+        mc:Ignorable="d"
+        d:DataContext="{d:DesignInstance Type=viewModels:DeleteAccountViewModel}"
+        Style="{StaticResource AppWindow}"
+        Title="Видалення власного акаунта — PulseForge"
+        Icon="/Resources/Icon/logo.png"
+        Height="410" Width="480"
+        MinHeight="380" MinWidth="440"
+        WindowStartupLocation="CenterScreen">
+    <Grid Margin="24">
+        <Border Style="{StaticResource CardBorder}" Margin="0" VerticalAlignment="Center">
+            <StackPanel>
+                <TextBlock Text="Видалення акаунта" Style="{StaticResource FormTitle}" Margin="0,0,0,4" />
+                <TextBlock Text="{Binding AccountInfoText}" Style="{StaticResource FormSubtitle}" FontWeight="SemiBold" />
+
+                <Border Style="{StaticResource DangerBadgeBorder}" Padding="12,10" Margin="0,14,0,14">
+                    <TextBlock Text="Ця дія незворотна. Після підтвердження поточним паролем ваш акаунт буде видалено, а поточну сесію завершено."
+                               Foreground="{StaticResource ErrorBrush}"
+                               FontSize="12.5"
+                               TextWrapping="Wrap" />
+                </Border>
+
+                <TextBlock Text="ПІДТВЕРДІТЬ ПОТОЧНИМ ПАРОЛЕМ" Style="{StaticResource FieldLabel}" Margin="0,0,0,4" />
+                <PasswordBox x:Name="PasswordInput"
+                             PasswordChanged="OnPasswordChanged"
+                             Style="{StaticResource FieldPasswordBox}"
+                             Margin="0,0,0,12" />
+
+                <TextBlock Text="{Binding ErrorMessage}"
+                           Style="{StaticResource ErrorMessageText}"
+                           Margin="0,0,0,12" />
+
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="12" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+
+                    <Button Grid.Column="0"
+                            Content="Скасувати"
+                            Click="OnCancelClick"
+                            Style="{StaticResource SecondaryButton}" />
+                    <Button Grid.Column="2"
+                            Content="Видалити акаунт"
+                            Click="OnConfirmDeleteClick"
+                            Style="{StaticResource InlineDangerButton}" />
+                </Grid>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>

@@ -36,4 +36,10 @@ public partial class ProfileRecoveryTabView : UserControl
 
     private void OnGymModerationClick(object sender, RoutedEventArgs e) =>
         _services.GetRequiredService<GymModerationWindow>().Show();
+
+    private void OnCreateStaffAccountClick(object sender, RoutedEventArgs e) =>
+        _services.GetRequiredService<CreateStaffAccountWindow>().Show();
+
+    private void OnDeleteAccountClick(object sender, RoutedEventArgs e) =>
+        _services.GetRequiredService<DeleteAccountWindow>().Show();
 }

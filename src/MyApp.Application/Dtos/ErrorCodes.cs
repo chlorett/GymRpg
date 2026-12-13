@@ -25,4 +25,5 @@ public static class ErrorCodes
     public const string RecordNotFound = "RecordNotFound";
     public const string RecordAccessDenied = "RecordAccessDenied";
     public const string ExerciseNameTaken = "ExerciseNameTaken";
+    public const string AdminAccessRequired = "AdminAccessRequired";
 }

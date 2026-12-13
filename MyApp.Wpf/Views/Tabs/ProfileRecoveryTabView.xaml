@@ -260,6 +260,14 @@
                         <Button Content="Мій зал та дивізіон" Style="{StaticResource MenuItemButton}" Click="OnAffiliationClick" />
                         <Button Content="Детальна аналітика навантаження м'язів" Style="{StaticResource MenuItemButton}" Click="OnMuscleLoadClick" />
                         <Button Content="Учасники залу та модерація" Style="{StaticResource MenuItemButton}" Click="OnGymModerationClick" />
+                        <Button Content="Створити акаунт тренера або адміна"
+                                Style="{StaticResource MenuItemButton}"
+                                Visibility="{Binding IsAdmin, Converter={StaticResource BoolToVis}}"
+                                Click="OnCreateStaffAccountClick" />
+                        <Border BorderBrush="{StaticResource BorderBrushLight}" BorderThickness="0,1,0,0" Margin="0,12,0,12" />
+                        <Button Content="Видалити власний акаунт"
+                                Style="{StaticResource InlineDangerButton}"
+                                Click="OnDeleteAccountClick" />
                     </StackPanel>
                 </Border>
             </Grid>

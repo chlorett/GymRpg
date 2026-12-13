@@ -2,6 +2,7 @@ using System.Collections.Specialized;
 using System.Windows.Media;
 using CommunityToolkit.Mvvm.ComponentModel;
 using MyApp.Application.Dtos;
+using MyApp.Domain.Enums;
 using MyApp.Wpf.Services;
 
 namespace MyApp.Wpf.ViewModels;
@@ -96,6 +97,8 @@ public sealed partial class ProfileRecoveryTabViewModel : ObservableObject
     public string UserInitials => GetInitials(_userSession.UserName);
 
     public string RoleBadgeText => $"Роль: {_userSession.Role} • ID: {_userSession.UserId}";
+
+    public bool IsAdmin => _userSession.Role == UserRole.Admin;
 
     public async Task InitializeAsync()
     {

@@ -55,5 +55,7 @@ namespace MyApp.Application.Interfaces
             bool isExcludedFromLeaderboard,
             bool isBlocked,
             DateTimeOffset? blockedAt);
+
+        Task<bool> DeleteAsync(int userId, CancellationToken ct = default);
     }
 }

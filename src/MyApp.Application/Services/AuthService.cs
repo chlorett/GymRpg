@@ -142,6 +142,116 @@ public sealed class AuthService : IAuthService
         return OperationResult.Success();
     }
 
+    public async Task<OperationResult> DeleteOwnAccountAsync(DeleteOwnAccountRequest request, CancellationToken ct = default)
+    {
+        if (request is null)
+        {
+            _logger.LogWarning("Account deletion rejected: request is null");
+            return Fail(ErrorCodes.ValidationFailed, nameof(request), "Запит не може бути порожнім.");
+        }
+
+        if (request.UserId <= 0)
+        {
+            return Fail(ErrorCodes.ValidationFailed, nameof(DeleteOwnAccountRequest.UserId), "Некоректний ідентифікатор користувача.");
+        }
+
+        if (string.IsNullOrEmpty(request.CurrentPassword))
+        {
+            return Fail(ErrorCodes.ValidationFailed, nameof(DeleteOwnAccountRequest.CurrentPassword), "Введіть поточний пароль для підтвердження.");
+        }
+
+        var user = await _users.GetByIdAsync(request.UserId, ct);
+        if (user is null)
+        {
+            return Fail(ErrorCodes.UserNotFound, nameof(DeleteOwnAccountRequest.UserId), UserNotFoundMessage);
+        }
+
+        if (!_hasher.Verify(request.CurrentPassword, user.PasswordHash))
+        {
+            _logger.LogWarning("Account deletion rejected for user {UserId}: invalid password", request.UserId);
+            return Fail(ErrorCodes.InvalidCredentials, nameof(DeleteOwnAccountRequest.CurrentPassword), "Поточний пароль вказано невірно.");
+        }
+
+        if (!await _users.DeleteAsync(request.UserId, ct))
+        {
+            return Fail(ErrorCodes.UserNotFound, nameof(DeleteOwnAccountRequest.UserId), UserNotFoundMessage);
+        }
+
+        _logger.LogInformation("User deleted own account: {UserId} ({Username})", request.UserId, user.Username);
+
+        return OperationResult.Success();
+    }
+
+    public async Task<OperationResult> CreateStaffAccountAsync(CreateStaffAccountRequest request, CancellationToken ct = default)
+    {
+        if (request is null)
+        {
+            _logger.LogWarning("Staff account creation rejected: request is null");
+            return Fail(ErrorCodes.ValidationFailed, nameof(request), "Запит не може бути порожнім.");
+        }
+
+        if (request.AdminUserId <= 0)
+        {
+            return Fail(ErrorCodes.AdminAccessRequired, nameof(CreateStaffAccountRequest.AdminUserId), "Некоректний ідентифікатор адміністратора.");
+        }
+
+        if (request.TargetRole is not (UserRole.Trainer or UserRole.Admin))
+        {
+            return Fail(ErrorCodes.ValidationFailed, nameof(CreateStaffAccountRequest.TargetRole), "Можна створювати лише акаунти з роллю Тренер або Адмін.");
+        }
+
+        var admin = await _users.GetByIdAsync(request.AdminUserId, ct);
+        if (admin is null || admin.Role != UserRole.Admin)
+        {
+            _logger.LogWarning("Staff account creation rejected: caller {UserId} is not Admin", request.AdminUserId);
+            return Fail(ErrorCodes.AdminAccessRequired, nameof(CreateStaffAccountRequest.AdminUserId), "Лише адміністратор може створювати акаунти тренерів та адміністраторів.");
+        }
+
+        var email = (request.Email ?? string.Empty).Trim().ToLowerInvariant();
+        var username = (request.Username ?? string.Empty).Trim();
+
+        var invalid = ValidateUsername(username)
+            ?? ValidateEmail(email)
+            ?? ValidatePassword(
+                request.Password,
+                request.ConfirmPassword,
+                nameof(CreateStaffAccountRequest.Password),
+                nameof(CreateStaffAccountRequest.ConfirmPassword));
+        if (invalid is not null)
+        {
+            return Reject(invalid);
+        }
+
+        if (await _users.GetByEmailAsync(email, ct) is not null)
+        {
+            return Reject(Fail(ErrorCodes.EmailTaken, nameof(CreateStaffAccountRequest.Email), "Користувач з таким email уже існує."));
+        }
+
+        if (await _users.GetByUsernameAsync(username, ct) is not null)
+        {
+            return Reject(Fail(ErrorCodes.UsernameTaken, nameof(CreateStaffAccountRequest.Username), "Це ім'я користувача вже зайняте."));
+        }
+
+        var now = _time.GetUtcNow();
+        var staffUser = new User
+        {
+            Email = email,
+            Username = username,
+            PasswordHash = _hasher.Hash(request.Password),
+            Role = request.TargetRole,
+            WeightKg = 75.0m,
+            HeightCm = 180.0m,
+            CreatedAt = now,
+            UpdatedAt = now,
+        };
+
+        await _users.AddAsync(staffUser, ct);
+
+        _logger.LogInformation("Admin {AdminId} created {Role} account: {Username}", request.AdminUserId, request.TargetRole, username);
+
+        return OperationResult.Success();
+    }
+
     private static OperationResult? Validate(RegisterRequest request, string email, string username, DateOnly today)
     {
         return ValidateUsername(username)

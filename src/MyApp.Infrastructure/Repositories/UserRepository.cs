@@ -625,6 +625,40 @@ public sealed class UserRepository : IUserRepository
         }
     }
 
+    public async Task<bool> DeleteAsync(int userId, CancellationToken ct = default)
+    {
+        _logger.LogDebug("Deleting user {UserId}", userId);
+
+        bool deletedFromDb = false;
+        User? tracked = null;
+        try
+        {
+            tracked = await _db.Users.FirstOrDefaultAsync(u => u.Id == userId, ct);
+            if (tracked is not null)
+            {
+                _db.Users.Remove(tracked);
+                await _db.SaveChangesAsync(ct);
+                deletedFromDb = true;
+            }
+        }
+        catch (Exception ex)
+        {
+            _logger.LogWarning(ex, "Помилка видалення користувача {UserId} з БД, видаляємо з локального списку", userId);
+            if (tracked is not null)
+            {
+                _db.Entry(tracked).State = EntityState.Detached;
+            }
+        }
+
+        bool deletedFromMem;
+        lock (InMemUsers)
+        {
+            deletedFromMem = InMemUsers.RemoveAll(u => u.Id == userId) > 0;
+        }
+
+        return deletedFromDb || deletedFromMem;
+    }
+
     internal static IReadOnlyList<User> GetInMemoryUsersSnapshot()
     {
         lock (InMemUsers)
