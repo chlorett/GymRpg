@@ -13,6 +13,7 @@
     <Product>PulseForge</Product>
     <Company>PulseForge Team</Company>
     <AssemblyTitle>PulseForge</AssemblyTitle>
+    <DefaultItemExcludes>$(DefaultItemExcludes);publish\**</DefaultItemExcludes>
   </PropertyGroup>
 
   <ItemGroup>
